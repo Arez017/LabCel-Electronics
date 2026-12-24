@@ -1,0 +1,128 @@
+diff -ruN -x LabCel-Electronics.html v3ref/LEEME.md electrotaller/LEEME.md
+--- v3ref/LEEME.md	2026-12-24 13:28:21.443871625 -0400
++++ electrotaller/LEEME.md	2026-12-24 13:28:21.476507019 -0400
+@@ -1,4 +1,4 @@
+-# LabCel Electronics v3
++# LabCel Electronics v4
+ 
+ Cargadores de vehículos eléctricos, electricidad, electrónica, laboratorio con protoboard y presupuestos.
+ Funciona sin internet, sin servidor y sin login.
+@@ -46,6 +46,7 @@
+ Las columnas de arriba y de abajo no están unidas; el riel rojo es + y el azul es −.
+ 
+ ## Cambios
++- **v4**: colores nuevos, celeste y verde LabCel. El tono se cambia arriba en `css/estilo.css` (`--cielo1`, `--cielo2`, `--papel`).
+ - **v3**: Laboratorio (protoboard, componentes, teoría y quiz), a partir de «Pequeños Genios».
+ - **v2**: sección Electricidad, pasar materiales al presupuesto, listas que se recuerdan, nombre y colores de LabCel. Lo guardado en la v1 se conserva.
+ - **v1**: cargador VE, electrónica, presupuesto y proyectos.
+diff -ruN -x LabCel-Electronics.html v3ref/css/estilo.css electrotaller/css/estilo.css
+--- v3ref/css/estilo.css	2026-12-24 13:28:21.442974736 -0400
++++ electrotaller/css/estilo.css	2026-12-24 13:28:27.122867478 -0400
+@@ -2,8 +2,10 @@
+ :root{
+   /* CAMBIO v2: colores de LabCel (celeste #0BB4E4 y verde #84E03C) */
+   --marca:#0bb4e4; --marca2:#84e03c; --noche:#0b0f14;
+-  --tinta:#17212b; --suave:#5a6875; --linea:#d5dce2; --fondo:#eef1f4; --papel:#fff; --hundido:#f6f8fa;
+-  --azul:#04708f; --azul-osc:#04566e; --azul-luz:#e0f5fc; --verde:#17823b; --amarillo:#f2c500;
++  /* CAMBIO v4: celeste en vez de blanco. Para otro tono, toca --cielo1, --cielo2 y --papel */
++  --cielo1:#6fbfdf; --cielo2:#a6d9ec;
++  --tinta:#0d2230; --suave:#294453; --linea:#a5d1e3; --fondo:#8acce6; --papel:#e3f4fb; --hundido:#cfebf6; --campo:#fafdff; --borde:#6fa9c1;
++  --azul:#04668a; --azul-osc:#034a66; --azul-luz:#b5e4f6; --verde:#17823b; --amarillo:#f2c500;
+   --ambar:#8a5300; --ambar-luz:#fff3d6; --rojo:#b3261e; --rojo-luz:#fdeceb;
+   --rotulo:"Bahnschrift","DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;
+   --texto:"Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+@@ -11,7 +13,7 @@
+ }
+ *{box-sizing:border-box}
+ [hidden]{display:none!important}
+-body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.5 var(--texto);-webkit-text-size-adjust:100%}
++body{margin:0;background:var(--fondo) linear-gradient(170deg,var(--cielo1),var(--cielo2)) fixed;color:var(--tinta);font:15px/1.5 var(--texto);-webkit-text-size-adjust:100%}
+ h1,h2,h3,p{margin:0}
+ h1{font:600 26px/1.2 var(--rotulo)} h2{font:600 18px/1.3 var(--rotulo)} h3{font:600 15px/1.35 var(--rotulo)}
+ button,input,select,textarea{font:inherit;color:inherit}
+@@ -37,7 +39,7 @@
+ .barra{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:18px}
+ .barra-titulo p{color:var(--suave)}
+ .acciones{display:flex;flex-wrap:wrap;gap:8px}
+-.btn{background:var(--papel);border:1px solid #b9c4ce;border-radius:8px;padding:9px 14px;min-height:42px}
++.btn{background:var(--papel);border:1px solid var(--borde);border-radius:8px;padding:9px 14px;min-height:42px}
+ .btn:hover{border-color:var(--azul);color:var(--azul)}
+ .btn.principal{background:var(--marca);border-color:var(--marca);color:#04202b;font-weight:600}
+ .btn.principal:hover{background:#3cc7ee;border-color:#3cc7ee;color:#04202b}
+@@ -53,7 +55,7 @@
+ .campo{border:0;padding:0;margin:0 0 14px;min-width:0}
+ .campo>label,.campo>legend{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;margin-bottom:5px;padding:0}
+ .campo em{font-style:normal;white-space:nowrap;color:var(--azul)}
+-input:not([type=radio],[type=checkbox],[type=range],[type=file]),select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid #b9c4ce;border-radius:8px;background:var(--papel)}
++input:not([type=radio],[type=checkbox],[type=range],[type=file]),select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--borde);border-radius:8px;background:var(--campo)}
+ input[type=number]{font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+ input::-webkit-inner-spin-button{display:none}
+ input[type=range]{width:100%;accent-color:var(--azul);margin:10px 0 0}
+@@ -64,7 +66,7 @@
+ .opciones{display:grid;gap:7px}
+ .opciones label{position:relative;display:block}
+ .opciones input{position:absolute;opacity:0;inset:0}
+-.opciones span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #b9c4ce;border-radius:8px;padding:9px 12px;color:var(--suave);font-size:14px}
++.opciones span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:8px;padding:9px 12px;color:var(--suave);font-size:14px}
+ .opciones b{color:var(--tinta);font-size:15px}
+ .opciones input:checked+span{border-color:var(--azul);background:var(--azul-luz);box-shadow:inset 0 0 0 1px var(--azul)}
+ .opciones input:focus-visible+span{outline:3px solid #0bb4e4;outline-offset:2px}
+@@ -83,7 +85,7 @@
+ .tubo b{color:var(--tinta)}
+ .caida{margin-top:18px;padding-top:16px;border-top:1px solid var(--linea)}
+ .caida-cab{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px} .caida-cab b{font-variant-numeric:tabular-nums}
+-.medidor{height:12px;border-radius:6px;background:#dde3e9;margin:8px 0;overflow:hidden} .medidor i{display:block;height:100%;background:var(--verde)} .medidor.alto i{background:#d98a00}
++.medidor{height:12px;border-radius:6px;background:#b4d9e8;margin:8px 0;overflow:hidden} .medidor i{display:block;height:100%;background:var(--verde)} .medidor.alto i{background:#d98a00}
+ .nota{padding:10px 14px;border-radius:8px;background:var(--hundido);font-size:14px}
+ .nota.ojo{background:var(--ambar-luz);color:var(--ambar)} .nota.mal{background:var(--rojo-luz);color:var(--rojo)}
+ .nota+.nota{margin-top:8px}
+@@ -131,7 +133,7 @@
+ .proy{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+ .proy>div:first-child{flex:1 1 260px;min-width:0;overflow-wrap:anywhere} .proy p{color:var(--suave);font-size:14px}
+ .proy-total{font:600 18px var(--rotulo);font-variant-numeric:tabular-nums}
+-.vacio{background:var(--papel);border:1px dashed #b9c4ce;border-radius:12px;padding:34px 20px;text-align:center}
++.vacio{background:var(--papel);border:1px dashed var(--borde);border-radius:12px;padding:34px 20px;text-align:center}
+ .vacio p{margin:4px 0 14px;color:var(--suave)}
+ 
+ /* CAMBIO v3: laboratorio */
+@@ -151,7 +153,7 @@
+ .gira{animation:gira .7s linear infinite} @keyframes gira{to{transform:rotate(360deg)}} .onda{animation:onda .9s ease-out infinite} @keyframes onda{to{r:30px;opacity:0}}
+ .tester{display:flex;align-items:center;gap:16px;background:#d7e4c8;border:3px solid #23282d;border-radius:10px;padding:8px 16px;margin-top:10px} .tester b{font:600 28px/1.2 var(--rotulo);font-variant-numeric:tabular-nums}
+ #labAvisos{margin-top:10px} .nota.ok{background:#e3f6e4;color:#14592a}
+-.reto{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px dashed #b9c4ce;border-radius:10px;padding:10px 14px;margin-top:10px} .reto b,.reto span{display:block} .reto span{color:var(--suave);font-size:14px} .reto.hecho{border:1px solid var(--verde);background:#e3f6e4}
++.reto{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px dashed var(--borde);border-radius:10px;padding:10px 14px;margin-top:10px} .reto b,.reto span{display:block} .reto span{color:var(--suave);font-size:14px} .reto.hecho{border:1px solid var(--verde);background:#e3f6e4}
+ #labPanel h3{font-size:17px;margin-bottom:12px} #labPanel .filas{margin:14px 0} #labPanel .chips{margin-bottom:0} .ayuda{margin:0;padding-left:18px;font-size:14px} .ayuda li+li{margin-top:8px}
+ .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px} .tarjetas.anchas{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+ .simbolo{height:84px;border-radius:0} .simbolo svg{width:64px;height:64px} .comp p{font-size:14px;margin-top:6px} .comp .polo{color:var(--azul);font-weight:600} .comp .prueba{background:var(--hundido);border-radius:8px;padding:8px 10px;margin-top:10px} .comp .enlace{margin-top:6px}
+@@ -159,7 +161,18 @@
+ .quiz{max-width:640px} .resp{display:grid;gap:8px;margin:14px 0} .resp .btn{text-align:left} .resp .btn:disabled{opacity:1} .btn.bien{border-color:var(--verde);background:#e3f6e4;color:#14592a} .btn.fallo{border-color:var(--rojo);background:var(--rojo-luz);color:var(--rojo)}
+ .cir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)} .cir span{flex:1;min-width:0;overflow-wrap:anywhere} .cir small{display:block;color:var(--suave)} #cirLista{margin-bottom:14px;max-height:40vh;overflow:auto}
+ 
+-dialog{border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0005} dialog::backdrop{background:#17212b99}
++/* CAMBIO v4: títulos en azul, verde LabCel para lo activo y lo importante */
++.panel{box-shadow:0 3px 14px #0a4c6a26} .panel-cab{background:linear-gradient(95deg,#063f5b,#046a8e);color:#fff;border-bottom:3px solid var(--marca2)} .panel-cab .suave{color:#d3f0fb} .panel-cab .enlace{color:#c6f59c}
++.pestanas a[aria-current]{background:var(--marca2);color:#0c2405}
++.btn.principal{background:var(--marca2);border-color:#5cb51c;color:#0c2405} .btn.principal:hover{background:#9bef57;border-color:#5cb51c;color:#0c2405}
++.lista-herr a[aria-current],.sub-tabs a[aria-current]{background:var(--marca);color:#02202c}
++.opciones span{background:var(--campo)} .opciones input:checked+span{background:#ddf9c4;border-color:#4b9a16;box-shadow:inset 0 0 0 1px #4b9a16}
++.calibre,.grande,.proy-total,.totales .gran span:last-child{color:var(--azul-osc)}
++.linea article:nth-child(1){background:#c4e9f8} .linea article:nth-child(2){background:#d3f3c0} .linea article:nth-child(3){background:#ffe9a8} .linea p{color:#2c4350}
++.totales{background:#d3f3c0;justify-content:stretch;justify-items:end}
++.reto{background:var(--papel)} .medidor i{background:#2f9e2f}
++
++dialog{background:var(--papel);border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0005} dialog::backdrop{background:#17212b99}
+ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
+ .dlg-pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px} .enlaces{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+ #aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:calc(100vw - 32px);z-index:20}
+@@ -197,8 +210,10 @@
+ /* hoja impresa */
+ @page{size:letter;margin:15mm}
+ @media print{
++  :root{--papel:#fff;--hundido:#fff;--linea:#d5dce2;--suave:#5a6875} /* el PDF sigue en blanco: gasta menos tinta */
++  #hoja .totales{background:none}
+   .no-imprimir,dialog{display:none!important}
+-  body{background:#fff;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
++  body{background:#fff!important;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+   #hoja{display:block}
+   .h-cab{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+   .h-cab>div:first-child{display:flex;gap:12px;align-items:center} .h-cab img{height:54px;max-width:150px;object-fit:contain}

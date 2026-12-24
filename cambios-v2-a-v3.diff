@@ -1,0 +1,956 @@
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/LEEME.md electrotaller/LEEME.md
+--- v2ref/LEEME.md	2026-12-24 13:18:15.495422247 -0400
++++ electrotaller/LEEME.md	2026-12-24 13:23:57.496777788 -0400
+@@ -1,6 +1,6 @@
+-# LabCel Electronics v2
++# LabCel Electronics v3
+ 
+-Cargadores de vehículos eléctricos, electricidad, electrónica y presupuestos.
++Cargadores de vehículos eléctricos, electricidad, electrónica, laboratorio con protoboard y presupuestos.
+ Funciona sin internet, sin servidor y sin login.
+ 
+ ## Abrirlo
+@@ -12,9 +12,12 @@
+ | `js/calculos.js` | Tablas de cables, fórmulas y precios referenciales |
+ | `js/herramientas.js` | Las 13 herramientas de electrónica |
+ | `js/electricidad.js` | Las 13 herramientas de electricidad |
++| `js/circuito.js` | Motor de la protoboard, ejemplos y retos |
++| `js/lab-datos.js` | Componentes, teoría y preguntas del quiz |
++| `js/laboratorio.js` | Pantalla del laboratorio |
+ | `js/app.js` | Pantalla, guardado, cotización e impresión |
+ | `css/estilo.css` | Colores y diseño, también el impreso |
+-| `pruebas/calculos.test.js` | Pruebas de los cálculos |
++| `pruebas/` | Pruebas de los cálculos y de la protoboard |
+ | `armar.mjs` | Vuelve a crear `LabCel-Electronics.html` |
+ 
+ ## Después de cambiar algo (necesita Node)
+@@ -37,6 +40,12 @@
+ Es un cálculo de apoyo. Un electricista calificado debe verificar la instalación en sitio
+ (mediciones, agrupamiento de cables, altitud y normas locales).
+ 
++## Protoboard: qué simula y qué no
++Resuelve voltajes y corrientes en continua, ya estabilizados. LED, diodo y buzzer tienen su curva y las pilas
++su resistencia interna. No simula transistores, relés, Arduino, ni la carga del capacitor en el tiempo.
++Las columnas de arriba y de abajo no están unidas; el riel rojo es + y el azul es −.
++
+ ## Cambios
++- **v3**: Laboratorio (protoboard, componentes, teoría y quiz), a partir de «Pequeños Genios».
+ - **v2**: sección Electricidad, pasar materiales al presupuesto, listas que se recuerdan, nombre y colores de LabCel. Lo guardado en la v1 se conserva.
+ - **v1**: cargador VE, electrónica, presupuesto y proyectos.
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/css/estilo.css electrotaller/css/estilo.css
+--- v2ref/css/estilo.css	2026-12-24 13:18:15.494950803 -0400
++++ electrotaller/css/estilo.css	2026-12-24 13:23:57.496572114 -0400
+@@ -134,6 +134,31 @@
+ .vacio{background:var(--papel);border:1px dashed #b9c4ce;border-radius:12px;padding:34px 20px;text-align:center}
+ .vacio p{margin:4px 0 14px;color:var(--suave)}
+ 
++/* CAMBIO v3: laboratorio */
++.sub-tabs{display:flex;gap:4px;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:4px;overflow-x:auto}
++.sub-tabs a{color:inherit;text-decoration:none;padding:8px 14px;border-radius:7px;white-space:nowrap} .sub-tabs a:hover{background:var(--hundido)} .sub-tabs a[aria-current]{background:var(--azul-luz);color:var(--azul-osc);font-weight:600}
++.paleta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:12px}
++.pza{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--papel);border:1px solid var(--linea);border-radius:10px;padding:6px 2px 7px;font-size:12px;line-height:1.2;min-width:0} .pza:hover{border-color:var(--azul)}
++.pza span,.simbolo{background:#14202b;border-radius:7px;display:grid;place-items:center} .pza span{width:44px;height:36px} .pza svg{width:32px;height:32px}
++.lab-barra{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px} .lab-barra select{width:auto;flex:0 1 230px} .lab-barra .principal{margin-left:auto}
++.btn[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff} .btn:disabled{opacity:.5;cursor:default}
++.lab-col{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start} .lab-col>div{min-width:0}
++.placa-caja{background:#14202b;border-radius:12px;padding:10px;overflow-x:auto} #placa{display:block;width:100%;min-width:640px;height:auto;user-select:none;-webkit-user-select:none}
++#placa .hoyo{fill:#3b4248} #placa .misma{fill:#0bb4e4} #placa .elegido{fill:#0bb4e4;stroke:#0bb4e4;stroke-width:5}
++#placa [data-hoyo],#placa .cable{cursor:pointer} #placa .cable path{fill:none}
++#placa .pieza{cursor:grab;outline:none;touch-action:none} #placa .pieza:focus-visible .marco,#placa .activa .marco{fill:#0bb4e433;stroke:#0bb4e4;stroke-width:2} #placa .pata{fill:#0bb4e4;stroke:#fff;stroke-width:2.5;cursor:move;touch-action:none}
++#placa text{font-family:var(--texto);pointer-events:none} #placa .riel{font-size:15px;font-weight:700} #placa .rotulo{font-size:11px;font-weight:600;text-anchor:middle;fill:#17212b;paint-order:stroke;stroke:#f4efe2;stroke-width:8px;stroke-linejoin:round} #placa .signo{font-size:14px;font-weight:700;text-anchor:middle;fill:#b3261e} #placa .volt{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}
++.gira{animation:gira .7s linear infinite} @keyframes gira{to{transform:rotate(360deg)}} .onda{animation:onda .9s ease-out infinite} @keyframes onda{to{r:30px;opacity:0}}
++.tester{display:flex;align-items:center;gap:16px;background:#d7e4c8;border:3px solid #23282d;border-radius:10px;padding:8px 16px;margin-top:10px} .tester b{font:600 28px/1.2 var(--rotulo);font-variant-numeric:tabular-nums}
++#labAvisos{margin-top:10px} .nota.ok{background:#e3f6e4;color:#14592a}
++.reto{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px dashed #b9c4ce;border-radius:10px;padding:10px 14px;margin-top:10px} .reto b,.reto span{display:block} .reto span{color:var(--suave);font-size:14px} .reto.hecho{border:1px solid var(--verde);background:#e3f6e4}
++#labPanel h3{font-size:17px;margin-bottom:12px} #labPanel .filas{margin:14px 0} #labPanel .chips{margin-bottom:0} .ayuda{margin:0;padding-left:18px;font-size:14px} .ayuda li+li{margin-top:8px}
++.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px} .tarjetas.anchas{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
++.simbolo{height:84px;border-radius:0} .simbolo svg{width:64px;height:64px} .comp p{font-size:14px;margin-top:6px} .comp .polo{color:var(--azul);font-weight:600} .comp .prueba{background:var(--hundido);border-radius:8px;padding:8px 10px;margin-top:10px} .comp .enlace{margin-top:6px}
++.esquema{background:#14202b;padding:14px;height:230px;display:grid;place-items:center} .esquema svg{width:100%;height:100%} .esquema text{font-family:var(--texto);paint-order:stroke;stroke:#14202b;stroke-width:4px;stroke-linejoin:round}
++.quiz{max-width:640px} .resp{display:grid;gap:8px;margin:14px 0} .resp .btn{text-align:left} .resp .btn:disabled{opacity:1} .btn.bien{border-color:var(--verde);background:#e3f6e4;color:#14592a} .btn.fallo{border-color:var(--rojo);background:var(--rojo-luz);color:var(--rojo)}
++.cir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)} .cir span{flex:1;min-width:0;overflow-wrap:anywhere} .cir small{display:block;color:var(--suave)} #cirLista{margin-bottom:14px;max-height:40vh;overflow:auto}
++
+ dialog{border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0005} dialog::backdrop{background:#17212b99}
+ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
+ .dlg-pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px} .enlaces{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+@@ -146,11 +171,13 @@
+   .cabecera-in{flex-direction:column;align-items:stretch;gap:8px;padding:8px 12px}
+   .pestanas{overflow-x:auto;scrollbar-width:none} .pestanas a{flex:1 0 auto;text-align:center;padding:9px 10px;font-size:14px}
+   .opciones{grid-template-columns:repeat(3,1fr)} .opciones span{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;height:100%} .opciones b{font-size:14px}
++  .lab-col{grid-template-columns:minmax(0,1fr)} .paleta{grid-template-columns:repeat(6,minmax(0,1fr))}
+   .lista-herr{display:flex;overflow-x:auto} .lista-herr a{white-space:nowrap}
+ }
+ @media (max-width:640px){
+   main{padding:16px 12px 50px} h1{font-size:22px}
+-  .cabecera{position:static}
++  .cabecera{position:static} .sub-tabs{width:100%} .sub-tabs a{flex:1;text-align:center;padding:8px 8px;font-size:14px}
++  .paleta{display:flex;overflow-x:auto} .pza{flex:0 0 84px} .lab-barra{display:grid;grid-template-columns:1fr 1fr} .lab-barra .principal{margin:0}
+   .acciones{width:100%;display:grid;grid-template-columns:1fr 1fr} .acciones .principal:last-of-type:nth-child(odd){grid-column:1/-1}
+   .proy .acciones{grid-template-columns:repeat(3,1fr)} .proy .btn{padding:9px 6px}
+   .totales .gran{font-size:19px;gap:14px} .totales span{white-space:nowrap}
+@@ -165,7 +192,7 @@
+   .tabla-caja td.c-pre{order:3;text-align:right} .tabla-caja td.c-sub{order:4;grid-column:1/-1;font-weight:600} .tabla-caja td.c-x{order:5;grid-column:1/-1;text-align:right}
+   td .in-desc{min-width:0}
+ }
+-@media (prefers-reduced-motion:reduce){#aviso{transition:none}}
++@media (prefers-reduced-motion:reduce){#aviso{transition:none} .gira,.onda{animation:none}}
+ 
+ /* hoja impresa */
+ @page{size:letter;margin:15mm}
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/index.html electrotaller/index.html
+--- v2ref/index.html	2026-12-24 13:18:15.494536007 -0400
++++ electrotaller/index.html	2026-12-24 13:21:31.020260555 -0400
+@@ -17,6 +17,7 @@
+       <a href="#cargador">Cargador VE</a>
+       <a href="#electricidad">Electricidad</a>
+       <a href="#electronica">Electrónica</a>
++      <a href="#laboratorio">Laboratorio</a>
+       <a href="#presupuesto">Presupuesto</a>
+       <a href="#proyectos">Proyectos</a>
+     </nav>
+@@ -85,6 +86,35 @@
+   </div>
+ </section>
+ 
++<!-- ═════════ LABORATORIO (CAMBIO v3) ═════════ -->
++<section id="v-laboratorio" class="vista">
++  <div class="barra"><div class="barra-titulo"><h1>Laboratorio</h1><p>Arma, mide y equivócate sin quemar nada.</p></div>
++    <nav class="sub-tabs" id="labTabs" aria-label="Partes del laboratorio"><a href="#laboratorio/protoboard">Protoboard</a><a href="#laboratorio/componentes">Componentes</a><a href="#laboratorio/teoria">Teoría</a><a href="#laboratorio/quiz">Quiz</a></nav></div>
++  <div class="sub-vista" id="lab-protoboard">
++    <div class="paleta" id="labPiezas" aria-label="Agregar componente"></div>
++    <div class="lab-barra">
++      <select id="labEjemplo" aria-label="Cargar un ejemplo"></select>
++      <button type="button" class="btn" id="btnMedir" aria-pressed="false">Medir voltaje</button>
++      <button type="button" class="btn" id="btnDeshacer">Deshacer</button>
++      <button type="button" class="btn" id="btnVaciar">Vaciar</button>
++      <button type="button" class="btn" id="btnCircuitos">Mis circuitos</button>
++      <button type="button" class="btn principal" id="btnLabPre">Pasar al presupuesto</button>
++    </div>
++    <div class="lab-col">
++      <div>
++        <div class="placa-caja"><svg id="placa" viewBox="-128 -4 774 344" role="group" aria-label="Protoboard"></svg></div>
++        <div id="labTester" class="tester" role="status" hidden></div>
++        <div id="labAvisos" aria-live="polite"></div>
++        <div id="labReto" class="reto"></div>
++      </div>
++      <aside class="panel panel-cuerpo" id="labPanel"></aside>
++    </div>
++  </div>
++  <div class="sub-vista" id="lab-componentes" hidden></div>
++  <div class="sub-vista" id="lab-teoria" hidden></div>
++  <div class="sub-vista" id="lab-quiz" hidden></div>
++</section>
++
+ <!-- ═════════ PRESUPUESTO ═════════ -->
+ <section id="v-presupuesto" class="vista">
+   <div class="barra">
+@@ -135,11 +165,21 @@
+   <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn principal" value="ok">Guardar</button></div>
+ </form></dialog>
+ 
++<dialog id="dlgCircuitos"><form method="dialog">
++  <h2>Mis circuitos</h2>
++  <div id="cirLista"></div>
++  <div class="campo"><label for="cirNombre">Guardar el que está en la placa como</label><input id="cirNombre" maxlength="60" autocomplete="off"></div>
++  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cerrar</button><button type="button" class="btn principal" id="cirGuardar">Guardar</button></div>
++</form></dialog>
++
+ <div id="aviso" role="status" class="no-imprimir"></div>
+ <div id="hoja"></div>
+ <script src="js/calculos.js"></script>
+ <script src="js/herramientas.js"></script>
+ <script src="js/electricidad.js"></script>
++<script src="js/circuito.js"></script>
++<script src="js/lab-datos.js"></script>
++<script src="js/laboratorio.js"></script>
+ <script src="js/app.js"></script>
+ </body>
+ </html>
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/js/app.js electrotaller/js/app.js
+--- v2ref/js/app.js	2026-12-24 13:18:15.494832042 -0400
++++ electrotaller/js/app.js	2026-12-24 13:21:31.019850709 -0400
+@@ -40,11 +40,17 @@
+     ? obj(o)[k].slice(0, 200).map(x => Object.fromEntries(L.cols.map(([c], i) => [c, i ? pos(obj(x)[c]) : txt(obj(x)[c], 60)]))) : structuredClone(L.inicio)]));
+   const limpiaValores = o => Object.fromEntries(HERR().map(h => { const v = obj(obj(o)[h.id]); return [h.id, Object.fromEntries(h.campos.map(c => [c.k, typeof v[c.k] === 'string' && (!c.opciones || c.opciones.some(x => x[0] === v[c.k])) ? v[c.k].slice(0, 80) : c.def]))]; }));
+   function HERR() { return window.Electricidad.concat(window.Herramientas); }
++  // CAMBIO v3: circuito en la placa, circuitos guardados y mejor puntaje del quiz
++  function limpiaLab(o) {
++    const vacio = o == null; o = obj(o);
++    const placa = window.Circuito.limpiaCircuito(vacio ? window.Circuito.EJEMPLOS[0][2]() : o);
++    return Object.assign(placa, { quiz: Math.round(pos(o.quiz, 10)), guardados: (Array.isArray(o.guardados) ? o.guardados : []).slice(0, 100).map(c => Object.assign({ nombre: txt(obj(c).nombre, 60) || 'Sin nombre' }, window.Circuito.limpiaCircuito(c))) });
++  }
+   function limpiaTodo(t) {
+     t = obj(t);
+     return {
+       proyectos: (Array.isArray(t.proyectos) ? t.proyectos : []).map(limpiaDoc).filter(p => p.id), precios: limpiaPrecios(t.precios), ajustes: limpiaAjustes(t.ajustes),
+-      listas: limpiaListas(t.listas), valores: limpiaValores(t.valores),
++      listas: limpiaListas(t.listas), valores: limpiaValores(t.valores), lab: limpiaLab(t.lab), // CAMBIO v3
+       ve: Object.assign(limpiaDoc(obj(t.ve)), { tipo: 've' }), pre: Object.assign(limpiaDoc(obj(t.pre)), { tipo: 'pre' })
+     };
+   }
+@@ -207,6 +213,12 @@
+   $('#veReiniciar').addEventListener('click', () => { D.ve = nuevoDoc('ve'); persiste(); llenaForm(); pintaVE(); avisa('Calculadora reiniciada. Tus precios se mantienen.'); });
+   conectaTabla($('#veRes'), () => D.ve, pintaVE);
+ 
++  // CAMBIO v3: lo usan Electricidad y Laboratorio
++  function alPresupuesto(l) {
++    l.forEach(x => D.pre.items.push({ desc: x.desc, unidad: x.unidad, cant: x.cant, precio: D.precios['libre|' + x.desc.toLowerCase()] ?? D.precios[x.clave] ?? C.precioBase(x.clave) }));
++    persiste(); avisa('Listo: ' + l.length + ' ítems agregados en Presupuesto.');
++  }
++
+   // ───────── Presupuesto libre ─────────
+   const RAPIDOS = ['Arduino Uno', 'Arduino Mega', 'ESP32', 'Módulo HC-05', 'Módulo relé', 'Sensor ultrasónico HC-SR04', 'LED', 'Resistencia 1/4 W', 'Protoboard', 'Cables Dupont', 'Fuente 5 V', 'Fuente 12 V'];
+   function pintaPre() {
+@@ -275,8 +287,7 @@
+   $('#herrPanel').addEventListener('click', e => {
+     const a = e.target.closest('[data-consumo]'), q = e.target.closest('[data-q]');
+     if (e.target.id === 'aPresupuesto') {
+-      materiales.forEach(x => D.pre.items.push({ desc: x.desc, unidad: x.unidad, cant: x.cant, precio: D.precios['libre|' + x.desc.toLowerCase()] ?? D.precios[x.clave] ?? C.precioBase(x.clave) }));
+-      persiste(); return avisa('Listo: ' + materiales.length + ' ítems agregados en Presupuesto.');
++      return alPresupuesto(materiales);
+     }
+     if (!a && !q) return;
+     const L = window.Listas[actual.lista], l = D.listas[actual.lista];
+@@ -398,6 +409,7 @@
+         const i = D.proyectos.findIndex(x => x.id === p.id);
+         if (i < 0) { D.proyectos.push(p); nuevos++; } else if (String(p.fecha) > String(D.proyectos[i].fecha)) { D.proyectos[i] = p; act++; }
+       });
++      n.lab.guardados.forEach(c => { if (!D.lab.guardados.some(x => x.nombre === c.nombre)) D.lab.guardados.push(c); }); // CAMBIO v3
+       D.precios = Object.assign({}, n.precios, D.precios);
+       if (D.ajustes.nombre === AJUSTES.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
+       persiste(); pintaProy(); avisa('Respaldo cargado. Nuevos: ' + nuevos + '. Actualizados: ' + act + '.');
+@@ -430,14 +442,17 @@
+     persiste(); pintaMarca(); pintaVE(); pintaPre();
+   });
+ 
++  // CAMBIO v3: el laboratorio vive en su propio archivo
++  const pintaLab = window.Laboratorio({ $, esc, avisa, persiste, alPresupuesto, datos: () => D });
++
+   // ───────── Navegación ─────────
+   function navega() {
+     const [v, sub] = location.hash.slice(1).split('/');
+-    vista = ['cargador', 'electricidad', 'electronica', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
++    vista = ['cargador', 'electricidad', 'electronica', 'laboratorio', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
+     document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activa', x.id === 'v-' + (vista === 'electricidad' ? 'electronica' : vista)));
+     document.querySelectorAll('.pestanas a').forEach(a => { if (a.hash === '#' + vista) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; } else a.removeAttribute('aria-current'); });
+     porBorrar = null;
+-    ({ cargador: pintaVE, electricidad: () => pintaHerr('electricidad', sub), electronica: () => pintaHerr('electronica', sub), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
++    ({ cargador: pintaVE, electricidad: () => pintaHerr('electricidad', sub), electronica: () => pintaHerr('electronica', sub), laboratorio: () => pintaLab(sub), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
+   }
+   let vistaPrev;
+   window.addEventListener('hashchange', () => { navega(); if (vista !== vistaPrev) scrollTo(0, 0); vistaPrev = vista; });
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/js/circuito.js electrotaller/js/circuito.js
+--- v2ref/js/circuito.js	1969-12-31 20:00:00.000000000 -0400
++++ electrotaller/js/circuito.js	2026-12-24 13:23:57.496317760 -0400
+@@ -0,0 +1,211 @@
++/* LabCel Electronics — motor de la protoboard (nuevo en v3).
++   Resuelve el circuito completo por nodos, con diodos y LED reales.
++   La idea y la distribución de la protoboard vienen de «Pequeños Genios», de Arez. */
++(function (raiz, fabrica) {
++  if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./calculos.js'));
++  else raiz.Circuito = fabrica(raiz.Calc);
++})(typeof self !== 'undefined' ? self : this, function (C) {
++  'use strict';
++  const COLS = 28;
++  const LED = { rojo: [2.0, '#ff3b3b', '#b8323a'], amarillo: [2.1, '#ffd21f', '#b08d1c'], verde: [2.2, '#3ee06f', '#2f8a4c'], azul: [3.2, '#4aa8ff', '#2f62a3'], blanco: [3.2, '#ffffff', '#c9ced3'] };
++  const PILAS = { 1.5: 0.3, 3: 0.6, 4.5: 0.9, 5: 0.5, 6: 1.2, 9: 1.7, 12: 0.3 }; // voltaje: resistencia interna
++  const LUZ = { sol: 300, cuarto: 5000, oscuro: 200000 };
++  const TIPOS = {
++    bateria: { n: 'Pila', s: 'PILA', polar: 1, ini: { v: 9 } }, resistencia: { n: 'Resistencia', s: 'R', ini: { ohm: 470 } }, led: { n: 'LED', s: 'LED', polar: 1, ini: { color: 'rojo' } },
++    interruptor: { n: 'Interruptor', s: 'SW', ini: { on: false } }, pulsador: { n: 'Pulsador', s: 'PB', ini: { on: false } }, potenciometro: { n: 'Potenciómetro', s: 'POT', ini: { ohm: 10000, pos: 50 } },
++    ldr: { n: 'LDR', s: 'LDR', ini: { luz: 'cuarto' } }, diodo: { n: 'Diodo', s: 'D', polar: 1, ini: {} }, capacitor: { n: 'Capacitor', s: 'C', polar: 1, ini: { uf: 100 } },
++    motor: { n: 'Motor DC', s: 'M', ini: {} }, buzzer: { n: 'Buzzer', s: 'BZ', polar: 1, ini: {} }, fusible: { n: 'Fusible', s: 'F', ini: { ma: 500, fundido: false } }
++  };
++
++  // Agujeros: "+:3" y "-:3" son los rieles; "t:3:1" y "b:3:1" las tiras (columna:fila)
++  function hoyo(h) {
++    const p = String(h).split(':'), col = Number(p[1]), fila = Number(p[2]);
++    if (!Number.isInteger(col) || col < 0 || col >= COLS) return null;
++    if ((p[0] === '+' || p[0] === '-') && p.length === 2) return { z: p[0], col, fila: 0 };
++    if ((p[0] === 't' || p[0] === 'b') && p.length === 3 && Number.isInteger(fila) && fila >= 0 && fila < 5) return { z: p[0], col, fila };
++    return null;
++  }
++  const red = h => { const p = h.split(':'); return p[0] === '+' || p[0] === '-' ? p[0] : p[0] + p[1]; };
++
++  /** Deja pasar solo piezas y cables válidos (lo guardado puede venir de otra PC). */
++  function limpiaCircuito(o) {
++    o = o && typeof o === 'object' ? o : {};
++    const usados = new Set(), libre = h => typeof h === 'string' && hoyo(h) && !usados.has(h) && usados.add(h), ids = new Set();
++    const uno = (v, l, d) => (l.includes(v) ? v : d), num = (v, a, b, d) => (Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d);
++    const piezas = (Array.isArray(o.piezas) ? o.piezas : []).slice(0, 40).map(p => {
++      if (!p || !Object.hasOwn(TIPOS, p.tipo) || p.a === p.b || !libre(p.a) || !libre(p.b)) return null;
++      const id = Number.isInteger(p.id) && p.id > 0 && !ids.has(p.id) ? p.id : Math.max(0, ...ids) + 1; ids.add(id);
++      const r = { id, tipo: p.tipo, a: p.a, b: p.b }, i = TIPOS[p.tipo].ini;
++      if ('v' in i) r.v = uno(p.v, Object.keys(PILAS).map(Number), 9);
++      if ('ohm' in i) r.ohm = num(p.ohm, 1, 1e7, i.ohm);
++      if ('color' in i) r.color = uno(p.color, Object.keys(LED), 'rojo');
++      if ('on' in i) r.on = p.on === true;
++      if ('pos' in i) r.pos = num(p.pos, 0, 100, 50);
++      if ('luz' in i) r.luz = uno(p.luz, Object.keys(LUZ), 'cuarto');
++      if ('uf' in i) r.uf = num(p.uf, 0.001, 1e5, 100);
++      if ('ma' in i) { r.ma = num(p.ma, 10, 20000, 500); r.fundido = p.fundido === true; }
++      return r;
++    }).filter(Boolean);
++    const cables = (Array.isArray(o.cables) ? o.cables : []).slice(0, 80).filter(c => Array.isArray(c) && c[0] !== c[1] && libre(c[0]) && libre(c[1])).map(c => [c[0], c[1]]);
++    return { piezas, cables };
++  }
++
++  /** R1, R2, LED1… */
++  function nombres(piezas) {
++    const n = {}, r = {};
++    piezas.forEach(p => { const s = TIPOS[p.tipo].s; n[s] = (n[s] || 0) + 1; r[p.id] = s + n[s]; });
++    return r;
++  }
++
++  function gauss(A, z) {
++    const n = z.length;
++    for (let c = 0; c < n; c++) {
++      let m = c; for (let f = c + 1; f < n; f++) if (Math.abs(A[f][c]) > Math.abs(A[m][c])) m = f;
++      [A[c], A[m]] = [A[m], A[c]]; [z[c], z[m]] = [z[m], z[c]];
++      for (let f = c + 1; f < n; f++) {
++        const k = A[f][c] / A[c][c]; if (!k) continue;
++        for (let j = c; j < n; j++) A[f][j] -= k * A[c][j];
++        z[f] -= k * z[c];
++      }
++    }
++    for (let c = n - 1; c >= 0; c--) { for (let j = c + 1; j < n; j++) z[c] -= A[c][j] * z[j]; z[c] /= A[c][c]; }
++    return z;
++  }
++
++  const diodo = (vf, i, nvt) => ({ is: i / Math.exp(vf / nvt), nvt });
++  function modelo(p) {
++    switch (p.tipo) {
++      case 'bateria': return { fuente: p.v, r: PILAS[p.v] || 0.5 };
++      case 'resistencia': return { r: p.ohm };
++      case 'potenciometro': return { r: Math.max(1, p.ohm * p.pos / 100) };
++      case 'ldr': return { r: LUZ[p.luz] };
++      case 'fusible': return p.fundido ? null : { r: 0.1 };
++      case 'motor': return { r: 40 };
++      case 'interruptor': case 'pulsador': return p.on ? { r: 0.05 } : null;
++      case 'led': return { d: diodo(LED[p.color][0], 0.015, 0.052) };
++      case 'diodo': return { d: diodo(0.7, 0.01, 0.045) };
++      case 'buzzer': return { d: diodo(0.7, 0.01, 0.045), serie: 250 };
++      default: return null; // capacitor: en corriente continua, ya cargado, no deja pasar
++    }
++  }
++
++  function resuelve(piezas, cables, puntas) {
++    const padre = {}, raiz = k => { if (!(k in padre)) padre[k] = k; while (padre[k] !== k) k = padre[k] = padre[padre[k]]; return k; };
++    cables.forEach(([a, b]) => { padre[raiz(red(a))] = raiz(red(b)); });
++    const idx = {}; let n = 0;
++    const nodo = h => { const k = raiz(red(h)); if (!(k in idx)) idx[k] = n++; return idx[k]; };
++    const el = [];
++    piezas.forEach(p => {
++      const m = modelo(p), a = nodo(p.a), b = nodo(p.b);
++      if (!m) return;
++      if (m.serie) { const x = n++; idx['*' + p.id] = x; el.push({ id: p.id, a, b: x, d: m.d }, { a: x, b, r: m.serie }); }
++      else el.push(Object.assign({ id: p.id, a, b }, m));
++    });
++    if (puntas) el.push({ a: nodo(puntas[0]), b: nodo(puntas[1]), r: 1e7 }); // el tester también carga un poquito
++    let V = new Array(n).fill(0);
++    el.forEach(e => { e.vd = 0; });
++    const corriente = e => { const v = V[e.a] - V[e.b]; return e.d ? e.d.is * (Math.exp(Math.min(e.vd, 5) / e.d.nvt) - 1) : e.fuente != null ? (v - e.fuente) / e.r : v / e.r; };
++    for (let it = 0; it < 400 && n; it++) {
++      const A = Array.from({ length: n }, (_, i) => { const f = new Array(n).fill(0); f[i] = 1e-11; return f; }), z = new Array(n).fill(0);
++      el.forEach(e => {
++        let g, i = 0; // corriente a→b = g·v + i
++        if (e.d) { const x = Math.exp(e.vd / e.d.nvt); g = e.d.is / e.d.nvt * x + 1e-12; i = e.d.is * (x - 1) - g * e.vd; }
++        else { g = 1 / e.r; if (e.fuente != null) i = -e.fuente / e.r; }
++        A[e.a][e.a] += g; A[e.b][e.b] += g; A[e.a][e.b] -= g; A[e.b][e.a] -= g; z[e.a] -= i; z[e.b] += i;
++      });
++      V = gauss(A, z);
++      let mov = 0;
++      el.forEach(e => {
++        if (!e.d) return;
++        let v = V[e.a] - V[e.b]; const o = e.vd, nv = e.d.nvt, crit = nv * Math.log(nv / (Math.SQRT2 * e.d.is));
++        if (v > crit && Math.abs(v - o) > 2 * nv) v = o > 0 ? (1 + (v - o) / nv > 0 ? o + nv * Math.log(1 + (v - o) / nv) : crit) : nv * Math.log(Math.max(v / nv, 1.0001)); // paso corto: la exponencial explota
++        mov = Math.max(mov, Math.abs(v - o)); e.vd = v;
++      });
++      if (mov < 1e-7) break;
++    }
++    const I = {}; el.forEach(e => { if (e.id) I[e.id] = corriente(e); });
++    return { v: h => V[idx[raiz(red(h))]] || 0, I, une: (a, b) => raiz(red(a)) === raiz(red(b)) };
++  }
++
++  /** Simula y explica. No cambia las piezas: los fusibles que saltan vienen en `fundidos`. */
++  function simula(circ, puntas) {
++    const piezas = circ.piezas.map(p => Object.assign({}, p)), fundidos = [];
++    let r;
++    for (;;) {
++      r = resuelve(piezas, circ.cables, puntas);
++      const f = piezas.filter(p => p.tipo === 'fusible' && !p.fundido && Math.abs(r.I[p.id]) * 1000 > p.ma).sort((x, y) => Math.abs(r.I[y.id]) / y.ma - Math.abs(r.I[x.id]) / x.ma)[0];
++      if (!f) break;
++      f.fundido = true; fundidos.push(f.id);
++    }
++    const nom = nombres(piezas), det = {}, avisos = [], di = (t, x) => avisos.push([t, x]);
++    const pilas = piezas.filter(p => p.tipo === 'bateria');
++    piezas.forEach(p => {
++      const v = r.v(p.a) - r.v(p.b), i = p.tipo === 'bateria' ? -(r.I[p.id] || 0) : r.I[p.id] || 0, mA = i * 1000, d = det[p.id] = { v, i, p: Math.abs(v * i), est: '' };
++      if (p.tipo === 'led') {
++        d.est = mA > 30 ? 'quema' : mA >= 1 ? 'ok' : mA > 0.05 ? 'tenue' : v < -1 ? 'reves' : ''; d.brillo = Math.max(0, Math.min(1, Math.sqrt(mA / 20)));
++        if (d.est === 'quema') di('mal', nom[p.id] + ' se quema: le llegan ' + C.bonito(i, 'A') + ' y aguanta unos 20 mA. Ponle una resistencia en serie de ' + C.bonito(C.comercial(Math.max(47, (Math.max(...pilas.map(q => q.v)) - LED[p.color][0]) / 0.015), C.E12, 'arriba'), 'Ω') + ' o más.');
++        if (d.est === 'reves') di('ojo', nom[p.id] + ' está al revés. La pata larga (+) va hacia el positivo.');
++        if (d.est === 'tenue') di('ojo', nom[p.id] + ' prende muy bajito (' + C.bonito(i, 'A') + '). Baja la resistencia o sube el voltaje.');
++      } else if (p.tipo === 'diodo') { d.est = mA > 1000 ? 'quema' : mA > 0.05 ? 'ok' : v < -0.5 ? 'reves' : ''; if (d.est === 'reves') di('ojo', nom[p.id] + ' bloquea la corriente: la franja (cátodo) va hacia el negativo.'); if (d.est === 'quema') di('mal', nom[p.id] + ' se quema: pasa más de 1 A.'); }
++      else if (p.tipo === 'buzzer') { d.est = v >= 3 && mA > 3 ? 'ok' : v < -1 ? 'reves' : ''; if (d.est === 'reves') di('ojo', nom[p.id] + ' está al revés y no suena.'); }
++      else if (p.tipo === 'motor') { d.est = Math.abs(v) >= 1.5 ? 'ok' : ''; d.sentido = v < 0 ? -1 : 1; }
++      else if (p.tipo === 'capacitor') { d.est = v < -0.5 ? 'reves' : v > 0.5 ? 'ok' : ''; if (d.est === 'reves') di('mal', nom[p.id] + ' está al revés. Un electrolítico invertido puede reventar.'); }
++      else if (p.tipo === 'resistencia') { d.est = d.p > 0.25 ? 'quema' : ''; if (d.est) di('mal', nom[p.id] + ' se recalienta: disipa ' + C.bonito(d.p, 'W') + ' y una común aguanta 1/4 W.'); }
++      else if (p.tipo === 'fusible' && p.fundido) { d.est = 'quema'; di('mal', nom[p.id] + ' se fundió: protegió el circuito. Corrige la falla antes de cambiarlo.'); }
++      else if (p.tipo === 'bateria') d.est = i > 1.5 ? 'corto' : '';
++    });
++    const corto = piezas.some(p => det[p.id].est === 'corto');
++    if (corto) avisos.unshift(['mal', 'Cortocircuito: la pila entrega ' + C.bonito(Math.max(...pilas.map(p => det[p.id].i)), 'A') + '. Hay un camino del + al − casi sin resistencia.']);
++    const total = pilas.reduce((s, p) => s + Math.max(0, det[p.id].i), 0);
++    if (!pilas.length) di('', 'Agrega una pila para dar energía al circuito.');
++    else if (!avisos.length) {
++      if (total > 2e-5) di('ok', 'Funciona. La pila entrega ' + C.bonito(total, 'A') + '.');
++      else di('', 'No circula corriente: el camino está abierto. Revisa cables, interruptores y columnas.');
++    }
++    return { det, avisos, corto, total, fundidos, nombres: nom, lectura: puntas ? r.v(puntas[0]) - r.v(puntas[1]) : null };
++  }
++
++  // ───────── Ejemplos listos (los del laboratorio original, más un divisor de voltaje) ─────────
++  function armar(ramas, v) {
++    const o = { piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: v || 9 }], cables: [] };
++    let id = 2, c = 1;
++    ramas.forEach(rama => {
++      o.cables.push(['+:' + c, 't:' + c + ':0']);
++      rama.forEach((x, k) => { const f = k % 2 ? 3 : 1, [tipo, mas] = Array.isArray(x) ? x : [x, {}]; o.piezas.push(Object.assign({ id: id++, tipo, a: 't:' + c + ':' + f, b: 't:' + (c + 4) + ':' + f }, TIPOS[tipo].ini, mas)); c += 4; });
++      o.cables.push(['t:' + c + ':4', '-:' + c]); c += 1;
++    });
++    return o;
++  }
++  const R = ohm => ['resistencia', { ohm }], L = color => ['led', { color }], ON = { on: true };
++  const EJEMPLOS = [
++    ['led', 'LED simple', () => armar([[R(470), L('rojo')]])],
++    ['interruptor', 'LED con interruptor', () => armar([[['interruptor', ON], R(470), L('rojo')]])],
++    ['pulsador', 'LED con pulsador', () => armar([['pulsador', R(470), L('verde')]])],
++    ['serie', '2 LED en serie', () => armar([[R(330), L('rojo'), L('verde')]])],
++    ['paralelo', '2 LED en paralelo', () => armar([[R(470), L('rojo')], [R(470), L('verde')]])],
++    ['tres', '3 LED en paralelo', () => armar([[R(470), L('rojo')], [R(470), L('amarillo')], [R(470), L('verde')]])],
++    ['pot', 'LED con potenciómetro', () => armar([[R(220), ['potenciometro', { ohm: 5000, pos: 20 }], L('amarillo')]])],
++    ['ldr', 'LED con LDR', () => armar([[R(220), ['ldr', { luz: 'sol' }], L('blanco')]])],
++    ['diodo', 'Diodo y LED', () => armar([['diodo', R(470), L('rojo')]])],
++    ['motor', 'Motor con interruptor', () => armar([[['interruptor', ON], 'motor']], 6)],
++    ['motorled', 'Motor y LED', () => armar([['motor'], [R(470), L('verde')]], 6)],
++    ['buzzer', 'Buzzer y LED', () => armar([['buzzer'], [R(470), L('rojo')]])],
++    ['dobles', '2 interruptores en serie', () => armar([[['interruptor', ON], ['interruptor', ON], R(470), L('rojo')]])],
++    ['divisor', 'Divisor de voltaje', () => armar([[R(1000), R(2000)]], 5)],
++    ['fusible', 'Fusible de protección', () => armar([[['fusible', { ma: 250 }], R(470), L('rojo')]])]
++  ];
++
++  const encendidos = (c, s) => c.piezas.filter(p => p.tipo === 'led' && s.det[p.id].est === 'ok').length;
++  const tiene = (c, f) => c.piezas.some(f), sano = s => !s.avisos.some(a => a[0] === 'mal');
++  const RETOS = [ // también del laboratorio original
++    ['LED seguro', 'Prende un LED con una resistencia de 470 Ω o más.', (c, s) => sano(s) && encendidos(c, s) > 0 && tiene(c, p => p.tipo === 'resistencia' && p.ohm >= 470)],
++    ['Dos en el mismo camino', 'Prende dos LED en serie: por los dos pasa la misma corriente.', (c, s) => {
++      const l = c.piezas.filter(p => p.tipo === 'led' && s.det[p.id].est === 'ok'); return sano(s) && l.length >= 2 && l.every(p => Math.abs(s.det[p.id].i - s.total) < s.total * 0.02);
++    }],
++    ['Con interruptor', 'Un interruptor que de verdad prenda y apague el LED.', (c, s) => sano(s) && encendidos(c, s) > 0 && c.piezas.some(p => p.tipo === 'interruptor' && p.on && encendidos(c, simula({ piezas: c.piezas.map(q => (q === p ? Object.assign({}, q, { on: false }) : q)), cables: c.cables })) < encendidos(c, s))],
++    ['Regula el brillo', 'Prende un LED pasando por un potenciómetro.', (c, s) => sano(s) && encendidos(c, s) > 0 && tiene(c, p => p.tipo === 'potenciometro' && Math.abs(s.det[p.id].i) > 0.001)],
++    ['Independientes', 'Dos LED en paralelo, cada uno con su propia corriente.', (c, s) => { const l = c.piezas.filter(p => p.tipo === 'led' && s.det[p.id].est === 'ok'); return sano(s) && l.length >= 2 && l.every(p => s.det[p.id].i < s.total * 0.9); }]
++  ];
++
++  return { COLS, LED, PILAS, LUZ, TIPOS, EJEMPLOS, RETOS, hoyo, red, limpiaCircuito, nombres, simula };
++});
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/js/herramientas.js electrotaller/js/herramientas.js
+--- v2ref/js/herramientas.js	2026-12-24 13:18:15.494706269 -0400
++++ electrotaller/js/herramientas.js	2026-12-24 13:21:31.018653752 -0400
+@@ -7,6 +7,8 @@
+   const watts = w => (w ? ({ 0.25: '1/4', 0.5: '1/2' }[w] || w) + ' W' : 'más de 10 W');
+   const TINTA = { negro: '#1b1b1b', 'marrón': '#7a4420', rojo: '#cf2a27', naranja: '#ef7d1a', amarillo: '#f2cf1d', verde: '#2a9146', azul: '#2459c9', violeta: '#7f45b5', gris: '#8b9299', blanco: '#ffffff', dorado: '#c69a2e', plateado: '#c3c8cd' };
+ 
++  window.TINTAS = TINTA; // CAMBIO v3: la protoboard pinta las mismas franjas
++
+   function dibujaR(bandas) {
+     const x = bandas.length === 5 ? [82, 106, 130, 154, 196] : [84, 114, 144, 192];
+     return '<svg class="res-svg" viewBox="0 0 280 80" role="img" aria-label="Resistencia: ' + bandas.join(', ') + '">' +
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/js/lab-datos.js electrotaller/js/lab-datos.js
+--- v2ref/js/lab-datos.js	1969-12-31 20:00:00.000000000 -0400
++++ electrotaller/js/lab-datos.js	2026-12-24 13:21:30.997088001 -0400
+@@ -0,0 +1,68 @@
++/* LabCel Electronics — contenido del laboratorio (nuevo en v3).
++   Símbolos, esquemas y base del quiz: proyecto «Pequeños Genios», de Arez. */
++window.LabDatos = {
++  iconos: {
++    resistencia: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de resistencia\"><polyline points=\"4,32 12,32 17,20 25,44 33,20 41,44 47,32 60,32\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><\/svg>",
++    led: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de LED\"><line x1=\"4\" y1=\"32\" x2=\"20\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><polygon points=\"20,16 20,48 44,32\" fill=\"none\" stroke=\"#ff4d5e\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"44\" y1=\"16\" x2=\"44\" y2=\"48\" stroke=\"#ff4d5e\" stroke-width=\"3\"/><line x1=\"44\" y1=\"32\" x2=\"60\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><g stroke=\"#ff4d5e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"><line x1=\"34\" y1=\"12\" x2=\"42\" y2=\"4\"/><polyline points=\"35,4 42,4 42,11\"/><line x1=\"42\" y1=\"18\" x2=\"50\" y2=\"10\"/><polyline points=\"43,10 50,10 50,17\"/><\/g><\/svg>",
++    bateria: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de pila\"><text x=\"32\" y=\"18\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"800\">+<\/text><line x1=\"14\" y1=\"28\" x2=\"50\" y2=\"28\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"22\" y1=\"40\" x2=\"42\" y2=\"40\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"32\" y=\"56\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"800\">−<\/text><\/svg>",
++    interruptor: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de interruptor\"><line x1=\"4\" y1=\"42\" x2=\"16\" y2=\"42\" stroke=\"#ffd23f\" stroke-width=\"3\"/><circle cx=\"16\" cy=\"42\" r=\"4\" fill=\"#ff8a3d\"/><circle cx=\"48\" cy=\"42\" r=\"4\" fill=\"#ff8a3d\"/><line x1=\"48\" y1=\"42\" x2=\"60\" y2=\"42\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"16\" y1=\"42\" x2=\"43\" y2=\"20\" stroke=\"#ff8a3d\" stroke-width=\"3\"/><\/svg>",
++    capacitor: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de capacitor electrolítico\"><line x1=\"6\" y1=\"32\" x2=\"26\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"26\" y1=\"16\" x2=\"26\" y2=\"48\" stroke=\"#4dd8ff\" stroke-width=\"4\"/><path d=\"M38 16 Q34 32 38 48\" fill=\"none\" stroke=\"#4dd8ff\" stroke-width=\"4\"/><line x1=\"38\" y1=\"32\" x2=\"58\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><text x=\"19\" y=\"11\" fill=\"#fef8ec\" font-size=\"10\">+<\/text><\/svg>",
++    ldr: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de LDR\"><polyline points=\"4,34 10,34 15,24 22,42 29,24 36,42 41,34 48,34\" fill=\"none\" stroke=\"#4dd8ff\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g stroke=\"#ffd23f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"><line x1=\"12\" y1=\"8\" x2=\"22\" y2=\"18\"/><polyline points=\"14,18 22,18 22,10\"/><line x1=\"22\" y1=\"5\" x2=\"32\" y2=\"15\"/><polyline points=\"24,15 32,15 32,7\"/><\/g><\/svg>",
++    buzzer: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de buzzer\"><line x1=\"4\" y1=\"46\" x2=\"16\" y2=\"46\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"16\" y1=\"46\" x2=\"16\" y2=\"52\" stroke=\"#ffd23f\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"34\" r=\"20\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\"/><path d=\"M40 22 Q50 34 40 46\" fill=\"none\" stroke=\"#4dd8ff\" stroke-width=\"3\"/><path d=\"M46 16 Q60 34 46 52\" fill=\"none\" stroke=\"#4dd8ff\" stroke-width=\"2\"/><\/svg>",
++    motor: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de motor DC\"><line x1=\"4\" y1=\"32\" x2=\"14\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"50\" y1=\"32\" x2=\"60\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\"/><text x=\"32\" y=\"39\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"16\" font-family=\"monospace\">M<\/text><\/svg>",
++    potenciometro: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de potenciómetro\"><polyline points=\"4,40 10,40 15,30 22,48 29,30 36,48 41,40 48,40\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"26\" y1=\"10\" x2=\"26\" y2=\"30\" stroke=\"#4dd8ff\" stroke-width=\"3\"/><polygon points=\"19,16 26,6 33,16\" fill=\"#4dd8ff\"/><\/svg>",
++    transistor: "<svg viewBox=\"0 0 64 64\" aria-label=\"Símbolo de transistor NPN\"><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\"/><line x1=\"6\" y1=\"32\" x2=\"20\" y2=\"32\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"20\" y1=\"18\" x2=\"20\" y2=\"46\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"20\" y1=\"24\" x2=\"42\" y2=\"12\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"42\" y1=\"12\" x2=\"42\" y2=\"4\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"20\" y1=\"40\" x2=\"42\" y2=\"52\" stroke=\"#ffd23f\" stroke-width=\"3\"/><line x1=\"42\" y1=\"52\" x2=\"42\" y2=\"60\" stroke=\"#ffd23f\" stroke-width=\"3\"/><polygon points=\"34,44 43,53 32,49\" fill=\"#ffd23f\"/><\/svg>",
++    jumper: "<svg viewBox='0 0 64 64'><path d='M10 46 C10 16 54 16 54 46' fill='none' stroke='#ffd23f' stroke-width='4'/><circle cx='10' cy='46' r='5' fill='#ff8a3d'/><circle cx='54' cy='46' r='5' fill='#ff8a3d'/><\/svg>",
++    pulsador: "<svg viewBox='0 0 64 64'><line x1='5' y1='44' x2='20' y2='44' stroke='#ffd23f' stroke-width='3'/><line x1='44' y1='44' x2='59' y2='44' stroke='#ffd23f' stroke-width='3'/><circle cx='20' cy='44' r='4' fill='#ff8a3d'/><circle cx='44' cy='44' r='4' fill='#ff8a3d'/><line x1='20' y1='44' x2='44' y2='44' stroke='#4dd8ff' stroke-width='3'/><line x1='32' y1='44' x2='32' y2='20' stroke='#ff8a3d' stroke-width='4'/><circle cx='32' cy='17' r='5' fill='#ff8a3d'/><\/svg>",
++    fusible: "<svg viewBox='0 0 64 64'><line x1='5' y1='32' x2='18' y2='32' stroke='#ffd23f' stroke-width='3'/><rect x='18' y='22' width='28' height='20' rx='5' fill='none' stroke='#ff8a3d' stroke-width='3'/><line x1='24' y1='32' x2='40' y2='32' stroke='#4dd8ff' stroke-width='3'/><line x1='46' y1='32' x2='59' y2='32' stroke='#ffd23f' stroke-width='3'/><\/svg>",
++    rele: "<svg viewBox='0 0 64 64'><rect x='12' y='12' width='40' height='40' rx='6' fill='none' stroke='#ff8a3d' stroke-width='3'/><path d='M18 40 Q26 24 34 40' fill='none' stroke='#4dd8ff' stroke-width='3'/><line x1='34' y1='40' x2='48' y2='22' stroke='#ffd23f' stroke-width='3'/><\/svg>",
++    diodo: "<svg viewBox='0 0 64 64'><line x1='5' y1='32' x2='20' y2='32' stroke='#ffd23f' stroke-width='3'/><polygon points='20,16 20,48 44,32' fill='none' stroke='#4dd8ff' stroke-width='3'/><line x1='44' y1='16' x2='44' y2='48' stroke='#ff8a3d' stroke-width='4'/><line x1='44' y1='32' x2='59' y2='32' stroke='#ffd23f' stroke-width='3'/><\/svg>",
++    transformador: "<svg viewBox='0 0 64 64'><path d='M8 20 Q16 26 8 32 Q16 38 8 44' fill='none' stroke='#4dd8ff' stroke-width='3'/><path d='M56 20 Q48 26 56 32 Q48 38 56 44' fill='none' stroke='#4dd8ff' stroke-width='3'/><line x1='24' y1='12' x2='24' y2='52' stroke='#ff8a3d' stroke-width='3'/><line x1='40' y1='12' x2='40' y2='52' stroke='#ff8a3d' stroke-width='3'/><\/svg>",
++    microcontrolador: "<svg viewBox='0 0 64 64'><rect x='16' y='16' width='32' height='32' rx='4' fill='none' stroke='#ff8a3d' stroke-width='3'/><text x='32' y='37' text-anchor='middle' fill='#ffd23f' font-size='11' font-family='monospace'>MCU<\/text><g stroke='#4dd8ff' stroke-width='3'><line x1='8' y1='22' x2='16' y2='22'/><line x1='8' y1='32' x2='16' y2='32'/><line x1='8' y1='42' x2='16' y2='42'/><line x1='48' y1='22' x2='56' y2='22'/><line x1='48' y1='32' x2='56' y2='32'/><line x1='48' y1='42' x2='56' y2='42'/><\/g><\/svg>"
++  },
++  // [id, nombre, polaridad, para qué sirve, cómo probarlo con el tester]
++  componentes: [
++    ["resistencia", "Resistencia", "No tiene polaridad", "Frena la corriente. Protege al LED y reparte voltaje.", "En ohmios (Ω), con una pata fuera del circuito. Compara con sus colores."],
++    ["led", "LED", "Pata larga = +", "Prende solo si la corriente entra por la pata larga. Siempre va con resistencia.", "En modo diodo, punta roja en la pata larga: prende bajito. Al revés, nada."],
++    ["capacitor", "Capacitor", "Electrolítico: franja = −", "Guarda energía un momento y suaviza el voltaje. Los cerámicos no tienen polaridad.", "Descárgalo primero. En modo capacitancia, compara con lo que dice impreso."],
++    ["transistor", "Transistor", "Respeta sus 3 patas", "Una corriente chica en la base controla una grande. Sirve de interruptor o amplificador.", "En modo diodo (NPN), roja en la base: marca de 0,5 a 0,7 V con las otras dos patas."],
++    ["ldr", "LDR (fotorresistencia)", "No tiene polaridad", "Con luz baja su resistencia; a oscuras sube.", "En ohmios: tápala con el dedo y el valor debe subir."],
++    ["jumper", "Jumpers", "No tiene polaridad", "Cables para unir puntos en la protoboard sin soldar.", "En continuidad debe pitar. Si es intermitente, está roto por dentro."],
++    ["pulsador", "Pulsador", "No tiene polaridad", "Cierra el circuito solo mientras lo aprietas.", "En continuidad: pita apretado y calla suelto."],
++    ["interruptor", "Interruptor", "No tiene polaridad", "Abre o cierra el paso y se queda así.", "En continuidad: pita en una posición y en la otra no."],
++    ["buzzer", "Buzzer", "Respeta + y −", "Suena cuando recibe corriente. El activo solo necesita voltaje.", "Dale su voltaje (3 a 5 V) respetando el +. Debe sonar."],
++    ["motor", "Motor DC", "Al invertir, gira al revés", "Convierte corriente en giro. Al arrancar pide mucho más.", "En ohmios marca pocos ohmios. Si marca infinito, está abierto."],
++    ["bateria", "Pila o batería", "Respeta + y −", "Da la energía. Nunca unas sus polos directo.", "En voltaje DC: una de 9 V que marca menos de 7,5 V ya está gastada."],
++    ["potenciometro", "Potenciómetro", "No tiene polaridad", "Resistencia que cambias girando la perilla: volumen, brillo.", "Entre la pata del centro y un extremo, el valor cambia suave al girar."],
++    ["fusible", "Fusible", "No tiene polaridad", "Se funde y corta cuando pasa demasiada corriente.", "En continuidad debe pitar. Si no pita, está quemado: busca la causa antes de cambiarlo."],
++    ["rele", "Relé", "Mira el esquema impreso", "Una bobina chica mueve un contacto que maneja más corriente.", "Mide la bobina en ohmios. Al alimentarla debe sonar un «clic»."],
++    ["diodo", "Diodo rectificador", "Franja = − (cátodo)", "Deja pasar la corriente en un solo sentido.", "En modo diodo: de 0,5 a 0,7 V en un sentido y nada en el otro. Si pita, está en corto."],
++    ["transformador", "Transformador", "Primario y secundario", "Sube o baja voltaje de corriente alterna.", "Desenchufado y en ohmios: en uno que baja voltaje, el primario marca más que el secundario."],
++    ["microcontrolador", "Microcontrolador", "Mira el pin 1", "El cerebro que se programa, como el del Arduino.", "Mide su alimentación (5 V o 3,3 V). Sin energía, VCC y GND no deben pitar."]
++  ],
++  // [título, explicación, comparación, ejemplo para la protoboard, video, esquema]
++  teoria: [
++    ["Qué es un circuito", "La corriente necesita un camino cerrado: sale del + de la pila, pasa por la carga y vuelve al −. Si el camino se corta en cualquier punto, se detiene todo.", "Es como una pista de carreras: con un hueco, nadie da la vuelta.", "led", "a4mY3YMNLz8", "<svg viewBox=\"0 0 320 180\" xmlns=\"http://www.w3.org/2000/svg\"> <text x=\"50\" y=\"48\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"800\">+<\/text> <line x1=\"32\" y1=\"60\" x2=\"68\" y2=\"60\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <line x1=\"40\" y1=\"74\" x2=\"60\" y2=\"74\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <text x=\"50\" y=\"94\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"13\" font-weight=\"800\">−<\/text> <text x=\"50\" y=\"112\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"11\" font-weight=\"700\">PILA<\/text> <!-- camino cerrado --> <path d=\"M50 48 V28 H270 V90 H50 V94\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <polygon points=\"150,22 162,28 150,34\" fill=\"#fde047\"/> <text x=\"160\" y=\"18\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"700\">sale del +<\/text> <!-- carga --> <circle cx=\"270\" cy=\"60\" r=\"22\" fill=\"rgba(255,138,61,0.15)\" stroke=\"#ff8a3d\" stroke-width=\"3\"/> <text x=\"270\" y=\"64\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"12\" font-weight=\"700\">Carga<\/text> <polygon points=\"160,96 148,90 160,84\" fill=\"#fb923c\"/> <text x=\"160\" y=\"112\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"700\">regresa al −<\/text> <\/svg>"],
++    ["Polaridad", "Algunos componentes tienen sentido: LED, diodo, buzzer y capacitor electrolítico. Al revés no funcionan, y el capacitor hasta puede reventar. Resistencias, interruptores y cables van como quieras.", "Es como una puerta que solo abre hacia un lado.", "diodo", "dfX65z5hjpA", "<svg viewBox=\"0 0 420 230\" xmlns=\"http://www.w3.org/2000/svg\"> <text x=\"210\" y=\"18\" text-anchor=\"middle\" fill=\"#ffd23f\" font-size=\"14\" font-weight=\"800\">LED — ¡el sentido importa!<\/text> <!-- ===== BIEN CONECTADO (izquierda) ===== --> <rect x=\"20\" y=\"30\" width=\"175\" height=\"185\" rx=\"12\" fill=\"#0d2e24\" stroke=\"#4ade80\" stroke-width=\"2\"/> <text x=\"107\" y=\"50\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"12\" font-weight=\"800\">BIEN<\/text> <!-- LED brillante --> <ellipse cx=\"107\" cy=\"85\" rx=\"32\" ry=\"26\" fill=\"#ff4d5e\" stroke=\"#ffd23f\" stroke-width=\"3\"/> <text x=\"107\" y=\"90\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"13\" font-weight=\"800\">LED<\/text> <rect x=\"88\" y=\"108\" width=\"38\" height=\"11\" rx=\"2\" fill=\"#3a2828\"/> <!-- pata larga + --> <line x1=\"96\" y1=\"119\" x2=\"96\" y2=\"165\" stroke=\"#4ade80\" stroke-width=\"6\" stroke-linecap=\"round\"/> <text x=\"96\" y=\"182\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"800\">+ LARGA<\/text> <!-- pata corta − --> <line x1=\"118\" y1=\"119\" x2=\"118\" y2=\"148\" stroke=\"#fb923c\" stroke-width=\"6\" stroke-linecap=\"round\"/> <text x=\"118\" y=\"165\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"800\">− CORTA<\/text> <!-- rayos de luz --> <g stroke=\"#ffd23f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"> <line x1=\"85\" y1=\"55\" x2=\"72\" y2=\"42\"/><line x1=\"107\" y1=\"52\" x2=\"107\" y2=\"36\"/><line x1=\"129\" y1=\"55\" x2=\"142\" y2=\"42\"/> <\/g> <text x=\"107\" y=\"205\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"700\">¡enciende!<\/text> <!-- ===== AL REVÉS (derecha) ===== --> <rect x=\"225\" y=\"30\" width=\"175\" height=\"185\" rx=\"12\" fill=\"#2a1515\" stroke=\"#ff5c5c\" stroke-width=\"2\"/> <text x=\"312\" y=\"50\" text-anchor=\"middle\" fill=\"#ff5c5c\" font-size=\"12\" font-weight=\"800\">AL REVÉS<\/text> <!-- LED apagado --> <ellipse cx=\"312\" cy=\"85\" rx=\"32\" ry=\"26\" fill=\"#5a3030\" stroke=\"#7a4545\" stroke-width=\"2\"/> <text x=\"312\" y=\"90\" text-anchor=\"middle\" fill=\"#888\" font-size=\"13\" font-weight=\"800\">LED<\/text> <rect x=\"293\" y=\"108\" width=\"38\" height=\"11\" rx=\"2\" fill=\"#3a2828\"/> <!-- patas invertidas --> <line x1=\"301\" y1=\"119\" x2=\"301\" y2=\"148\" stroke=\"#fb923c\" stroke-width=\"6\" stroke-linecap=\"round\"/> <text x=\"301\" y=\"165\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"800\">− CORTA<\/text> <line x1=\"323\" y1=\"119\" x2=\"323\" y2=\"165\" stroke=\"#4ade80\" stroke-width=\"6\" stroke-linecap=\"round\"/> <text x=\"323\" y=\"182\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"800\">+ LARGA<\/text> <text x=\"312\" y=\"205\" text-anchor=\"middle\" fill=\"#ff5c5c\" font-size=\"11\" font-weight=\"700\">no enciende<\/text> <\/svg>"],
++    ["Símbolos", "Con estos dibujos se leen los esquemas de cualquier placa. En el LED, el triángulo es el + (ánodo) y la barra es el − (cátodo).", "Es el idioma escrito de la electrónica.", "interruptor", "65NP0aycYY4", "<svg viewBox=\"0 0 360 130\" xmlns=\"http://www.w3.org/2000/svg\"> <!-- R --> <text x=\"40\" y=\"18\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"12\" font-weight=\"700\">R<\/text> <path d=\"M15 60 h12 l6 -14 8 28 8 -28 8 28 6 -14 h12\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <!-- LED (símbolo de esquema) --> <text x=\"145\" y=\"18\" text-anchor=\"middle\" fill=\"#ff4d5e\" font-size=\"12\" font-weight=\"700\">LED<\/text> <line x1=\"100\" y1=\"58\" x2=\"118\" y2=\"58\" stroke=\"#fde047\" stroke-width=\"3\"/> <polygon points=\"118,38 118,78 150,58\" fill=\"none\" stroke=\"#ff4d5e\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <line x1=\"150\" y1=\"38\" x2=\"150\" y2=\"78\" stroke=\"#ff4d5e\" stroke-width=\"3.5\"/> <line x1=\"150\" y1=\"58\" x2=\"172\" y2=\"58\" stroke=\"#fde047\" stroke-width=\"3\"/> <!-- flechas de luz --> <g stroke=\"#ff4d5e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"> <line x1=\"138\" y1=\"32\" x2=\"152\" y2=\"18\"/> <polyline points=\"144,18 152,18 152,26\"/> <line x1=\"148\" y1=\"40\" x2=\"162\" y2=\"26\"/> <polyline points=\"154,26 162,26 162,34\"/> <\/g> <text x=\"110\" y=\"98\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"800\">+ ánodo<\/text> <text x=\"168\" y=\"98\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"800\">− cátodo<\/text> <text x=\"140\" y=\"118\" text-anchor=\"middle\" fill=\"#aaa\" font-size=\"10\">(pata larga)　　(pata corta)<\/text> <!-- PILA vertical --> <text x=\"230\" y=\"16\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"12\" font-weight=\"700\">PILA<\/text> <text x=\"230\" y=\"28\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"11\" font-weight=\"800\">+<\/text> <line x1=\"214\" y1=\"38\" x2=\"246\" y2=\"38\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <line x1=\"222\" y1=\"52\" x2=\"238\" y2=\"52\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <text x=\"230\" y=\"70\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"800\">−<\/text> <!-- SW --> <text x=\"310\" y=\"18\" text-anchor=\"middle\" fill=\"#ffd23f\" font-size=\"12\" font-weight=\"700\">SW<\/text> <circle cx=\"292\" cy=\"58\" r=\"5\" fill=\"#ffd23f\"/> <circle cx=\"328\" cy=\"58\" r=\"5\" fill=\"#ffd23f\"/> <line x1=\"292\" y1=\"58\" x2=\"318\" y2=\"40\" stroke=\"#4ade80\" stroke-width=\"3\"/> <\/svg>"],
++    ["Circuito en serie", "Un solo camino. La corriente es la misma en todos, el voltaje se reparte y las resistencias se suman: Rt = R1 + R2. Si uno falla, se apaga todo.", "Como las luces de Navidad antiguas: se quema un foquito y se apaga la tira.", "serie", "qnfztlaUa0s", "<svg viewBox=\"0 0 460 160\" xmlns=\"http://www.w3.org/2000/svg\"> <!-- Pila vertical --> <text x=\"42\" y=\"28\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"800\">+<\/text> <line x1=\"26\" y1=\"48\" x2=\"58\" y2=\"48\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <line x1=\"34\" y1=\"62\" x2=\"50\" y2=\"62\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <text x=\"42\" y=\"86\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"13\" font-weight=\"800\">−<\/text> <text x=\"42\" y=\"100\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"11\" font-weight=\"700\">PILA<\/text> <!-- Cable superior RECTO: desde + de la pila --> <line x1=\"42\" y1=\"48\" x2=\"42\" y2=\"28\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <line x1=\"42\" y1=\"28\" x2=\"100\" y2=\"28\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <!-- R1 en línea (zigzag horizontal) --> <polyline points=\"100,28 108,28 114,16 122,40 130,16 138,40 144,28 160,28\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <text x=\"130\" y=\"52\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"12\" font-weight=\"700\">R1 = 220<\/text> <!-- tramo recto entre R1 y R2 --> <line x1=\"160\" y1=\"28\" x2=\"180\" y2=\"28\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <!-- R2 en línea --> <polyline points=\"180,28 188,28 194,16 202,40 210,16 218,40 224,28 240,28\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <text x=\"210\" y=\"52\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"12\" font-weight=\"700\">R2 = 220<\/text> <!-- cierre superior e ida a la derecha --> <line x1=\"240\" y1=\"28\" x2=\"380\" y2=\"28\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <polygon points=\"300,20 312,28 300,36\" fill=\"#fde047\"/> <text x=\"300\" y=\"16\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"700\">SALE DEL POSITIVO (+)<\/text> <!-- Rt + símbolo de resistencia en verde --> <polyline points=\"405,28 410,28 414,18 420,38 426,18 432,38 436,28 445,28\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <text x=\"425\" y=\"52\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"800\">Rt<\/text> <text x=\"425\" y=\"75\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"20\" font-weight=\"800\">440<\/text> <text x=\"425\" y=\"93\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"700\">Ω<\/text> <!-- bajada y retorno RECTO al − --> <line x1=\"380\" y1=\"28\" x2=\"380\" y2=\"120\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <line x1=\"380\" y1=\"120\" x2=\"42\" y2=\"120\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <line x1=\"42\" y1=\"120\" x2=\"42\" y2=\"62\" stroke=\"#fde047\" stroke-width=\"3.5\"/> <polygon points=\"220,128 208,120 220,112\" fill=\"#fb923c\"/> <text x=\"220\" y=\"144\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"700\">REGRESA AL NEGATIVO (−)<\/text> <\/svg>"],
++    ["Circuito en paralelo", "Cada componente tiene su propio camino. El voltaje es igual en todos y las corrientes se suman. Con dos resistencias: Rt = (R1 × R2) ÷ (R1 + R2), siempre menor que la más chica.", "Como las luces de tu casa: apagas una y las demás siguen.", "paralelo", "qnfztlaUa0s", "<svg viewBox=\"0 0 460 190\" xmlns=\"http://www.w3.org/2000/svg\"> <text x=\"42\" y=\"46\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"800\">+<\/text> <line x1=\"26\" y1=\"68\" x2=\"58\" y2=\"68\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <line x1=\"34\" y1=\"82\" x2=\"50\" y2=\"82\" stroke=\"#fde047\" stroke-width=\"4\" stroke-linecap=\"round\"/> <text x=\"42\" y=\"108\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"13\" font-weight=\"800\">−<\/text> <text x=\"42\" y=\"122\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"11\" font-weight=\"700\">PILA<\/text> <path d=\"M42 46 V18 H300\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <polygon points=\"120,12 132,18 120,24\" fill=\"#fde047\"/> <text x=\"250\" y=\"12\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"700\">SALE DEL POSITIVO (+)<\/text> <path d=\"M42 108 V155 H300\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <text x=\"250\" y=\"172\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"11\" font-weight=\"700\">REGRESA AL NEGATIVO (−)<\/text> <!-- R1 --> <line x1=\"170\" y1=\"18\" x2=\"170\" y2=\"50\" stroke=\"#fde047\" stroke-width=\"3\"/> <path d=\"M170 50 v8 l-12 10 24 10 -24 10 12 10 v8\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <text x=\"196\" y=\"92\" fill=\"#fb923c\" font-size=\"12\" font-weight=\"700\">R1 = 220<\/text> <line x1=\"170\" y1=\"106\" x2=\"170\" y2=\"155\" stroke=\"#fde047\" stroke-width=\"3\"/> <!-- R2 --> <line x1=\"300\" y1=\"18\" x2=\"300\" y2=\"50\" stroke=\"#fde047\" stroke-width=\"3\"/> <path d=\"M300 50 v8 l-12 10 24 10 -24 10 12 10 v8\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <text x=\"326\" y=\"92\" fill=\"#fb923c\" font-size=\"12\" font-weight=\"700\">R2 = 220<\/text> <line x1=\"300\" y1=\"106\" x2=\"300\" y2=\"155\" stroke=\"#fde047\" stroke-width=\"3\"/> <!-- Rt + símbolo de resistencia en verde --> <polyline points=\"410,70 415,70 419,60 425,80 431,60 437,80 441,70 450,70\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/> <text x=\"430\" y=\"95\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"800\">Rt<\/text> <text x=\"430\" y=\"118\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"20\" font-weight=\"800\">110<\/text> <text x=\"430\" y=\"136\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"13\" font-weight=\"700\">Ω<\/text> <\/svg>"],
++    ["Ley de Ohm", "Voltaje = corriente × resistencia. Más voltaje empuja más corriente; más resistencia la frena. Tapa en el triángulo lo que buscas y te queda la cuenta.", "El voltaje es la presión del agua, la resistencia es el grifo y la corriente es el agua que sale.", "divisor", "YEnODeoN7Ys", "<svg viewBox=\"0 0 300 150\" xmlns=\"http://www.w3.org/2000/svg\"> <polygon points=\"150,18 55,115 245,115\" fill=\"none\" stroke=\"#ff8a3d\" stroke-width=\"3\"/> <text x=\"150\" y=\"55\" text-anchor=\"middle\" fill=\"#ffd23f\" font-size=\"22\" font-weight=\"800\">V<\/text> <text x=\"95\" y=\"105\" text-anchor=\"middle\" fill=\"#4ade80\" font-size=\"18\" font-weight=\"800\">I<\/text> <text x=\"205\" y=\"105\" text-anchor=\"middle\" fill=\"#fb923c\" font-size=\"18\" font-weight=\"800\">R<\/text> <text x=\"150\" y=\"140\" text-anchor=\"middle\" fill=\"#fef8ec\" font-size=\"12\">V = I × R · I = V ÷ R · R = V ÷ I<\/text> <\/svg>"]
++  ],
++  // [pregunta, opciones, correcta, por qué]
++  quiz: [
++    ["¿Para qué sirve la resistencia junto a un LED?", ["Para que brille más", "Para limitar la corriente y que no se queme", "Para guardar energía", "Para cambiarle el color"], 1, "Sin ella, la corriente sube hasta quemar el LED."],
++    ["¿Cuál es la pata positiva de un LED nuevo?", ["La corta", "La que está al lado plano", "La larga", "Cualquiera de las dos"], 2, "Larga = +. El lado plano marca el −."],
++    ["¿Cuál de estos componentes no tiene polaridad?", ["LED", "Diodo", "Resistencia", "Capacitor electrolítico"], 2, "La resistencia funciona igual en los dos sentidos."],
++    ["¿Qué hace un interruptor?", ["Abre o cierra el paso de la corriente", "Guarda energía por un momento", "Cambia su resistencia con la luz", "Sube el voltaje de la pila"], 0, "Es la puerta del circuito."],
++    ["En paralelo, si se apaga un LED, ¿qué pasa con los demás?", ["Se apagan también", "Siguen prendidos", "Se queman", "Cambian de color"], 1, "Cada uno tiene su propio camino."],
++    ["Según la Ley de Ohm, la corriente es…", ["V × R", "R ÷ V", "V + R", "V ÷ R"], 3, "I = V ÷ R: 5 V entre 1.000 Ω son 5 mA."],
++    ["¿Qué es un potenciómetro?", ["Una pila pequeña", "Una resistencia que se regula", "Un tipo de LED", "Un sensor de luz"], 1, "Por eso sirve para volumen o brillo."],
++    ["Dos resistencias de 220 Ω en serie dan…", ["110 Ω", "220 Ω", "440 Ω", "48.400 Ω"], 2, "En serie se suman."],
++    ["Dos resistencias de 220 Ω en paralelo dan…", ["110 Ω", "220 Ω", "440 Ω", "22 Ω"], 0, "Dos iguales en paralelo dan la mitad."],
++    ["Una resistencia amarillo, violeta, rojo y dorado es de…", ["470 Ω", "4,7 kΩ", "47 kΩ", "7,4 kΩ"], 1, "4, 7 y dos ceros: 4.700 Ω, con ±5 %."],
++    ["Vas a medir ohmios en una placa. ¿Qué haces primero?", ["Subo la escala de voltaje", "Quito la alimentación y descargo los capacitores", "Pongo las puntas en el enchufe", "Cambio el fusible"], 1, "Con energía, la lectura sale mal y puedes dañar el tester."],
++    ["¿Dónde está el − en un capacitor electrolítico?", ["En la pata larga", "En la franja del costado", "En la tapa de aluminio", "No importa"], 1, "Al revés se calienta y puede reventar."],
++    ["Un fusible se quemó. ¿Qué haces?", ["Pongo uno de más amperios", "Lo puenteo con un cable", "Busco la falla y pongo uno del mismo valor", "Lo dejo sin fusible"], 2, "El fusible avisó de un problema: si lo agrandas, se quema otra cosa."]
++  ]
++};
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/js/laboratorio.js electrotaller/js/laboratorio.js
+--- v2ref/js/laboratorio.js	1969-12-31 20:00:00.000000000 -0400
++++ electrotaller/js/laboratorio.js	2026-12-24 13:23:57.495901496 -0400
+@@ -0,0 +1,327 @@
++/* LabCel Electronics — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
++   app.js lo arranca y le pasa sus herramientas (guardar, avisar, dibujar textos seguros). */
++window.Laboratorio = function (App) {
++  'use strict';
++  const K = window.Circuito, C = window.Calc, DAT = window.LabDatos, { $, esc, avisa, persiste } = App, b = C.bonito;
++  const L = () => App.datos().lab;
++  const clon = o => JSON.parse(JSON.stringify(o));
++
++  // ───────── Medidas de la protoboard ─────────
++  const P = 22, X0 = 24, ANCHO = X0 * 2 + (K.COLS - 1) * P, ALTO = 336, Y = { '+': 24, '-': 312 };
++  const xy = h => { const o = K.hoyo(h); return { x: X0 + o.col * P, y: o.z === 't' ? 58 + o.fila * P : o.z === 'b' ? 190 + o.fila * P : Y[o.z] }; };
++  const TODOS = [];
++  for (let c = 0; c < K.COLS; c++) { TODOS.push('+:' + c, '-:' + c); for (let f = 0; f < 5; f++) TODOS.push('t:' + c + ':' + f, 'b:' + c + ':' + f); }
++  const ocupados = (menos) => new Set(L().piezas.filter(p => p.id !== menos).flatMap(p => [p.a, p.b]).concat(L().cables.flat()));
++
++  let sel = null, pendiente = null, midiendo = false, puntas = [], agarre = null, sim = null, reto = 0;
++  const pieza = id => L().piezas.find(p => p.id === id);
++  const historial = [];
++  const recuerda = () => { historial.push(JSON.stringify({ piezas: L().piezas, cables: L().cables })); if (historial.length > 60) historial.shift(); };
++  function cambia(f) { recuerda(); f(); refresca(); persiste(); }
++  function pon(c) { Object.assign(L(), K.limpiaCircuito(c)); sel = null; pendiente = null; puntas = []; }
++
++  // ───────── Dibujo ─────────
++  const grueso = { bateria: 0, resistencia: 20, led: 11, interruptor: 19, pulsador: 12, potenciometro: 14, ldr: 11, diodo: 15, capacitor: 13, motor: 16, buzzer: 15, fusible: 18 };
++  function cuerpo(p, d) {
++    const on = d.est === 'ok';
++    switch (p.tipo) {
++      case 'resistencia': {
++        const f = C.aBandas(p.ohm, 4), t = window.TINTAS;
++        return '<rect x="-20" y="-7" width="40" height="14" rx="6" fill="#e5cfa4" stroke="' + (d.est ? '#d3261c' : '#94794a') + '" stroke-width="' + (d.est ? 2.5 : 1) + '"/>' + (f ? f.bandas.map((c, i) => '<rect x="' + [-14, -7, 0, 11][i] + '" y="-7" width="4" height="14" fill="' + t[c] + '"/>').join('') : '');
++      }
++      case 'led': {
++        const c = K.LED[p.color], q = d.est === 'quema', b1 = d.brillo || 0;
++        return (b1 > 0.05 ? '<circle r="' + (14 + 16 * b1) + '" fill="' + (q ? '#fff' : c[1]) + '" opacity="' + (0.15 + 0.35 * b1).toFixed(2) + '"/>' : '') +
++          '<path d="M8 -8 A11 11 0 1 0 8 8 Z" fill="' + (q ? '#3a2a2a' : b1 > 0.05 ? c[1] : c[2]) + '" stroke="#2a1517" stroke-width="1.2"/>' + (q ? '<path d="M-6 -6L4 5M4 -6L-6 5" stroke="#ff6a4d" stroke-width="2.5"/>' : '<circle cx="-4" cy="-4" r="2.6" fill="#fff" opacity=".55"/>');
++      }
++      case 'interruptor': return '<rect x="-19" y="-9" width="38" height="18" rx="9" fill="' + (p.on ? '#1f8a45' : '#6d7780') + '" stroke="#22292f"/><circle cx="' + (p.on ? 10 : -10) + '" r="7" fill="#fff" stroke="#22292f"/>';
++      case 'pulsador': return '<rect x="-12" y="-12" width="24" height="24" rx="4" fill="#39434c" stroke="#161b20"/><circle r="' + (p.on ? 6 : 8) + '" fill="' + (p.on ? '#ff9a3d' : '#d8dde1') + '" stroke="#161b20"/>';
++      case 'potenciometro': { const a = (-135 + 270 * p.pos / 100) * Math.PI / 180; return '<circle r="14" fill="#2f63a8" stroke="#173761"/><circle r="8" fill="#e8edf2"/><path d="M0 0L' + (8 * Math.sin(a)).toFixed(1) + ' ' + (-8 * Math.cos(a)).toFixed(1) + '" stroke="#17212b" stroke-width="2.6"/>'; }
++      case 'ldr': return '<circle r="11" fill="' + { sol: '#ffd9a0', cuarto: '#d79a5c', oscuro: '#6e5138' }[p.luz] + '" stroke="#5b3a20"/><path d="M-7 5V-5H-3V5H1V-5H5V5" fill="none" stroke="#8d2c1d" stroke-width="1.8"/>';
++      case 'diodo': return '<rect x="-14" y="-6" width="28" height="12" rx="2" fill="#23282d" stroke="' + (d.est === 'quema' ? '#ff4a35' : '#000') + '"/><rect x="7" y="-6" width="4" height="12" fill="#dfe4e8"/>';
++      case 'capacitor': return '<rect x="-13" y="-10" width="26" height="20" rx="4" fill="' + (d.est === 'reves' ? '#a3261c' : '#26477a') + '" stroke="#12233d"/><rect x="6" y="-10" width="6" height="20" fill="#cdd8e6"/><path d="M7.500 0h3" stroke="#12233d" stroke-width="2"/>';
++      case 'motor': return '<circle r="16" fill="#aeb6bd" stroke="#4d5861" stroke-width="2"/><g' + (on ? ' class="gira"' + (d.sentido < 0 ? ' style="animation-direction:reverse"' : '') : '') + '><path d="M-11 0H11M0 -11V11" stroke="#17212b" stroke-width="3.500" stroke-linecap="round"/><circle cx="8" r="2.5" fill="#f2c500"/></g>';
++      case 'buzzer': return (on ? '<circle class="onda" r="16" fill="none" stroke="#0bb4e4" stroke-width="2.500"/>' : '') + '<circle r="15" fill="#22282e" stroke="#000"/><circle r="3.500" fill="#77828b"/>';
++      case 'fusible': return '<rect x="-18" y="-6" width="36" height="12" rx="3" fill="#dff1f7" stroke="#77868f"/><rect x="-18" y="-6" width="7" height="12" fill="#a9b3ba"/><rect x="11" y="-6" width="7" height="12" fill="#a9b3ba"/>' + (p.fundido ? '<path d="M-10 0h6M4 0h6" stroke="#d3261c" stroke-width="2"/><circle r="4" fill="#5b4a45" opacity=".6"/>' : '<path d="M-10 0H10" stroke="#59656d" stroke-width="1.600"/>');
++    }
++    return '';
++  }
++  const detalle = p => ({ resistencia: () => b(p.ohm, 'Ω'), potenciometro: () => b(p.ohm * p.pos / 100, 'Ω'), capacitor: () => b(p.uf * 1e-6, 'F'), bateria: () => b(p.v, 'V'), fusible: () => b(p.ma / 1000, 'A') }[p.tipo] || (() => ''))();
++
++  function dibuja() {
++    const nom = sim.nombres, l = L(), pilas = l.piezas.filter(p => p.tipo === 'bateria');
++    let s = '<rect x="0" y="0" width="' + ANCHO + '" height="' + ALTO + '" rx="10" fill="#f4efe2" stroke="#cfc6b0"/><rect x="0" y="157" width="' + ANCHO + '" height="22" fill="#e2dac6"/>' +
++      '<path d="M14 11H' + (ANCHO - 14) + '" stroke="#d3261c" stroke-width="2"/><path d="M14 325H' + (ANCHO - 14) + '" stroke="#1f5fbf" stroke-width="2"/><text x="6" y="29" class="riel" fill="#d3261c">+</text><text x="7" y="316" class="riel" fill="#1f5fbf">−</text>';
++    const red1 = pendiente && K.red(pendiente);
++    TODOS.forEach(h => { const q = xy(h); s += '<circle class="hoyo' + (h === pendiente ? ' elegido' : red1 === K.red(h) ? ' misma' : '') + '" data-hoyo="' + h + '" cx="' + q.x + '" cy="' + q.y + '" r="4"/><circle data-hoyo="' + h + '" cx="' + q.x + '" cy="' + q.y + '" r="10.500" fill="transparent"/>'; });
++
++    l.piezas.filter(p => p.tipo !== 'bateria').forEach(p => {
++      const A = xy(p.a), B = xy(p.b), d = sim.det[p.id], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ang = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, act = sel === p.id;
++      s += '<g class="pieza' + (act ? ' activa' : '') + '" data-pieza="' + p.id + '" tabindex="0" role="button" aria-label="' + nom[p.id] + ', ' + K.TIPOS[p.tipo].n + '"><path d="M' + A.x + ' ' + A.y + 'L' + B.x + ' ' + B.y + '" stroke="#8c979f" stroke-width="3" stroke-linecap="round"/>' +
++        '<path d="M' + A.x + ' ' + A.y + 'L' + B.x + ' ' + B.y + '" stroke="transparent" stroke-width="20"/><g transform="translate(' + mx + ' ' + my + ') rotate(' + ang.toFixed(1) + ')">' + (act ? '<rect class="marco" x="' + (-grueso[p.tipo] - 6) + '" y="-20" width="' + (grueso[p.tipo] * 2 + 12) + '" height="40" rx="8"/>' : '') + cuerpo(p, d) + '</g>' +
++        (K.TIPOS[p.tipo].polar ? '<text class="signo" x="' + (A.x + (B.x - A.x) * 0.17) + '" y="' + (A.y + (B.y - A.y) * 0.17 - 5) + '">+</text>' : '') +
++        '<text class="rotulo" x="' + mx + '" y="' + (my + (Math.abs(ang % 180) > 45 && Math.abs(ang % 180) < 135 ? 4 : 27)) + '"' + (Math.abs(ang % 180) > 45 && Math.abs(ang % 180) < 135 ? ' dx="34"' : '') + '>' + nom[p.id] + (detalle(p) ? ' ' + detalle(p) : '') + '</text></g>';
++    });
++    pilas.forEach((p, i) => {
++      const A = xy(p.a), B = xy(p.b), y = 168 + (i - (pilas.length - 1) / 2) * 62, act = sel === p.id;
++      const cab = (q, y0, c) => '<path d="M-26 ' + y0 + 'C-4 ' + y0 + ' ' + (q.x - 26) + ' ' + q.y + ' ' + q.x + ' ' + q.y + '" fill="none" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>';
++      s += '<g class="pieza' + (act ? ' activa' : '') + '" data-pieza="' + p.id + '" tabindex="0" role="button" aria-label="' + nom[p.id] + '">' + cab(A, y - 12, '#d3261c') + cab(B, y + 12, '#3b7ddd') +
++        '<rect class="marco" x="-120" y="' + (y - 28) + '" width="98" height="56" rx="9" style="' + (act ? '' : 'display:none') + '"/><rect x="-114" y="' + (y - 22) + '" width="86" height="44" rx="6" fill="#23282d" stroke="' + (sim.det[p.id].est === 'corto' ? '#ff3b2b' : '#000') + '" stroke-width="' + (sim.det[p.id].est === 'corto' ? 4 : 1) + '"/><path d="M-114 ' + (y + 6) + 'v10a6 6 0 0 0 6 6h74a6 6 0 0 0 6 -6v-10z" fill="#0bb4e4"/>' +
++        '<text x="-72" y="' + (y + 1) + '" class="volt">' + detalle(p) + '</text><text x="-36" y="' + (y - 8) + '" class="signo" style="fill:#ff7b70">+</text><text x="-36" y="' + (y + 17) + '" class="signo" style="fill:#fff">−</text></g>';
++    });
++    const COL = ['#e0a100', '#1f8a45', '#7a3fb0', '#d9661f', '#0b8fb8', '#b03a78'];
++    l.cables.forEach((c, i) => {
++      const A = xy(c[0]), B = xy(c[1]), z = c.map(h => h[0]), col = z.includes('+') ? '#d3261c' : z.includes('-') ? '#3b7ddd' : COL[i % COL.length];
++      const dx = B.x - A.x, dy = B.y - A.y, comba = Math.min(26, 8 + Math.hypot(dx, dy) * 0.1), n = Math.hypot(dx, dy) || 1, d = 'M' + A.x + ' ' + A.y + 'Q' + ((A.x + B.x) / 2 - dy / n * comba).toFixed(1) + ' ' + ((A.y + B.y) / 2 + dx / n * comba).toFixed(1) + ' ' + B.x + ' ' + B.y;
++      s += '<g class="cable' + (sel === 'c' + i ? ' activa' : '') + '" data-cable="' + i + '"><path d="' + d + '" stroke="transparent" stroke-width="14"/>' + (sel === 'c' + i ? '<path d="' + d + '" stroke="#0bb4e4" stroke-width="10" opacity=".5"/>' : '') + '<path d="' + d + '" stroke="' + col + '" stroke-width="4.500" stroke-linecap="round"/></g>';
++    });
++    const act = typeof sel === 'number' && pieza(sel);
++    if (act) ['a', 'b'].forEach(k => { const q = xy(act[k]); s += '<circle class="pata" data-pata="' + k + '" cx="' + q.x + '" cy="' + q.y + '" r="8"/>'; });
++    puntas.forEach((h, i) => { const q = xy(h); s += '<g pointer-events="none"><path d="M' + q.x + ' ' + q.y + 'l14 -34" stroke="' + (i ? '#23282d' : '#d3261c') + '" stroke-width="7" stroke-linecap="round"/><circle cx="' + q.x + '" cy="' + q.y + '" r="4" fill="#fff" stroke="' + (i ? '#23282d' : '#d3261c') + '" stroke-width="2"/></g>'; });
++    $('#placa').innerHTML = s;
++  }
++
++  // ───────── Panel de la derecha ─────────
++  const op = (l, v) => l.map(([x, t]) => '<option value="' + x + '"' + (String(x) === String(v) ? ' selected' : '') + '>' + t + '</option>').join('');
++  const campo = (k, t, html) => '<div class="campo"><label for="p-' + k + '">' + t + '</label>' + html + '</div>';
++  function controles(p) {
++    switch (p.tipo) {
++      case 'bateria': return campo('v', 'Voltaje', '<select id="p-v" data-p="v">' + op(Object.keys(K.PILAS).map(Number).sort((x, y) => x - y).map(v => [v, b(v, 'V') + (v === 5 ? ' (USB)' : '')]), p.v) + '</select>');
++      case 'resistencia': return campo('ohm', 'Valor', '<input id="p-ohm" data-p="ohm" value="' + b(p.ohm).replace(' ', '') + '" autocomplete="off">') + '<div class="chips">' + [220, 330, 470, 1000, 4700, 10000].map(v => '<button type="button" class="chip" data-ohm="' + v + '" aria-pressed="' + (v === p.ohm) + '">' + b(v, 'Ω') + '</button>').join('') + '</div>';
++      case 'led': return campo('color', 'Color', '<select id="p-color" data-p="color">' + op(Object.keys(K.LED).map(c => [c, c[0].toUpperCase() + c.slice(1)]), p.color) + '</select>');
++      case 'ldr': return campo('luz', 'Luz que recibe', '<select id="p-luz" data-p="luz">' + op([['sol', 'Mucha luz (300 Ω)'], ['cuarto', 'Cuarto normal (5 kΩ)'], ['oscuro', 'Oscuro (200 kΩ)']], p.luz) + '</select>');
++      case 'potenciometro': return campo('ohm', 'Valor total', '<select id="p-ohm" data-p="ohm">' + op([1000, 5000, 10000, 50000, 100000].map(v => [v, b(v, 'Ω')]), p.ohm) + '</select>') + campo('pos', 'Perilla', '<input type="range" id="p-pos" data-p="pos" min="0" max="100" value="' + p.pos + '">');
++      case 'capacitor': return campo('uf', 'Valor en µF', '<input id="p-uf" data-p="uf" type="number" min="0.001" step="any" value="' + p.uf + '">');
++      case 'fusible': return campo('ma', 'Aguanta', '<select id="p-ma" data-p="ma">' + op([100, 250, 500, 1000, 2000].map(v => [v, b(v / 1000, 'A')]), p.ma) + '</select>') + (p.fundido ? '<button type="button" class="btn principal" data-h="cambiar">Cambiar fusible</button>' : '');
++      case 'interruptor': return '<button type="button" class="btn principal" data-h="on">' + (p.on ? 'Apagar' : 'Prender') + '</button>';
++      case 'pulsador': return '<button type="button" class="btn principal" data-h="on">' + (p.on ? 'Soltar' : 'Apretar') + '</button>';
++    }
++    return '';
++  }
++  function lecturas(p) {
++    const d = sim.det[p.id], f = [['Voltaje', b(Math.abs(d.v) < 1e-3 ? 0 : d.v, 'V')], ['Corriente', b(Math.abs(d.i) < 1e-6 ? 0 : d.i, 'A')]];
++    if (d.p > 1e-5) f.push(['Potencia', b(d.p, 'W')]);
++    return '<dl class="filas">' + f.map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>';
++  }
++  function panel() {
++    const p = typeof sel === 'number' ? pieza(sel) : null, cab = typeof sel === 'string' && L().cables[+sel.slice(1)];
++    $('#labPanel').innerHTML = p ? '<h3>' + sim.nombres[p.id] + ' · ' + K.TIPOS[p.tipo].n + '</h3>' + controles(p) + '<div id="labLect">' + lecturas(p) + '</div><div class="chips">' + (p.tipo === 'interruptor' || p.tipo === 'pulsador' ? '' : '<button type="button" class="chip" data-h="girar">Invertir patas</button>') + '<button type="button" class="chip" data-h="quitar">Quitar</button></div>'
++      : cab ? '<h3>Cable</h3><p class="suave">Une dos puntos de la placa.</p><div class="chips" style="margin-top:12px"><button type="button" class="chip" data-h="quitar">Quitar cable</button></div>'
++      : '<h3>Cómo se usa</h3><ul class="ayuda"><li>Toca un componente de arriba y aparece en la placa.</li><li>Para poner un cable, toca un agujero y luego otro.</li><li>Arrastra una pieza para moverla. Si la tocas, arrastra sus patas celestes.</li><li>Los 5 agujeros de una columna están unidos por dentro.</li></ul>';
++  }
++  function estado() {
++    $('#labAvisos').innerHTML = sim.avisos.slice(0, 4).map(a => '<p class="nota ' + a[0] + '">' + esc(a[1]) + '</p>').join('');
++    $('#btnMedir').setAttribute('aria-pressed', String(midiendo));
++    $('#labTester').hidden = !midiendo;
++    $('#labTester').innerHTML = midiendo ? '<b>' + (sim.lectura == null ? '---' : (Math.abs(sim.lectura) < 0.005 ? '0,00' : C.redondea(sim.lectura, 2).toFixed(2).replace('.', ','))) + ' V</b><span>' + (puntas.length === 0 ? 'Toca un agujero para la punta roja' : puntas.length === 1 ? 'Ahora la punta negra' : 'Voltaje entre las dos puntas') + '</span>' : '';
++    const r = K.RETOS[reto], ok = r[2](L(), sim);
++    $('#labReto').className = 'reto' + (ok ? ' hecho' : '');
++    $('#labReto').innerHTML = '<div><b>' + (ok ? '✓ Reto logrado: ' : 'Reto ' + (reto + 1) + ' de ' + K.RETOS.length + ': ') + r[0] + '</b><span>' + r[1] + '</span></div><button type="button" class="chip" id="otroReto">' + (ok ? 'Siguiente' : 'Otro reto') + '</button>';
++    $('#btnDeshacer').disabled = !historial.length;
++  }
++  function calcula() { // los fusibles que saltan se quedan fundidos
++    sim = K.simula(L(), midiendo && puntas.length === 2 ? puntas : null);
++    if (sim.fundidos.length) L().piezas.forEach(p => { if (sim.fundidos.includes(p.id)) p.fundido = true; });
++  }
++  function refresca(sinPanel) { calcula(); dibuja(); if (sinPanel) { const p = pieza(sel); if (p) $('#labLect').innerHTML = lecturas(p); } else panel(); estado(); }
++
++  // ───────── Acciones ─────────
++  function agrega(tipo) {
++    if (L().piezas.length >= 40) return avisa('La placa ya está llena.');
++    const u = ocupados(), i = K.TIPOS[tipo].ini;
++    let a, z;
++    if (tipo === 'bateria') {
++      if (L().piezas.filter(p => p.tipo === tipo).length >= 3) return avisa('Máximo 3 pilas.');
++      for (let c = 0; c < K.COLS && !a; c++) if (!u.has('+:' + c) && !u.has('-:' + c)) { a = '+:' + c; z = '-:' + c; }
++    } else busca: for (const limpio of [true, false]) for (const zona of ['t', 'b']) for (let f = 1; f < 5; f += 2) for (let c = 1; c + 4 < K.COLS; c += limpio ? 1 : 1) {
++      const h = [zona + ':' + c + ':' + f, zona + ':' + (c + 4) + ':' + f];
++      const red = new Set([...u].map(K.red)), cruza = L().piezas.some(p => { const A = K.hoyo(p.a), B = K.hoyo(p.b); return A.z === zona && Math.abs(A.fila - f) < 2 && Math.min(A.col, B.col) < c + 4 && Math.max(A.col, B.col) > c; });
++      if (u.has(h[0]) || u.has(h[1]) || cruza || (limpio && (red.has(zona + c) || red.has(zona + (c + 4))))) continue;
++      a = h[0]; z = h[1]; break busca;
++    }
++    if (!a || !z) return avisa('No queda espacio. Quita o mueve algo.');
++    cambia(() => { const n = Math.max(0, ...L().piezas.map(p => p.id)) + 1; L().piezas.push(Object.assign({ id: n, tipo, a, b: z }, i)); sel = n; pendiente = null; });
++  }
++  function quita() {
++    if (sel == null) return;
++    cambia(() => { if (typeof sel === 'string') L().cables.splice(+sel.slice(1), 1); else L().piezas = L().piezas.filter(p => p.id !== sel); sel = null; });
++  }
++  function libreEn(h, u) { // si el agujero está ocupado, usa otro de la misma columna
++    if (!u.has(h)) return h;
++    const o = K.hoyo(h);
++    if (o.z === '+' || o.z === '-') return TODOS.filter(x => x[0] === o.z && !u.has(x)).sort((p, q) => Math.abs(K.hoyo(p).col - o.col) - Math.abs(K.hoyo(q).col - o.col))[0];
++    return TODOS.find(x => K.red(x) === K.red(h) && !u.has(x));
++  }
++  function tocaHoyo(h) {
++    if (midiendo) { if (puntas.length === 2) puntas = []; if (puntas[0] !== h) puntas.push(h); return refresca(); }
++    if (!pendiente) { pendiente = h; sel = null; return refresca(); }
++    if (pendiente === h) { pendiente = null; return refresca(); }
++    if (K.red(pendiente) === K.red(h)) { pendiente = h; refresca(); return avisa('Esos dos agujeros ya están unidos por dentro.'); }
++    const u = ocupados(), a = libreEn(pendiente, u); if (a) u.add(a); const z = libreEn(h, u);
++    if (!a || !z) { pendiente = null; refresca(); return avisa('Esa columna está llena. Usa otra.'); }
++    cambia(() => { L().cables.push([a, z]); pendiente = null; });
++  }
++  function mueve(p, dc, df) { // devuelve los agujeros nuevos o null si no entra
++    const u = ocupados(p.id), n = [p.a, p.b].map(h => {
++      const o = K.hoyo(h), col = o.col + dc; if (col < 0 || col >= K.COLS) return null;
++      if (o.z === '+' || o.z === '-') return o.z + ':' + col;
++      const i = (o.z === 'b' ? 5 : 0) + o.fila + df; return i < 0 || i > 9 ? null : (i > 4 ? 'b' : 't') + ':' + col + ':' + i % 5;
++    });
++    return n.every(h => h && !u.has(h)) ? n : null;
++  }
++
++  // ───────── Mouse, dedo y teclado ─────────
++  const svg = $('#placa');
++  const punto = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return { x: q.x, y: q.y }; };
++  svg.addEventListener('pointerdown', e => {
++    if (e.button || midiendo) return;
++    const pata = e.target.closest('[data-pata]'), g = e.target.closest('[data-pieza]');
++    if (!pata && !g) return;
++    const id = pata ? sel : +g.dataset.pieza, p = pieza(id);
++    agarre = { id, pata: pata && pata.dataset.pata, q: punto(e), a: p.a, b: p.b, movio: false };
++    svg.setPointerCapture(e.pointerId); e.preventDefault();
++  });
++  svg.addEventListener('pointermove', e => {
++    if (!agarre) return;
++    const p = pieza(agarre.id), q = punto(e);
++    if (!agarre.movio && Math.hypot(q.x - agarre.q.x, q.y - agarre.q.y) < 7) return;
++    if (!agarre.movio) { recuerda(); agarre.movio = true; sel = agarre.id; pendiente = null; panel(); }
++    if (agarre.pata) {
++      const u = ocupados(p.id); u.add(p[agarre.pata === 'a' ? 'b' : 'a']);
++      const h = TODOS.filter(x => !u.has(x)).reduce((m, x) => { const k = xy(x), d = Math.hypot(k.x - q.x, k.y - q.y); return d < m[1] ? [x, d] : m; }, [null, 1e9])[0];
++      if (h && h !== p[agarre.pata]) { p[agarre.pata] = h; refresca(true); }
++    } else if (p.tipo !== 'bateria') {
++      const dy = q.y - agarre.q.y, ini = { a: p.a, b: p.b }; p.a = agarre.a; p.b = agarre.b;
++      const fila = h => { const o = K.hoyo(h); return (o.z === 'b' ? 5 : 0) + o.fila; }, base = xy(agarre.a).y;
++      const df = K.hoyo(agarre.a).fila === 0 && 'tb'.indexOf(agarre.a[0]) < 0 ? 0 : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].reduce((m, i) => (Math.abs(xy((i > 4 ? 'b' : 't') + ':0:' + i % 5).y - base - dy) < Math.abs(xy((m > 4 ? 'b' : 't') + ':0:' + m % 5).y - base - dy) ? i : m), 0) - fila(agarre.a);
++      const n = mueve(p, Math.round((q.x - agarre.q.x) / P), df);
++      p.a = ini.a; p.b = ini.b;
++      if (n && (n[0] !== p.a || n[1] !== p.b)) { [p.a, p.b] = n; refresca(true); }
++    }
++  });
++  const suelta = () => {
++    if (!agarre) return;
++    const g = agarre; agarre = null;
++    if (g.movio) return persiste();
++    const p = pieza(g.id), ya = sel === g.id;
++    sel = g.id; pendiente = null;
++    if (!g.pata && (p.tipo === 'interruptor' || p.tipo === 'pulsador')) return cambia(() => { p.on = !p.on; });
++    if (!ya) refresca();
++  };
++  svg.addEventListener('pointerup', suelta); svg.addEventListener('pointercancel', () => { agarre = null; });
++  svg.addEventListener('click', e => {
++    const c = e.target.closest('[data-cable]'), h = e.target.closest('[data-hoyo]');
++    if (midiendo && !h) { const q = punto(e), m = TODOS.reduce((r, x) => { const k = xy(x), d = Math.hypot(k.x - q.x, k.y - q.y); return d < r[1] ? [x, d] : r; }, [null, 20])[0]; if (m) tocaHoyo(m); return; }
++    if (c) { sel = 'c' + c.dataset.cable; pendiente = null; refresca(); } else if (h) tocaHoyo(h.dataset.hoyo);
++  });
++  svg.addEventListener('keydown', e => {
++    const g = e.target.closest('[data-pieza]'); if (!g) return;
++    const p = pieza(+g.dataset.pieza), f = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
++    const foco = () => { const n = svg.querySelector('[data-pieza="' + p.id + '"]'); if (n) n.focus(); };
++    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sel === p.id && 'on' in p) cambia(() => { p.on = !p.on; }); else { sel = p.id; refresca(); } foco(); }
++    if (f && p.tipo !== 'bateria') { e.preventDefault(); const n = mueve(p, f[0], f[1]); if (n) { sel = p.id; cambia(() => { [p.a, p.b] = n; }); foco(); } }
++  });
++  document.addEventListener('keydown', e => {
++    if (!$('#lab-protoboard').offsetParent || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || document.querySelector('dialog[open]')) return;
++    if (e.key === 'Delete' || e.key === 'Backspace') { if (sel != null) { e.preventDefault(); quita(); } }
++    if (e.key === 'Escape') { pendiente = null; sel = null; puntas = []; refresca(); }
++    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); deshace(); }
++  });
++  function deshace() { const h = historial.pop(); if (h) { pon(JSON.parse(h)); refresca(); persiste(); } }
++
++  $('#labPiezas').innerHTML = Object.entries(K.TIPOS).map(([k, t]) => '<button type="button" class="pza" data-tipo="' + k + '"><span>' + DAT.iconos[k] + '</span>' + t.n + '</button>').join('');
++  $('#labPiezas').addEventListener('click', e => { const x = e.target.closest('[data-tipo]'); if (x) { midiendo = false; puntas = []; agrega(x.dataset.tipo); } });
++  $('#labPanel').addEventListener('input', e => {
++    const k = e.target.dataset.p, p = pieza(sel); if (!k || !p) return;
++    let v = e.target.value;
++    if (k === 'ohm' && p.tipo === 'resistencia') { v = C.leeValor(v); if (!(v >= 1 && v <= 1e7)) return; }
++    else if (k === 'uf') { v = Number(v); if (!(v >= 0.001 && v <= 1e5)) return; }
++    else if (['ohm', 'v', 'pos', 'ma'].includes(k)) v = Number(v);
++    if (k !== 'pos') recuerda();
++    p[k] = v; if (k === 'ma') p.fundido = false;
++    refresca(true); persiste();
++    $('#labPanel').querySelectorAll('[data-ohm]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.ohm === p.ohm)));
++    if (k === 'ma') panel();
++  });
++  $('#labPanel').addEventListener('click', e => {
++    const h = e.target.dataset.h, o = e.target.dataset.ohm, p = pieza(sel);
++    if (o && p) cambia(() => { p.ohm = +o; });
++    if (h === 'on') cambia(() => { p.on = !p.on; });
++    if (h === 'cambiar') { cambia(() => { p.fundido = false; }); if (pieza(sel).fundido) avisa('Se volvió a fundir: la falla sigue ahí.'); }
++    if (h === 'girar') cambia(() => { [p.a, p.b] = [p.b, p.a]; });
++    if (h === 'quitar') quita();
++  });
++  $('#labEjemplo').innerHTML = '<option value="">Cargar un ejemplo…</option>' + K.EJEMPLOS.map(x => '<option value="' + x[0] + '">' + x[1] + '</option>').join('');
++  function ejemplo(k) { const x = K.EJEMPLOS.find(q => q[0] === k); if (x) cambia(() => { pon(x[2]()); }); }
++  $('#labEjemplo').addEventListener('change', e => { const k = e.target.value; e.target.value = ''; ejemplo(k); avisa('Ejemplo cargado. Con Deshacer vuelve lo que tenías.'); });
++  $('#btnMedir').addEventListener('click', () => { midiendo = !midiendo; puntas = []; pendiente = null; sel = null; refresca(); });
++  $('#btnDeshacer').addEventListener('click', deshace);
++  $('#btnVaciar').addEventListener('click', () => { if (L().piezas.length || L().cables.length) { cambia(() => pon({})); avisa('Placa vacía. Con Deshacer la recuperas.'); } });
++  $('#labReto').addEventListener('click', e => { if (e.target.id === 'otroReto') { reto = (reto + 1) % K.RETOS.length; estado(); } });
++  $('#btnLabPre').addEventListener('click', () => {
++    if (!L().piezas.length) return avisa('Primero arma algo en la placa.');
++    const n = {}, suma = (d, c) => { n[d] = (n[d] || 0) + c; };
++    L().piezas.forEach(p => suma({ resistencia: () => 'Resistencia ' + b(p.ohm, 'Ω') + ' 1/4 W', led: () => 'LED ' + p.color, bateria: () => (p.v === 5 ? 'Fuente 5 V' : 'Pila o batería ' + b(p.v, 'V')), potenciometro: () => 'Potenciómetro ' + b(p.ohm, 'Ω'), capacitor: () => 'Capacitor ' + corto(p.uf) + ' µF', diodo: () => 'Diodo 1N4007', fusible: () => 'Fusible ' + b(p.ma / 1000, 'A') }[p.tipo]?.() || K.TIPOS[p.tipo].n, 1));
++    suma('Protoboard', 1); if (L().cables.length) suma('Cables Dupont', L().cables.length);
++    App.alPresupuesto(Object.entries(n).map(([desc, cant]) => ({ desc, unidad: 'pza', cant })));
++  });
++  const corto = x => String(C.redondea(x, 3)).replace('.', ',');
++
++  // Circuitos guardados
++  const dlg = $('#dlgCircuitos');
++  function pintaGuardados() {
++    const l = L().guardados;
++    $('#cirLista').innerHTML = l.length ? l.map((x, i) => '<div class="cir"><span>' + esc(x.nombre) + '<small>' + x.piezas.length + ' piezas</small></span><button type="button" class="chip" data-abrir="' + i + '">Abrir</button><button type="button" class="quitar" data-borrar="' + i + '" aria-label="Borrar ' + esc(x.nombre) + '">×</button></div>').join('') : '<p class="suave" style="margin:0 0 12px">Todavía no guardaste circuitos.</p>';
++  }
++  $('#btnCircuitos').addEventListener('click', () => { pintaGuardados(); $('#cirNombre').value = ''; dlg.showModal(); });
++  function guarda() {
++    const nombre = $('#cirNombre').value.trim().slice(0, 60); if (!L().piezas.length) return avisa('La placa está vacía.');
++    if (!nombre) { $('#cirNombre').focus(); return; }
++    const l = L().guardados, c = Object.assign({ nombre }, clon({ piezas: L().piezas, cables: L().cables })), i = l.findIndex(x => x.nombre === nombre);
++    if (i >= 0) l[i] = c; else l.unshift(c);
++    l.splice(100); persiste(); pintaGuardados(); $('#cirNombre').value = '';
++  }
++  $('#cirGuardar').addEventListener('click', guarda);
++  $('#cirNombre').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guarda(); } });
++  $('#cirLista').addEventListener('click', e => {
++    const a = e.target.closest('[data-abrir]'), q = e.target.closest('[data-borrar]');
++    if (a) { const c = L().guardados[+a.dataset.abrir]; cambia(() => pon(clon(c))); dlg.close(); }
++    if (q) { L().guardados.splice(+q.dataset.borrar, 1); persiste(); pintaGuardados(); }
++  });
++
++  // ───────── Componentes y teoría ─────────
++  $('#lab-componentes').innerHTML = '<div class="tarjetas">' + DAT.componentes.map(c => '<article class="panel comp"><div class="simbolo">' + DAT.iconos[c[0]] + '</div><div class="panel-cuerpo"><h3>' + c[1] + '</h3><p class="polo">' + c[2] + '</p><p>' + c[3] + '</p><p class="prueba"><b>Con el tester:</b> ' + c[4] + '</p>' + (K.TIPOS[c[0]] ? '<button type="button" class="enlace" data-poner="' + c[0] + '">Poner en la protoboard</button>' : '') + '</div></article>').join('') + '</div>';
++  $('#lab-componentes').addEventListener('click', e => { const x = e.target.dataset.poner; if (x) { location.hash = '#laboratorio/protoboard'; setTimeout(() => agrega(x), 60); } });
++  $('#lab-teoria').innerHTML = '<div class="tarjetas anchas">' + DAT.teoria.map(t => '<article class="panel"><div class="esquema">' + t[5] + '</div><div class="panel-cuerpo"><h2>' + t[0] + '</h2><p>' + t[1] + '</p><p class="nota" style="margin:12px 0">' + t[2] + '</p><div class="enlaces"><button type="button" class="enlace" data-ejemplo="' + t[3] + '">Verlo en la protoboard</button><a class="enlace" href="https://www.youtube.com/watch?v=' + t[4] + '" target="_blank" rel="noopener">Video (con internet)</a></div></div></article>').join('') + '</div>';
++  $('#lab-teoria').addEventListener('click', e => { const x = e.target.dataset.ejemplo; if (x) { ejemplo(x); location.hash = '#laboratorio/protoboard'; } });
++
++  // ───────── Quiz ─────────
++  let quiz = null;
++  function pintaQuiz() {
++    if (!quiz) quiz = { i: 0, bien: 0, r: null, orden: DAT.quiz.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 10) };
++    const caja = $('#lab-quiz'), n = quiz.orden.length;
++    if (quiz.i >= n) {
++      const mejor = quiz.bien > L().quiz; if (mejor) { L().quiz = quiz.bien; persiste(); }
++      caja.innerHTML = '<section class="panel quiz"><div class="panel-cuerpo"><p class="etq">Resultado</p><p class="grande">' + quiz.bien + ' de ' + n + '</p><p style="margin:10px 0 16px">' + (quiz.bien === n ? 'Perfecto, sin fallas.' : quiz.bien >= 7 ? 'Muy bien. Repasa las que fallaste en Teoría.' : 'Dale una vuelta a Teoría y vuelve a intentar.') + ' Tu mejor marca: ' + L().quiz + '.</p><button type="button" class="btn principal" data-otra>Jugar otra vez</button></div></section>';
++      return;
++    }
++    const q = DAT.quiz[quiz.orden[quiz.i]], r = quiz.r;
++    caja.innerHTML = '<section class="panel quiz"><div class="panel-cab"><h2>Pregunta ' + (quiz.i + 1) + ' de ' + n + '</h2><span class="suave">' + quiz.bien + ' buenas</span></div><div class="panel-cuerpo"><h3>' + q[0] + '</h3><div class="resp">' +
++      q[1].map((o, i) => '<button type="button" class="btn' + (r != null && i === q[2] ? ' bien' : r === i ? ' fallo' : '') + '" data-r="' + i + '"' + (r != null ? ' disabled' : '') + '>' + o + '</button>').join('') + '</div>' + (r != null ? '<p class="nota ' + (r === q[2] ? 'ok' : 'ojo') + '" role="status"><b>' + (r === q[2] ? 'Correcto.' : 'No era esa.') + '</b> ' + q[3] + '</p><button type="button" class="btn principal" data-sigue style="margin-top:14px">' + (quiz.i + 1 < n ? 'Siguiente' : 'Ver resultado') + '</button>' : '') + '</div></section>';
++  }
++  $('#lab-quiz').addEventListener('click', e => {
++    const d = e.target.dataset;
++    if ('r' in d && quiz.r == null) { quiz.r = +d.r; if (quiz.r === DAT.quiz[quiz.orden[quiz.i]][2]) quiz.bien++; pintaQuiz(); $('#lab-quiz [data-sigue]').focus(); }
++    if ('sigue' in d) { quiz.i++; quiz.r = null; pintaQuiz(); }
++    if ('otra' in d) { quiz = null; pintaQuiz(); }
++  });
++
++  // ───────── Entrada ─────────
++  return function pinta(sub) {
++    const v = ['protoboard', 'componentes', 'teoria', 'quiz'].includes(sub) ? sub : 'protoboard';
++    document.querySelectorAll('.sub-vista').forEach(x => { x.hidden = x.id !== 'lab-' + v; });
++    document.querySelectorAll('#labTabs a').forEach(a => { if (a.hash === '#laboratorio/' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
++    if (v === 'protoboard') refresca();
++    if (v === 'quiz') pintaQuiz();
++  };
++};
+diff -ruN -x '*.html.bak' -x LabCel-Electronics.html -x ElectroTaller.html v2ref/pruebas/circuito.test.js electrotaller/pruebas/circuito.test.js
+--- v2ref/pruebas/circuito.test.js	1969-12-31 20:00:00.000000000 -0400
++++ electrotaller/pruebas/circuito.test.js	2026-12-24 13:21:31.021843132 -0400
+@@ -0,0 +1,82 @@
++// Correr con:  node --test
++const test = require('node:test');
++const assert = require('node:assert/strict');
++const K = require('../js/circuito.js');
++const cerca = (a, b, tol = 0.02) => assert.ok(Math.abs(a - b) <= Math.abs(b) * tol, `${a} no está cerca de ${b}`);
++const ej = k => K.EJEMPLOS.find(x => x[0] === k)[2]();
++const de = (c, tipo) => c.piezas.filter(p => p.tipo === tipo);
++const mal = s => s.avisos.filter(a => a[0] === 'mal').map(a => a[1]).join('|');
++
++test('LED rojo, 470 Ω y 9 V: unos 15 mA', () => {
++  const c = ej('led'), s = K.simula(c), d = s.det[de(c, 'led')[0].id];
++  cerca(d.i, (9 - 2) / 472, 0.03); assert.equal(d.est, 'ok'); assert.match(s.avisos[0][1], /Funciona/); assert.equal(s.corto, false);
++});
++test('todos los ejemplos son válidos, no queman nada y se conservan al limpiar', () => {
++  for (const [k, , f] of K.EJEMPLOS) { const c = f(), s = K.simula(c); assert.deepEqual(K.limpiaCircuito(c), c, k); assert.equal(mal(s), '', k); assert.ok(k === 'pulsador' || s.total > 1e-4, k); }
++});
++test('serie: misma corriente y se restan los dos voltajes', () => {
++  const c = ej('serie'), s = K.simula(c), [a, b] = de(c, 'led').map(p => s.det[p.id]);
++  cerca(a.i, b.i, 1e-4); cerca(a.i, (9 - 4.2) / 332, 0.04);
++});
++test('paralelo: las corrientes se suman', () => {
++  const c = ej('tres'), s = K.simula(c); cerca(s.total, de(c, 'led').reduce((x, p) => x + s.det[p.id].i, 0), 1e-4);
++});
++test('divisor 1k y 2k con 5 V: el tester marca 3,33 V', () => {
++  const c = ej('divisor'), r = de(c, 'resistencia')[1]; cerca(K.simula(c, [r.a, r.b]).lectura, 3.333, 0.002); cerca(K.simula(c, [r.b, r.a]).lectura, -3.333, 0.002);
++});
++test('LED sin resistencia se quema y sugiere una', () => {
++  const s = K.simula({ piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: 9 }, { id: 2, tipo: 'led', color: 'rojo', a: '+:5', b: '-:5' }], cables: [] });
++  assert.equal(s.det[2].est, 'quema'); assert.match(mal(s), /470 Ω/);
++});
++test('cable directo de + a − es cortocircuito', () => {
++  const s = K.simula({ piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: 9 }], cables: [['+:4', '-:4']] });
++  assert.ok(s.corto); cerca(s.total, 9 / 1.7); assert.match(s.avisos[0][1], /Cortocircuito/);
++});
++test('LED al revés no prende y lo explica', () => {
++  const c = ej('led'), l = de(c, 'led')[0]; [l.a, l.b] = [l.b, l.a]; const s = K.simula(c);
++  assert.equal(s.det[l.id].est, 'reves'); assert.ok(Math.abs(s.det[l.id].i) < 1e-6);
++});
++test('interruptor abierto corta', () => {
++  const c = ej('interruptor'); de(c, 'interruptor')[0].on = false; const s = K.simula(c); assert.ok(s.total < 1e-6); assert.match(s.avisos[0][1], /abierto/);
++});
++test('el tester ve toda la pila en un interruptor abierto', () => {
++  const c = ej('interruptor'), i = de(c, 'interruptor')[0]; i.on = false; const v = K.simula(c, [i.a, i.b]).lectura; assert.ok(v > 7 && v <= 9.01, String(v));
++});
++test('fusible: salta con un corto y protege', () => {
++  const c = ej('fusible'), l = de(c, 'led')[0], r = de(c, 'resistencia')[0]; c.cables.push([r.a.replace(/\d$/, '0'), l.b.replace(/\d$/, '0')]);
++  const s = K.simula(c); assert.deepEqual(s.fundidos, [de(c, 'fusible')[0].id]); assert.ok(s.total < 1e-6); assert.match(mal(s), /fundió/); assert.equal(de(c, 'fusible')[0].fundido, false, 'no toca el original');
++});
++test('motor gira al revés si inviertes la pila', () => {
++  const c = ej('motor'), m = de(c, 'motor')[0]; assert.equal(K.simula(c).det[m.id].sentido, 1); [m.a, m.b] = [m.b, m.a]; const d = K.simula(c).det[m.id]; assert.equal(d.sentido, -1); assert.equal(d.est, 'ok');
++});
++test('LDR y potenciómetro cambian el brillo', () => {
++  const c = ej('ldr'), x = de(c, 'ldr')[0], i = () => K.simula(c).total, sol = i(); x.luz = 'cuarto'; const cu = i(); x.luz = 'oscuro'; assert.ok(sol > cu && cu > i());
++});
++test('resistencia chica se recalienta; capacitor invertido avisa', () => {
++  assert.match(mal(K.simula({ piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: 9 }, { id: 2, tipo: 'resistencia', ohm: 100, a: '+:3', b: '-:3' }], cables: [] })), /recalienta/);
++  assert.match(mal(K.simula({ piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: 9 }, { id: 2, tipo: 'capacitor', uf: 100, a: '-:3', b: '+:3' }], cables: [] })), /reventar/);
++});
++test('puente de Wheatstone equilibrado: 0 V en el centro (serie y paralelo mezclados)', () => {
++  const R = (id, a, b, ohm) => ({ id, tipo: 'resistencia', a, b, ohm }), c = { piezas: [{ id: 1, tipo: 'bateria', a: '+:0', b: '-:0', v: 5 }, R(2, '+:3', 't:5:1', 1000), R(3, 't:5:2', '-:3', 2000), R(4, '+:8', 't:10:1', 2000), R(5, 't:10:2', '-:8', 4000), R(6, 't:5:3', 't:10:3', 330)], cables: [] };
++  assert.ok(Math.abs(K.simula(c, ['t:5:0', 't:10:0']).lectura) < 1e-6); c.piezas[4].ohm = 1000; assert.ok(Math.abs(K.simula(c).det[6].i) > 1e-4);
++});
++test('1.500 circuitos al azar: siempre converge y cumple Kirchhoff', () => {
++  let s = 7; const az = n => (s = (s * 16807) % 2147483647) % n, T = Object.keys(K.TIPOS);
++  for (let n = 0; n < 1500; n++) {
++    const u = new Set(), h = () => { for (;;) { const z = '+-tb'[az(4)], x = z + ':' + az(6) + (z === 't' || z === 'b' ? ':' + az(5) : ''); if (!u.has(x)) { u.add(x); return x; } } };
++    const c = K.limpiaCircuito({ piezas: Array.from({ length: 2 + az(9) }, (_, i) => ({ id: i + 1, tipo: i ? T[az(T.length)] : 'bateria', a: h(), b: h(), v: [1.5, 5, 9, 12][az(4)], ohm: [10, 220, 1000, 10000][az(4)], on: az(2) === 1, color: Object.keys(K.LED)[az(5)] })), cables: Array.from({ length: az(5) }, () => [h(), h()]) });
++    const r = K.simula(c), f = c.piezas.map(p => (r.fundidos.includes(p.id) ? { ...p, fundido: true } : p));
++    const padre = {}, raiz = k => { padre[k] ??= k; while (padre[k] !== k) k = padre[k]; return k; }; c.cables.forEach(([a, b]) => { padre[raiz(K.red(a))] = raiz(K.red(b)); });
++    const suma = {}; let max = 1e-3;
++    f.forEach(p => { const d = r.det[p.id], i = p.tipo === 'bateria' ? -d.i : d.i; assert.ok(Number.isFinite(d.v) && Number.isFinite(d.i), JSON.stringify(c)); max = Math.max(max, Math.abs(i)); const a = raiz(K.red(p.a)), b = raiz(K.red(p.b)); suma[a] = (suma[a] || 0) - i; suma[b] = (suma[b] || 0) + i; });
++    Object.values(suma).forEach(x => assert.ok(Math.abs(x) < max * 1e-3, 'Kirchhoff ' + x + ' ' + JSON.stringify(c)));
++  }
++});
++test('limpiar descarta basura', () => {
++  const c = K.limpiaCircuito({ piezas: [null, { tipo: 'toString', a: '+:1', b: '-:1' }, { tipo: 'led', a: 't:99:1', b: 't:1:1' }, { tipo: 'led', a: 't:1:1', b: 't:5:1', color: '<b>', id: '<i>' }, { tipo: 'led', a: 't:1:1', b: 't:6:1' }], cables: [['+:1', '<x>'], ['+:1', '+:1'], 5] });
++  assert.deepEqual(c, { piezas: [{ id: 1, tipo: 'led', a: 't:1:1', b: 't:5:1', color: 'rojo' }], cables: [] }); assert.deepEqual(K.limpiaCircuito('x'), { piezas: [], cables: [] });
++});
++test('retos: se logran con lo que piden', () => {
++  const ok = (i, c) => K.RETOS[i][2](c, K.simula(c));
++  assert.ok(ok(0, ej('led'))); assert.ok(ok(1, ej('serie'))); assert.ok(!ok(1, ej('paralelo'))); assert.ok(ok(2, ej('interruptor'))); assert.ok(ok(3, ej('pot'))); assert.ok(ok(4, ej('paralelo'))); assert.ok(!ok(4, ej('serie')));
++});

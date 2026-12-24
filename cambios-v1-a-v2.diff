@@ -1,0 +1,853 @@
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/LEEME.md salida/labcel-electronics/LEEME.md
+--- v1/LEEME.md	2026-12-24 12:53:13.277761027 -0400
++++ salida/labcel-electronics/LEEME.md	2026-12-24 12:57:28.466391827 -0400
+@@ -1,20 +1,21 @@
+-# ElectroTaller v1
++# LabCel Electronics v2
+ 
+-Calculadora de cargadores de vehículos eléctricos, electrónica y presupuestos.
++Cargadores de vehículos eléctricos, electricidad, electrónica y presupuestos.
+ Funciona sin internet, sin servidor y sin login.
+ 
+ ## Abrirlo
+-Doble clic en `index.html`. `ElectroTaller.html` es lo mismo en un solo archivo.
++Doble clic en `index.html`. `LabCel-Electronics.html` es lo mismo en un solo archivo.
+ 
+ ## Archivos
+ | Archivo | Qué tiene |
+ |---|---|
+ | `js/calculos.js` | Tablas de cables, fórmulas y precios referenciales |
+ | `js/herramientas.js` | Las 13 herramientas de electrónica |
++| `js/electricidad.js` | Las 13 herramientas de electricidad |
+ | `js/app.js` | Pantalla, guardado, cotización e impresión |
+ | `css/estilo.css` | Colores y diseño, también el impreso |
+ | `pruebas/calculos.test.js` | Pruebas de los cálculos |
+-| `armar.mjs` | Vuelve a crear `ElectroTaller.html` |
++| `armar.mjs` | Vuelve a crear `LabCel-Electronics.html` |
+ 
+ ## Después de cambiar algo (necesita Node)
+ ```powershell
+@@ -34,4 +35,8 @@
+ - Los precios son referenciales: cámbialos por los de tu proveedor.
+ 
+ Es un cálculo de apoyo. Un electricista calificado debe verificar la instalación en sitio
+-(cortocircuito, puesta a tierra, agrupamiento de cables, altitud y normas locales).
++(mediciones, agrupamiento de cables, altitud y normas locales).
++
++## Cambios
++- **v2**: sección Electricidad, pasar materiales al presupuesto, listas que se recuerdan, nombre y colores de LabCel. Lo guardado en la v1 se conserva.
++- **v1**: cargador VE, electrónica, presupuesto y proyectos.
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/armar.mjs salida/labcel-electronics/armar.mjs
+--- v1/armar.mjs	2026-12-24 12:53:13.277603251 -0400
++++ salida/labcel-electronics/armar.mjs	2026-12-24 12:57:28.466405581 -0400
+@@ -3,5 +3,5 @@
+ let h = readFileSync('index.html', 'utf8');
+ h = h.replace(/<link rel="stylesheet" href="([^"]+)">/, (_, f) => '<style>\n' + readFileSync(f, 'utf8') + '</style>');
+ h = h.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => '<script>\n' + readFileSync(f, 'utf8') + '</script>');
+-writeFileSync('ElectroTaller.html', h);
+-console.log('Listo: ElectroTaller.html', Math.round(h.length / 1024) + ' KB');
++writeFileSync('LabCel-Electronics.html', h);
++console.log('Listo: LabCel-Electronics.html', Math.round(h.length / 1024) + ' KB');
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/css/estilo.css salida/labcel-electronics/css/estilo.css
+--- v1/css/estilo.css	2026-12-24 12:53:13.277414680 -0400
++++ salida/labcel-electronics/css/estilo.css	2026-12-24 12:57:28.466475008 -0400
+@@ -1,7 +1,9 @@
+-/* ElectroTaller. Letras del sistema: todo funciona sin internet. */
++/* LabCel Electronics. Letras del sistema: todo funciona sin internet. */
+ :root{
++  /* CAMBIO v2: colores de LabCel (celeste #0BB4E4 y verde #84E03C) */
++  --marca:#0bb4e4; --marca2:#84e03c; --noche:#0b0f14;
+   --tinta:#17212b; --suave:#5a6875; --linea:#d5dce2; --fondo:#eef1f4; --papel:#fff; --hundido:#f6f8fa;
+-  --azul:#0f4fa8; --azul-osc:#0b3b7e; --azul-luz:#e6eefa; --verde:#17823b; --amarillo:#f2c500;
++  --azul:#04708f; --azul-osc:#04566e; --azul-luz:#e0f5fc; --verde:#17823b; --amarillo:#f2c500;
+   --ambar:#8a5300; --ambar-luz:#fff3d6; --rojo:#b3261e; --rojo-luz:#fdeceb;
+   --rotulo:"Bahnschrift","DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;
+   --texto:"Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+@@ -14,10 +16,10 @@
+ h1{font:600 26px/1.2 var(--rotulo)} h2{font:600 18px/1.3 var(--rotulo)} h3{font:600 15px/1.35 var(--rotulo)}
+ button,input,select,textarea{font:inherit;color:inherit}
+ button{cursor:pointer}
+-:focus-visible{outline:3px solid #6ea3ee;outline-offset:2px}
++:focus-visible{outline:3px solid #0bb4e4;outline-offset:2px}
+ .suave{color:var(--suave)}
+ 
+-.cabecera{background:var(--tinta);color:#fff;position:sticky;top:0;z-index:5}
++.cabecera{background:var(--noche);color:#fff;position:sticky;top:0;z-index:5}
+ .cabecera-in{max-width:1240px;margin:auto;padding:10px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+ .marca{display:flex;gap:12px;align-items:center;background:none;border:0;color:inherit;text-align:left;padding:4px;border-radius:8px;min-width:0}
+ .marca b{display:block;font:600 18px/1.2 var(--rotulo)} .marca small{display:block;color:#b9c5d0;font-size:13px}
+@@ -27,8 +29,8 @@
+ .pestanas a{color:#d6dee6;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap}
+ .pestanas a:hover{background:#273543}
+ .pestanas a[aria-current]{background:#fff;color:var(--tinta);font-weight:600}
+-/* la firma: el cable de tierra verde/amarillo */
+-.cinta-tierra{height:6px;background:repeating-linear-gradient(115deg,var(--verde) 0 22px,var(--amarillo) 22px 36px)}
++/* la firma: franja de cable con los colores de LabCel */
++.cinta-tierra{height:6px;background:repeating-linear-gradient(115deg,var(--marca) 0 26px,var(--marca2) 26px 40px)}
+ 
+ main{max-width:1240px;margin:auto;padding:24px 20px 60px}
+ .vista{display:none} .vista.activa{display:block}
+@@ -37,8 +39,8 @@
+ .acciones{display:flex;flex-wrap:wrap;gap:8px}
+ .btn{background:var(--papel);border:1px solid #b9c4ce;border-radius:8px;padding:9px 14px;min-height:42px}
+ .btn:hover{border-color:var(--azul);color:var(--azul)}
+-.btn.principal{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:600}
+-.btn.principal:hover{background:var(--azul-osc);color:#fff}
++.btn.principal{background:var(--marca);border-color:var(--marca);color:#04202b;font-weight:600}
++.btn.principal:hover{background:#3cc7ee;border-color:#3cc7ee;color:#04202b}
+ .btn.peligro{border-color:var(--rojo);color:var(--rojo)}
+ .enlace{background:none;border:0;color:var(--azul);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+ .dos-col{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+@@ -65,7 +67,7 @@
+ .opciones span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #b9c4ce;border-radius:8px;padding:9px 12px;color:var(--suave);font-size:14px}
+ .opciones b{color:var(--tinta);font-size:15px}
+ .opciones input:checked+span{border-color:var(--azul);background:var(--azul-luz);box-shadow:inset 0 0 0 1px var(--azul)}
+-.opciones input:focus-visible+span{outline:3px solid #6ea3ee;outline-offset:2px}
++.opciones input:focus-visible+span{outline:3px solid #0bb4e4;outline-offset:2px}
+ .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+ .chip{border:1px solid var(--linea);background:var(--hundido);border-radius:8px;padding:6px 11px;min-height:36px;font-size:14px}
+ .chip:hover{border-color:var(--azul)} .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+@@ -116,12 +118,12 @@
+ .lista-herr a[aria-current]{background:var(--azul-luz);color:var(--azul-osc);font-weight:600}
+ .herr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .herr>div{padding:20px} .herr-res{border-left:1px solid var(--linea);background:var(--hundido)}
+-.herr-res>*+*{margin-top:14px}
++.herr-res>*+*{margin-top:14px} .herr-res .nota:not(.ojo,.mal){background:var(--papel)}
+ .grande{font:600 38px/1.1 var(--rotulo);overflow-wrap:anywhere} .etq{color:var(--suave)}
+ .filas{margin:0} .filas div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--linea)}
+ .filas dt{color:var(--suave)} .filas dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+ .res-svg{display:block;width:100%;max-width:280px}
+-.consumos{display:grid;gap:8px;margin-bottom:12px} .consumo{display:grid;grid-template-columns:minmax(0,1fr) 62px 76px 36px;gap:6px;align-items:center}
++.consumos{display:grid;gap:8px;margin-bottom:12px} .consumo{display:grid;gap:6px;align-items:center} .consumo input{padding:8px!important} .consumo .quitar{width:32px}
+ .consumo.cab{font-size:13px;color:var(--suave)}
+ 
+ /* proyectos */
+@@ -142,7 +144,7 @@
+ @media (max-width:960px){
+   .dos-col{grid-template-columns:minmax(0,1fr)}
+   .cabecera-in{flex-direction:column;align-items:stretch;gap:8px;padding:8px 12px}
+-  .pestanas a{flex:1;text-align:center;padding:9px 6px;font-size:14px}
++  .pestanas{overflow-x:auto;scrollbar-width:none} .pestanas a{flex:1 0 auto;text-align:center;padding:9px 10px;font-size:14px}
+   .opciones{grid-template-columns:repeat(3,1fr)} .opciones span{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;height:100%} .opciones b{font-size:14px}
+   .lista-herr{display:flex;overflow-x:auto} .lista-herr a{white-space:nowrap}
+ }
+@@ -155,6 +157,7 @@
+   .cable-res,.linea,.herr{grid-template-columns:minmax(0,1fr)}
+   .linea article{border-left:0;border-top:1px solid var(--linea)} .linea article:first-child{border-top:0}
+   .herr-res{border-left:0;border-top:1px solid var(--linea)}
++  .consumo{gap:4px!important} .consumo input{padding:6px!important;font-size:14px}
+   /* la tabla se vuelve tarjetas */
+   .tabla-caja thead{display:none} .tabla-caja table,.tabla-caja tbody{display:block}
+   .tabla-caja tr{display:grid;grid-template-columns:auto auto 1fr;gap:6px 10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--linea)}
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/index.html salida/labcel-electronics/index.html
+--- v1/index.html	2026-12-24 12:53:13.276956677 -0400
++++ salida/labcel-electronics/index.html	2026-12-24 12:57:28.466312533 -0400
+@@ -3,7 +3,7 @@
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>ElectroTaller</title>
++<title>LabCel Electronics</title>
+ <link rel="stylesheet" href="css/estilo.css">
+ </head>
+ <body>
+@@ -15,6 +15,7 @@
+     </button>
+     <nav class="pestanas" aria-label="Secciones">
+       <a href="#cargador">Cargador VE</a>
++      <a href="#electricidad">Electricidad</a>
+       <a href="#electronica">Electrónica</a>
+       <a href="#presupuesto">Presupuesto</a>
+       <a href="#proyectos">Proyectos</a>
+@@ -75,9 +76,9 @@
+   </div>
+ </section>
+ 
+-<!-- ═════════ ELECTRÓNICA ═════════ -->
++<!-- ═════════ ELECTRICIDAD Y ELECTRÓNICA (CAMBIO v2) ═════════ -->
+ <section id="v-electronica" class="vista">
+-  <div class="barra"><div class="barra-titulo"><h1>Electrónica</h1><p>Escribe los valores como en el taller: 4k7, 220, 100nF, 20mA.</p></div></div>
++  <div class="barra"><div class="barra-titulo"><h1 id="herrTitulo"></h1><p id="herrUso"></p></div></div>
+   <div class="dos-col">
+     <nav class="lista-herr" id="herrLista" aria-label="Herramientas"></nav>
+     <div id="herrPanel"></div>
+@@ -123,7 +124,7 @@
+ </form></dialog>
+ 
+ <dialog id="dlgAjustes"><form method="dialog">
+-  <h2>Mi taller</h2>
++  <h2>Mi laboratorio</h2>
+   <p class="suave">Sale en la cabecera y en las cotizaciones impresas.</p>
+   <div class="campo"><label for="aNombre">Nombre</label><input id="aNombre" maxlength="60"></div>
+   <div class="campo"><label for="aLema">Lema o rubro</label><input id="aLema" maxlength="90"></div>
+@@ -138,6 +139,7 @@
+ <div id="hoja"></div>
+ <script src="js/calculos.js"></script>
+ <script src="js/herramientas.js"></script>
++<script src="js/electricidad.js"></script>
+ <script src="js/app.js"></script>
+ </body>
+ </html>
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/js/app.js salida/labcel-electronics/js/app.js
+--- v1/js/app.js	2026-12-24 12:53:13.277379239 -0400
++++ salida/labcel-electronics/js/app.js	2026-12-24 12:57:28.466598456 -0400
+@@ -1,4 +1,4 @@
+-/* ElectroTaller — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
++/* LabCel Electronics — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
+ (function () {
+   'use strict';
+   const C = window.Calc;
+@@ -10,7 +10,8 @@
+ 
+   // ───────── Datos guardados ─────────
+   const LLAVE = 'electrotaller.v1';
+-  const AJUSTES = { nombre: 'ElectroTaller', lema: 'Electricidad y electrónica', tel: '', logo: '', tc: 6.96 };
++  // CAMBIO v2: la llave no cambia para no perder lo guardado en la v1
++  const AJUSTES = { nombre: 'LabCel Electronics', lema: 'Lo complicado también tiene solución', tel: '', logo: '', tc: 6.96 };
+   const txt = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, n);
+   const pos = (v, max) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max || 1e9, Math.max(0, n)) : 0; };
+   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+@@ -27,16 +28,23 @@
+     };
+   }
+   function limpiaAjustes(a) {
+-    a = obj(a);
++    a = Object.assign({}, obj(a));
++    if (a.nombre === 'ElectroTaller') { a.nombre = AJUSTES.nombre; if (a.lema === 'Electricidad y electrónica') a.lema = AJUSTES.lema; } // CAMBIO v2
+     return {
+       nombre: txt(a.nombre, 60) || AJUSTES.nombre, lema: a.lema == null ? AJUSTES.lema : txt(a.lema, 90), tel: txt(a.tel, 120),
+       logo: /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(a.logo) ? a.logo : '', tc: pos(a.tc, 1000) >= 1 ? pos(a.tc, 1000) : AJUSTES.tc
+     };
+   }
++  // CAMBIO v2: también se recuerdan las listas y lo último que escribiste en cada herramienta
++  const limpiaListas = o => Object.fromEntries(Object.entries(window.Listas).map(([k, L]) => [k, Array.isArray(obj(o)[k])
++    ? obj(o)[k].slice(0, 200).map(x => Object.fromEntries(L.cols.map(([c], i) => [c, i ? pos(obj(x)[c]) : txt(obj(x)[c], 60)]))) : structuredClone(L.inicio)]));
++  const limpiaValores = o => Object.fromEntries(HERR().map(h => { const v = obj(obj(o)[h.id]); return [h.id, Object.fromEntries(h.campos.map(c => [c.k, typeof v[c.k] === 'string' && (!c.opciones || c.opciones.some(x => x[0] === v[c.k])) ? v[c.k].slice(0, 80) : c.def]))]; }));
++  function HERR() { return window.Electricidad.concat(window.Herramientas); }
+   function limpiaTodo(t) {
+     t = obj(t);
+     return {
+       proyectos: (Array.isArray(t.proyectos) ? t.proyectos : []).map(limpiaDoc).filter(p => p.id), precios: limpiaPrecios(t.precios), ajustes: limpiaAjustes(t.ajustes),
++      listas: limpiaListas(t.listas), valores: limpiaValores(t.valores),
+       ve: Object.assign(limpiaDoc(obj(t.ve)), { tipo: 've' }), pre: Object.assign(limpiaDoc(obj(t.pre)), { tipo: 'pre' })
+     };
+   }
+@@ -211,48 +219,76 @@
+   }
+   conectaTabla($('#preRes'), () => D.pre, pintaPre);
+ 
+-  // ───────── Electrónica ─────────
+-  const valores = {}; let consumos = [{ n: 'Arduino Mega', cant: 1, ma: 70 }, { n: 'HC-05', cant: 1, ma: 40 }, { n: 'LED', cant: 36, ma: 15 }];
+-  let actual = null;
+-  function pintaHerr(idH) {
+-    actual = window.Herramientas.find(h => h.id === idH) || window.Herramientas[0];
+-    const h = actual, v = valores[h.id] || (valores[h.id] = Object.fromEntries(h.campos.map(c => [c.k, c.def])));
+-    $('#herrLista').innerHTML = window.Herramientas.map(x => '<a href="#electronica/' + x.id + '"' + (x === h ? ' aria-current="page"' : '') + '>' + x.titulo + '</a>').join('');
++  // ───────── Electricidad y electrónica (CAMBIO v2: una sola pantalla para las dos cajas de herramientas) ─────────
++  const CAJAS = {
++    electricidad: { lista: window.Electricidad, titulo: 'Electricidad', uso: 'Para casas, locales y motores. Son cálculos de apoyo: verifica en sitio antes de instalar.' },
++    electronica: { lista: window.Herramientas, titulo: 'Electrónica', uso: 'Escribe los valores como en el laboratorio: 4k7, 220, 100nF, 20mA.' }
++  };
++  const ultima = {};
++  let actual = null, materiales = [];
++  function pintaHerr(caja, idH) {
++    const K = CAJAS[caja], h = actual = K.lista.find(x => x.id === (idH || ultima[caja])) || K.lista[0], v = D.valores[h.id];
++    ultima[caja] = h.id;
++    $('#herrTitulo').textContent = K.titulo; $('#herrUso').textContent = K.uso;
++    $('#herrLista').innerHTML = K.lista.map(x => '<a href="#' + caja + '/' + x.id + '"' + (x === h ? ' aria-current="page"' : '') + '>' + x.titulo + '</a>').join('');
++    const L = window.Listas[h.lista];
+     $('#herrPanel').innerHTML = '<section class="panel"><div class="panel-cab"><h2>' + h.titulo + '</h2><span class="suave">' + h.uso + '</span></div><div class="herr"><div>' +
+-      (h.consumos ? '<div class="consumos" id="consumos"></div><div class="chips" style="margin:0">' + window.CONSUMOS.map((x, i) => '<button type="button" class="chip" data-consumo="' + i + '">+ ' + x[0] + '</button>').join('') + '<button type="button" class="chip" data-consumo="-1">+ Otro</button></div>' : '') +
++      (L ? '<div class="consumos" id="consumos"></div><div class="chips" style="margin:0 0 16px">' + L.rapidos.map((x, i) => '<button type="button" class="chip" data-consumo="' + i + '">+ ' + x[0] + '</button>').join('') + '<button type="button" class="chip" data-consumo="-1">+ Otro</button></div>' : '') +
+       h.campos.map(c => '<div class="campo" data-campo="' + c.k + '"><label for="h-' + c.k + '">' + c.label + '</label>' + (c.opciones
+         ? '<select id="h-' + c.k + '" data-k="' + c.k + '">' + c.opciones.map(o => '<option value="' + o[0] + '"' + (o[0] === v[c.k] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>'
+         : '<input id="h-' + c.k + '" data-k="' + c.k + '" value="' + esc(v[c.k]) + '" autocomplete="off" spellcheck="false">') + '</div>').join('') +
+       '</div><div class="herr-res" id="herrRes" aria-live="polite"></div></div></section>';
+     const l = $('#herrLista'), sel = l.querySelector('[aria-current]'); // en el celular, deja a la vista la elegida
+     l.scrollLeft = sel.offsetLeft - l.offsetLeft - 12;
+-    if (h.consumos) pintaConsumos();
++    if (L) pintaLista();
+     calculaHerr();
+   }
+-  function pintaConsumos() {
+-    $('#consumos').innerHTML = '<div class="consumo cab"><span>Componente</span><span>Cant.</span><span>mA c/u</span><span></span></div>' + consumos.map((x, i) =>
+-      '<div class="consumo" data-i="' + i + '"><input data-f="n" aria-label="Componente" value="' + esc(x.n) + '"><input data-f="cant" type="number" min="0" inputmode="numeric" aria-label="Cantidad" value="' + x.cant + '"><input data-f="ma" type="number" min="0" inputmode="decimal" aria-label="Miliamperios" value="' + x.ma + '"><button type="button" class="quitar" data-q="' + i + '" aria-label="Quitar">×</button></div>').join('');
++  function pintaLista() {
++    const cols = window.Listas[actual.lista].cols, molde = 'style="grid-template-columns:minmax(0,1fr) ' + (cols.length > 3 ? '54px ' : '62px ').repeat(cols.length - 1) + '32px"';
++    $('#consumos').innerHTML = '<div class="consumo cab" ' + molde + '>' + cols.map(c => '<span>' + c[1] + '</span>').join('') + '<span></span></div>' + D.listas[actual.lista].map((x, i) =>
++      '<div class="consumo" data-i="' + i + '" ' + molde + '>' + cols.map(([k, t], n) => '<input data-f="' + k + '" aria-label="' + t + '"' + (n ? ' type="number" min="0" step="any" inputmode="decimal"' : ' maxlength="60"') + ' value="' + esc(x[k]) + '">').join('') +
++      '<button type="button" class="quitar" data-q="' + i + '" aria-label="Quitar ' + esc(x.n) + '">×</button></div>').join('');
+   }
+   function calculaHerr() {
+-    const h = actual, v = valores[h.id];
++    const h = actual, v = D.valores[h.id];
+     h.campos.forEach(c => { if (c.si) $('[data-campo="' + c.k + '"]').hidden = !c.si(v); });
+-    const r = h.calc(Object.assign({ lista: consumos }, v));
++    const r = h.calc(Object.assign({ lista: D.listas[h.lista] }, v));
++    materiales = r.materiales || [];
+     $('#herrRes').innerHTML = r.error ? '<p class="nota ojo">' + esc(r.error) + '</p>'
+       : '<div><p class="etq">' + esc(r.etq) + '</p><p class="grande">' + esc(r.grande) + '</p></div>' + (r.svg || '') +
+         '<dl class="filas">' + r.filas.filter(Boolean).map(f => '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>').join('') + '</dl>' +
+-        (r.nota ? '<p class="nota ' + (r.notaTipo == null ? 'ojo' : r.notaTipo) + '">' + esc(r.nota) + '</p>' : '');
++        (r.nota ? '<p class="nota ' + (r.notaTipo == null ? 'ojo' : r.notaTipo) + '">' + esc(r.nota) + '</p>' : '') +
++        (materiales.length ? '<button type="button" class="btn principal" id="aPresupuesto">Pasar materiales al presupuesto</button>' : '');
+   }
+   $('#herrPanel').addEventListener('input', e => {
+-    if (e.target.dataset.k) valores[actual.id][e.target.dataset.k] = e.target.value;
+-    else if (e.target.dataset.f) { const x = consumos[+e.target.closest('[data-i]').dataset.i], f = e.target.dataset.f; x[f] = f === 'n' ? e.target.value : pos(e.target.value); }
+-    calculaHerr();
++    const k = e.target.dataset.k, f = e.target.dataset.f;
++    if (k) {
++      const v = D.valores[actual.id], c = actual.campos.find(x => x.k === k);
++      v[k] = e.target.value;
++      if (c.cambia) { // por ejemplo: elegir «Ducha» llena los vatios
++        const n = c.cambia(v[k]) || {};
++        for (const q in n) { v[q] = n[q]; $('#h-' + q).value = n[q]; }
++      }
++    } else if (f) D.listas[actual.lista][+e.target.closest('[data-i]').dataset.i][f] = f === 'n' ? e.target.value : pos(e.target.value);
++    persiste(); calculaHerr();
+   });
+   $('#herrPanel').addEventListener('click', e => {
+     const a = e.target.closest('[data-consumo]'), q = e.target.closest('[data-q]');
+-    if (a) { const x = window.CONSUMOS[+a.dataset.consumo] || ['', 0], ya = x[0] && consumos.find(c => c.n === x[0]); if (ya) ya.cant++; else consumos.push({ n: x[0], cant: 1, ma: x[1] }); }
+-    if (q) consumos.splice(+q.dataset.q, 1);
+-    if (a || q) { pintaConsumos(); calculaHerr(); }
++    if (e.target.id === 'aPresupuesto') {
++      materiales.forEach(x => D.pre.items.push({ desc: x.desc, unidad: x.unidad, cant: x.cant, precio: D.precios['libre|' + x.desc.toLowerCase()] ?? D.precios[x.clave] ?? C.precioBase(x.clave) }));
++      persiste(); return avisa('Listo: ' + materiales.length + ' ítems agregados en Presupuesto.');
++    }
++    if (!a && !q) return;
++    const L = window.Listas[actual.lista], l = D.listas[actual.lista];
++    if (a) {
++      const x = L.rapidos[+a.dataset.consumo], ya = x && l.find(c => c.n === x[0]);
++      if (ya) ya.cant++; else l.push(Object.fromEntries(L.cols.map(([k], i) => [k, i === 0 ? (x ? x[0] : '') : i === 1 ? 1 : x ? x[i - 1] : 0])));
++    } else l.splice(+q.dataset.q, 1);
++    persiste(); pintaLista(); calculaHerr();
++    if (a && a.dataset.consumo === '-1') { const n = document.querySelectorAll('#consumos [data-f=n]'); n[n.length - 1].focus(); }
+   });
++  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo (pasó en LabCel v2.76)
++  document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
+ 
+   // ───────── Guardar, copiar, imprimir ─────────
+   let vista = 'cargador';
+@@ -348,7 +384,7 @@
+   $('#btnExportar').addEventListener('click', () => {
+     const a = document.createElement('a'), f = new Date();
+     a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }));
+-    a.download = 'electrotaller-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
++    a.download = 'labcel-electronics-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
+     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+   });
+   $('#btnImportar').addEventListener('click', () => $('#archivoRespaldo').click());
+@@ -365,11 +401,11 @@
+       D.precios = Object.assign({}, n.precios, D.precios);
+       if (D.ajustes.nombre === AJUSTES.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
+       persiste(); pintaProy(); avisa('Respaldo cargado. Nuevos: ' + nuevos + '. Actualizados: ' + act + '.');
+-    } catch (x) { avisa('Ese archivo no es un respaldo de ElectroTaller.'); }
++    } catch (x) { avisa('Ese archivo no es un respaldo de LabCel Electronics.'); }
+   });
+ 
+   // ───────── Mi taller ─────────
+-  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f2c500"/><path d="M4 20h7l3-7 5 14 5-14 5 14 3-7h4" fill="none" stroke="#17212b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
++  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M4 20h7l3-8 4 12" fill="none" stroke="#0bb4e4" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 24l2 5 5-17 4 8h7" fill="none" stroke="#84e03c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+   function pintaMarca() {
+     const A = D.ajustes; $('#marcaNombre').textContent = A.nombre; $('#marcaLema').textContent = A.lema; document.title = A.nombre;
+     $('#marcaLogo').innerHTML = A.logo ? '<img src="' + A.logo + '" alt="">' : LOGO;
+@@ -397,11 +433,11 @@
+   // ───────── Navegación ─────────
+   function navega() {
+     const [v, sub] = location.hash.slice(1).split('/');
+-    vista = ['cargador', 'electronica', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
+-    document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activa', x.id === 'v-' + vista));
+-    document.querySelectorAll('.pestanas a').forEach(a => { if (a.hash === '#' + vista) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
++    vista = ['cargador', 'electricidad', 'electronica', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
++    document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activa', x.id === 'v-' + (vista === 'electricidad' ? 'electronica' : vista)));
++    document.querySelectorAll('.pestanas a').forEach(a => { if (a.hash === '#' + vista) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; } else a.removeAttribute('aria-current'); });
+     porBorrar = null;
+-    ({ cargador: pintaVE, electronica: () => pintaHerr(sub), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
++    ({ cargador: pintaVE, electricidad: () => pintaHerr('electricidad', sub), electronica: () => pintaHerr('electronica', sub), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
+   }
+   let vistaPrev;
+   window.addEventListener('hashchange', () => { navega(); if (vista !== vistaPrev) scrollTo(0, 0); vistaPrev = vista; });
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/js/calculos.js salida/labcel-electronics/js/calculos.js
+--- v1/js/calculos.js	2026-12-24 12:53:13.277140096 -0400
++++ salida/labcel-electronics/js/calculos.js	2026-12-24 12:57:28.466555915 -0400
+@@ -1,4 +1,4 @@
+-/* ElectroTaller — motor de cálculo (sin pantalla, sin internet).
++/* LabCel Electronics — motor de cálculo (sin pantalla, sin internet).
+    Funciona en el navegador (window.Calc) y en Node (para las pruebas). */
+ (function (raiz, fabrica) {
+   if (typeof module === 'object' && module.exports) module.exports = fabrica();
+@@ -57,8 +57,9 @@
+     { t: '1 1/2"', d: 40.4 }, { t: '2"', d: 52.0 }, { t: '2 1/2"', d: 62.1 }, { t: '3"', d: 77.3 }
+   ];
+ 
+-  const BREAKERS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100];
+-  const DIFERENCIALES = [25, 40, 63, 80, 100];
++  // CAMBIO v2: tamaños hasta 200 A para circuitos y tableros generales
++  const BREAKERS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200];
++  const DIFERENCIALES = [25, 40, 63, 80, 100, 125];
+   const AMBIENTE = { 30: 1, 35: 0.94, 40: 0.88, 45: 0.82, 50: 0.75 };
+ 
+   const ALIMENTACION = {
+@@ -113,25 +114,27 @@
+     return null;
+   }
+ 
+-  /** Dimensiona todo el circuito del cargador. */
+-  function dimensionarVE(entrada) {
+-    const p = normalizaVE(entrada);
++  // CAMBIO v2: el mismo motor sirve para el cargador y para cualquier circuito
++  /** p: circuito ya limpio · factor: 1,25 si la carga es continua · minimos: {awg, breaker} */
++  function dimensiona(p, factor, minimos) {
++    minimos = minimos || {};
+     const al = ALIMENTACION[p.tipo];
+     const mat = CABLES[p.material];
+     const k = p.tipo === 'tri' ? Math.sqrt(3) : 1;
+     const kW = k * p.tension * p.corriente * p.fp / 1000;
+-    const disenio = p.corriente * 1.25;
+-    const breaker = BREAKERS.find(b => b >= disenio - 1e-9);
++    const disenio = p.corriente * factor;
++    const breaker = BREAKERS.find(b => b >= Math.max(disenio, minimos.breaker || 0) - 1e-9);
+     const diferencial = DIFERENCIALES.find(b => b >= breaker);
+     const fT = AMBIENTE[p.tempAmb];
+ 
+     // El cable debe aguantar AL MENOS lo que deja pasar el breaker.
+     const soporta = c => Math.min(c.iz * fT, c.lim || Infinity);
+-    const iMin = mat.lista.findIndex(c => soporta(c) >= breaker - 1e-9);
++    const piso = Math.max(0, mat.lista.findIndex(c => c.awg === minimos.awg));
++    const iMin = breaker ? mat.lista.findIndex((c, n) => n >= piso && soporta(c) >= breaker - 1e-9) : -1;
++    const base = { p, kW, disenio, breaker, diferencial, alim: al, mat, minimo: mat.lista[iMin] };
++    if (iMin < 0) return Object.assign(base, { ok: false, error: 'Es demasiada corriente (' + Math.round(disenio) + ' A) para un solo cable. Reparte la carga en varios circuitos.' });
+     let i = iMin;
+     while (i < mat.lista.length && caidaTension(p, mat.lista[i]) / p.tension * 100 > p.caidaMax) i++;
+-
+-    const base = { p, kW, disenio, breaker, diferencial, alim: al, mat, minimo: mat.lista[iMin] };
+     if (i >= mat.lista.length) {
+       return Object.assign(base, {
+         ok: false,
+@@ -148,6 +151,8 @@
+       escalado: i > iMin, soporta: soporta(cable), hilos: al.activos + 1, tubo
+     });
+   }
++  /** Dimensiona todo el circuito del cargador. */
++  const dimensionarVE = entrada => dimensiona(normalizaVE(entrada), 1.25);
+ 
+   // ───────────────────────── PRECIOS (Bs., referenciales) ─────────────────────────
+   const PRECIO_CABLE = {
+@@ -158,6 +163,7 @@
+ 
+   function precioBase(clave) {
+     const [t, a, b] = String(clave).split('|');
++    if ((t === 'tm' || t === 'rcd') && Number(b) > 100) return 0; // CAMBIO v2: sin referencia, se llena a mano
+     const tam = Number(b) > 40 ? 1.35 : 1;
+     const polos = Number(a) === 4 ? 2.1 : 1;
+     if (t === 'cable') return (PRECIO_CABLE[a] || {})[b] || 0;
+@@ -191,6 +197,120 @@
+ 
+   const suma = items => redondea(items.reduce((s, x) => s + redondea((Number(x.cant) || 0) * (Number(x.precio) || 0), 2), 0), 2);
+ 
++  // ───────────────────────── CAMBIO v2: ELECTRICIDAD ─────────────────────────
++  const RAIZ3 = Math.sqrt(3);
++  const fase = tipo => (tipo === 'tri' ? RAIZ3 : 1);
++  const positivos = (...l) => l.every(x => Number.isFinite(x) && x > 0);
++  const FALTA = { error: 'Revisa los datos: todos deben ser números mayores a cero.' };
++  const fpMalo = fp => !(fp > 0 && fp <= 1);
++
++  /** Cualquier circuito: ducha, cocina, tomas, luces… */
++  function circuito({ tipo, tension, w, fp, distancia, material, caidaMax, continua, minimos }) {
++    if (!positivos(w, tension, distancia, caidaMax)) return FALTA;
++    if (fpMalo(fp)) return { error: 'El factor de potencia va de 0,1 a 1.' };
++    const corriente = w / (fase(tipo) * tension * fp);
++    const r = dimensiona({ tipo, tension, corriente, distancia, material, fp, caidaMax, tempCable: 75, tempAmb: 30 }, continua ? 1.25 : 1, minimos);
++    return r.ok ? r : { error: r.error };
++  }
++  function materialesCircuito(r, conDiferencial) {
++    const { p, alim, mat, cable, pe, tubo } = r, m = Math.ceil(redondea(p.distancia * 1.1, 6));
++    const f = c => c.awg + ' AWG (' + String(c.com).replace('.', ',') + ' mm²)';
++    const l = [
++      { clave: 'cable|' + p.material + '|' + cable.awg, desc: 'Cable ' + mat.nombre + ' ' + f(cable) + ' - ' + alim.cables, unidad: 'm', cant: m * alim.activos },
++      { clave: 'cable|' + p.material + '|' + pe.awg, desc: 'Cable ' + mat.nombre + ' ' + f(pe) + ' - Tierra', unidad: 'm', cant: m },
++      { clave: 'tm|' + alim.polos + '|' + r.breaker, desc: 'Termomagnético ' + alim.polos + 'P ' + r.breaker + ' A', unidad: 'pza', cant: 1 }
++    ];
++    if (conDiferencial && r.diferencial) l.push({ clave: 'rcd|' + alim.polos + '|' + r.diferencial, desc: 'Diferencial ' + alim.polos + 'P ' + r.diferencial + ' A 30 mA', unidad: 'pza', cant: 1 });
++    if (tubo) l.push({ clave: 'tubo|' + tubo.t, desc: 'Tubo PVC ' + tubo.t, unidad: 'm', cant: Math.ceil(p.distancia) });
++    return l;
++  }
++
++  function convierte({ tipo, v, fp, dato, unidad }) {
++    if (!positivos(v, dato)) return FALTA;
++    if (fpMalo(fp)) return { error: 'El factor de potencia va de 0,1 a 1.' };
++    const k = fase(tipo) * v;
++    const w = unidad === 'A' ? dato * k * fp : unidad === 'HP' ? dato * 746 : unidad === 'VA' ? dato * fp : dato;
++    return { w, a: w / (k * fp), va: w / fp, hp: w / 746 };
++  }
++
++  const CONTACTORES = [9, 12, 18, 25, 32, 40, 50, 65, 80, 95, 115, 150];
++  function motor({ tipo, v, hp, efi, fp, distancia }) {
++    if (!positivos(v, hp, efi, distancia) || efi > 100) return FALTA;
++    if (fpMalo(fp)) return { error: 'El factor de potencia va de 0,1 a 1.' };
++    const i = hp * 746 / (fase(tipo) * v * (efi / 100) * fp);
++    const r = dimensiona({ tipo, tension: v, corriente: i, distancia, material: 'cu', fp, caidaMax: 3, tempCable: 75, tempAmb: 30 }, 1.25, { awg: '12', breaker: 6 });
++    if (!r.ok) return { error: r.error };
++    return { i, arranque: i * 6, contactor: CONTACTORES.find(c => c >= i) || null, r };
++  }
++
++  function corrigeFP({ tipo, v, kw, fp1, fp2, hz }) {
++    if (!positivos(v, kw, hz)) return FALTA;
++    if (fpMalo(fp1) || fpMalo(fp2) || fp2 <= fp1) return { error: 'El factor deseado debe ser mayor al actual, y ninguno pasa de 1.' };
++    const tan = x => Math.sqrt(1 - x * x) / x, kvar = kw * (tan(fp1) - tan(fp2)), k = fase(tipo) * v;
++    return { kvar, c: kvar * 1000 / ((tipo === 'tri' ? 3 : 1) * 2 * Math.PI * hz * v * v), i1: kw * 1000 / (k * fp1), i2: kw * 1000 / (k * fp2) };
++  }
++
++  /** Cable que ya está puesto: ¿aguanta? */
++  function revisaCable({ tipo, v, material, awg, a, distancia, caidaMax }) {
++    if (!positivos(v, a, distancia, caidaMax)) return FALTA;
++    const c = CABLES[material].lista.find(x => x.awg === awg);
++    if (!c) return { error: 'Ese calibre no se usa en aluminio. Elige 12 AWG o más grueso.' };
++    const iMax = Math.min(c.iz, c.lim || Infinity), p = { tipo, corriente: a, distancia, material, fp: 0.95, tempCable: 75 };
++    const dv = caidaTension(p, c), pct = dv / v * 100;
++    return { iMax, breaker: BREAKERS.filter(b => b <= iMax).pop(), dv, pct, dMax: distancia * caidaMax / pct, okA: a <= iMax, okV: pct <= caidaMax };
++  }
++
++  function llenaTubo(grupos) { // [[awg, cantidad], …] en cobre
++    const l = grupos.filter(g => g[1] > 0);
++    if (!l.length) return { error: 'Pon al menos un cable.' };
++    const area = l.reduce((s, [awg, n]) => s + CABLES.cu.lista.find(c => c.awg === awg).area * Math.round(n), 0);
++    const t = eligeTubo(area);
++    return t ? Object.assign({ area, n: l.reduce((s, g) => s + Math.round(g[1]), 0) }, t) : { error: 'No entran ni en 3". Repártelos en dos tubos o usa bandeja.' };
++  }
++
++  function consumo(items, tarifa) {
++    const n = x => Number(x) || 0;
++    const filas = items.map(x => ({ n: x.n, kwh: n(x.cant) * n(x.w) * Math.min(24, n(x.h)) * 30 / 1000 }));
++    const kwh = filas.reduce((s, x) => s + x.kwh, 0);
++    return { kwh, costo: tarifa > 0 ? kwh * tarifa : null, top: filas.filter(x => x.kwh > 0).sort((a, b) => b.kwh - a.kwh).slice(0, 3) };
++  }
++  function tableroGeneral(items, { tipo, v, fs, fp }) {
++    const w = items.map(x => (Number(x.cant) || 0) * (Number(x.w) || 0)), total = w.reduce((a, b) => a + b, 0);
++    if (!(total > 0) || !positivos(v)) return { error: 'Agrega al menos un equipo con sus vatios.' };
++    const mayor = Math.max(...items.map(x => (Number(x.cant) > 0 ? Number(x.w) || 0 : 0)));
++    const demanda = Math.max(total * fs / 100, mayor); // nunca menos que el equipo más grande
++    const i = demanda / (fase(tipo) * v * fp);
++    return { total, demanda, i, breaker: BREAKERS.find(b => b >= i * 1.25) || null };
++  }
++
++  function iluminacion({ largo, ancho, lux, lm, w }) {
++    if (!positivos(largo, ancho, lux, lm, w)) return FALTA;
++    const area = largo * ancho, n = Math.ceil(area * lux / (lm * 0.6 * 0.8) - 1e-9); // 60 % llega a la mesa, 80 % por polvo y uso
++    return { area, n, w: n * w, luxReal: n * lm * 0.6 * 0.8 / area };
++  }
++
++  function tierra({ rho, l, d, n }) { // Dwight; factor por varias jabalinas separadas su propio largo
++    if (!positivos(rho, l, d, n)) return FALTA;
++    const una = rho / (2 * Math.PI * l) * (Math.log(8 * l / d) - 1);
++    return { una, r: una / n * ({ 1: 1, 2: 1.16, 3: 1.29, 4: 1.36 }[n] || 1.36) };
++  }
++
++  /** Corriente de cortocircuito al final del cable, con red de alta infinita (lo más exigente). */
++  function cortocircuito({ tipo, v, kva, z, awg, distancia }) {
++    if (!positivos(v, kva, z) || !(distancia >= 0)) return FALTA;
++    const c = CABLES.cu.lista.find(x => x.awg === awg), frio = (234.5 + 20) / (234.5 + 75);
++    const ida = tipo === 'tri' ? 1 : 2, xt = v * v / (kva * 1000) * z / 100;
++    const r = ida * c.r * frio * distancia / 1000, x = xt + ida * REACTANCIA * distancia / 1000;
++    const icc = v / (tipo === 'tri' ? RAIZ3 : 1) / Math.hypot(r, x), bornes = v / (tipo === 'tri' ? RAIZ3 : 1) / xt;
++    return { icc, bornes, corte: [6, 10, 15, 25, 36, 50].find(k => k * 1000 >= icc) || null };
++  }
++
++  function solar({ kwh, hsp, panel, vb, dias, dod }) {
++    if (!positivos(kwh, hsp, panel, vb, dias, dod)) return FALTA;
++    const n = Math.ceil(kwh * 1000 / (hsp * 0.75 * panel) - 1e-9), wp = n * panel;
++    return { n, wp, ah: kwh * 1000 * dias / (vb * dod / 100 * 0.9), ctrl: wp / vb * 1.25 };
++  }
++
+   // ───────────────────────── ELECTRÓNICA ─────────────────────────
+   const PREFIJO = { p: 1e-12, n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, '': 1, R: 1, r: 1, k: 1e3, K: 1e3, M: 1e6, G: 1e9 };
+ 
+@@ -335,6 +455,7 @@
+   return {
+     CABLES, TUBOS, ALIMENTACION, VE_INICIAL, E12, E24, COLORES, MULT, TOL, normalizaVE, caidaTension, eligeTubo,
+     dimensionarVE, materialesVE, precioBase, suma, redondea, leeValor, bonito, comercial, ohm, led, divisor, divisorR2,
++    circuito, materialesCircuito, convierte, motor, corrigeFP, revisaCable, llenaTubo, consumo, tableroGeneral, iluminacion, tierra, cortocircuito, solar, BREAKERS,
+     paralelo, serie, astable555, mono555, rc, bateria, regulador, cableDC, fuente, leeBandas, aBandas, smd, vatios
+   };
+ });
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/js/electricidad.js salida/labcel-electronics/js/electricidad.js
+--- v1/js/electricidad.js	1969-12-31 20:00:00.000000000 -0400
++++ salida/labcel-electronics/js/electricidad.js	2026-12-24 12:57:28.466526611 -0400
+@@ -0,0 +1,169 @@
++/* LabCel Electronics — herramientas de electricidad (nuevo en v2).
++   Mismo formato que herramientas.js: id, titulo, uso, campos y calc(). */
++(function () {
++  'use strict';
++  const C = window.Calc, b = C.bonito, val = C.leeValor;
++  const dec = (n, d) => (Number.isFinite(n) ? String(C.redondea(n, d == null ? 1 : d)).replace('.', ',') : '—');
++  const amp = n => dec(n, n < 10 ? 2 : 1) + ' A';
++  const vat = n => (n >= 1000 ? dec(n / 1000, 2) + ' kW' : dec(n, 0) + ' W');
++  const t = (k, label, def, extra) => Object.assign({ k, label, def }, extra);
++  const TENSION = { mono: '220', bi: '230', tri: '380' };
++  const red = def => [
++    t('tipo', 'Alimentación', def, { opciones: [['mono', 'Monofásico (fase y neutro)'], ['bi', 'Bifásico (2 fases)'], ['tri', 'Trifásico']], cambia: x => ({ v: TENSION[x] }) }),
++    t('v', 'Tensión (V)', TENSION[def])
++  ];
++  const MATERIAL = { opciones: [['cu', 'Cobre'], ['al', 'Aluminio']] };
++  const CAIDA = { opciones: [['2', '2 %'], ['3', '3 %'], ['4', '4 %'], ['5', '5 %']] };
++  const CALIBRE = { opciones: C.CABLES.cu.lista.map(c => [c.awg, c.awg + ' AWG (' + dec(c.com) + ' mm²)']) };
++  // uso: [nombre, vatios, factor de potencia, ¿más de 3 horas seguidas?, calibre mínimo, breaker mínimo, ¿diferencial?]
++  const USOS = {
++    ducha: ['Ducha eléctrica', '5400', '1', 'no', '10', 16, 1], cocina: ['Cocina u horno eléctrico', '6000', '1', 'no', '10', 16, 1],
++    tomas: ['Tomacorrientes', '2500', '0.95', 'no', '12', 16, 1], luces: ['Iluminación', '600', '0.95', 'si', '14', 10, 0],
++    termo: ['Termotanque', '2000', '1', 'si', '12', 16, 1], estufa: ['Estufa eléctrica', '2000', '1', 'si', '12', 16, 1], otro: ['Otra carga', '1000', '0.95', 'si', '12', 10, 1]
++  };
++  const cableTxt = r => r.cable.awg + ' AWG';
++
++  window.Electricidad = [
++    {
++      id: 'circuito', titulo: 'Cable y breaker', uso: 'Para ducha, cocina, tomas, luces o lo que sea.',
++      campos: [
++        t('uso', 'Qué vas a conectar', 'ducha', { opciones: Object.entries(USOS).map(([k, u]) => [k, u[0]]), cambia: x => ({ w: USOS[x][1], fp: USOS[x][2], cont: USOS[x][3] }) }),
++        t('w', 'Potencia total (W)', '5400'), ...red('mono'), t('d', 'Distancia al tablero (m)', '15'), t('mat', 'Conductor', 'cu', MATERIAL), t('max', 'Caída permitida', '3', CAIDA),
++        t('cont', '¿Trabaja más de 3 horas seguidas?', 'no', { opciones: [['no', 'No'], ['si', 'Sí (suma 25 % de margen)']] }), t('fp', 'Factor de potencia', '1')
++      ],
++      calc(d) {
++        const u = USOS[d.uso];
++        const r = C.circuito({ tipo: d.tipo, tension: val(d.v), w: val(d.w), fp: val(d.fp), distancia: val(d.d), material: d.mat, caidaMax: +d.max, continua: d.cont === 'si', minimos: { awg: u[4], breaker: u[5] } });
++        if (r.error) return r;
++        return {
++          grande: cableTxt(r), etq: 'Cable de ' + r.mat.nombre.toLowerCase() + ', o ' + dec(r.cable.com) + ' mm²',
++          filas: [['Breaker', r.alim.polos + 'P × ' + r.breaker + ' A'], ['Corriente', amp(r.p.corriente)], ['Tierra', r.pe.awg + ' AWG'], ['Caída', dec(r.dvPct, 2) + ' %'], ['Tubo', r.tubo.t], u[6] && ['Diferencial', r.diferencial ? r.alim.polos + 'P × ' + r.diferencial + ' A, 30 mA' : 'Consulta al fabricante']],
++          nota: (r.escalado ? 'La distancia obligó a subir de ' + r.minimo.awg + ' a ' + r.cable.awg + ' AWG. ' : '') + (d.uso === 'ducha' ? 'La ducha va con circuito propio, tierra conectada y diferencial de 30 mA, sin excepción.' : ''),
++          materiales: C.materialesCircuito(r, u[6])
++        };
++      }
++    },
++    {
++      id: 'revisar', titulo: 'Revisar cable ya puesto', uso: 'Mira si la instalación que encontraste aguanta.',
++      campos: [t('awg', 'Calibre que tiene', '12', CALIBRE), t('mat', 'Conductor', 'cu', MATERIAL), ...red('mono'), t('a', 'Corriente que va a pasar (A)', '20'), t('d', 'Distancia (m)', '20'), t('max', 'Caída permitida', '3', CAIDA)],
++      calc(d) {
++        const r = C.revisaCable({ tipo: d.tipo, v: val(d.v), material: d.mat, awg: d.awg, a: val(d.a), distancia: val(d.d), caidaMax: +d.max });
++        if (r.error) return r;
++        const bien = r.okA && r.okV;
++        return {
++          grande: bien ? 'Aguanta' : 'No aguanta', etq: 'Resultado',
++          filas: [['Corriente máxima del cable', amp(r.iMax)], ['Breaker más grande que admite', r.breaker + ' A'], ['Caída', dec(r.pct, 2) + ' % (' + dec(r.dv, 2) + ' V)'], ['Distancia máxima', dec(r.dMax, 0) + ' m']],
++          nota: !r.okA ? 'El cable se recalienta con esa corriente. Hay que cambiarlo por uno más grueso: poner un breaker mayor no lo arregla, es peligro de incendio.' : !r.okV ? 'No se quema, pero al final llega poco voltaje. Usa un calibre más grueso.' : 'Revisa también empalmes y borneras: ahí empiezan la mayoría de los calentones.', notaTipo: bien ? '' : !r.okA ? 'mal' : 'ojo'
++        };
++      }
++    },
++    {
++      id: 'tablero', titulo: 'Breaker general', uso: 'Suma los equipos de la casa y dice cuánto pide todo junto.', lista: 'aparatos',
++      campos: [...red('mono'), t('fs', 'Cuánto se usa a la vez', '60', { opciones: [['100', '100 % (todo prendido)'], ['80', '80 % (local o laboratorio)'], ['60', '60 % (casa)'], ['40', '40 % (casa grande)']] })],
++      calc(d) {
++        const r = C.tableroGeneral(d.lista, { tipo: d.tipo, v: val(d.v), fs: +d.fs, fp: 0.95 });
++        return r.error ? r : { grande: r.breaker ? r.breaker + ' A' : 'Más de 200 A', etq: 'Breaker general, con 25 % de margen', filas: [['Potencia instalada', vat(r.total)], ['Demanda estimada', vat(r.demanda)], ['Corriente', amp(r.i)]], nota: 'El general no debe pasar de lo que aguanta el cable del medidor ni de lo contratado con la distribuidora.' };
++      }
++    },
++    {
++      id: 'factura', titulo: 'Consumo y factura', uso: 'Qué equipo se está comiendo la luz.', lista: 'aparatos',
++      campos: [t('tar', 'Precio por kWh en Bs. (míralo en tu factura)', '')],
++      calc(d) {
++        const tar = d.tar.trim() ? val(d.tar) : 0;
++        if (Number.isNaN(tar)) return { error: 'Escribe el precio solo con números, por ejemplo 0,90.' };
++        const r = C.consumo(d.lista, tar);
++        if (!(r.kwh > 0)) return { error: 'Agrega equipos con sus vatios y horas al día.' };
++        return { grande: r.costo != null ? 'Bs. ' + r.costo.toFixed(2).replace('.', ',') : dec(r.kwh) + ' kWh', etq: r.costo != null ? 'Costo de energía al mes, sin cargos fijos ni impuestos' : 'Consumo al mes', filas: [['Consumo mensual', dec(r.kwh) + ' kWh'], ...r.top.map((x, i) => [(i + 1) + '. ' + (x.n || 'Equipo'), dec(x.kwh) + ' kWh (' + dec(x.kwh / r.kwh * 100, 0) + ' %)'])], nota: 'El refrigerador va con unas 8 h porque el motor prende y apaga.', notaTipo: '' };
++      }
++    },
++    {
++      id: 'convertir', titulo: 'W, A, HP y kVA', uso: 'Pasa de una unidad a las demás.',
++      campos: [t('dato', 'Valor', '1500'), t('u', 'Unidad', 'W', { opciones: [['W', 'Vatios (W)'], ['A', 'Amperios (A)'], ['HP', 'Caballos (HP)'], ['VA', 'Voltamperios (VA)']] }), ...red('mono'), t('fp', 'Factor de potencia', '0.95')],
++      calc(d) {
++        const r = C.convierte({ tipo: d.tipo, v: val(d.v), fp: val(d.fp), dato: val(d.dato), unidad: d.u });
++        if (r.error) return r;
++        const x = { A: ['Corriente', amp(r.a)], W: ['Potencia', vat(r.w)], VA: ['Potencia aparente', dec(r.va / 1000, 2) + ' kVA'], HP: ['Caballos', dec(r.hp, 2) + ' HP'] }, pri = d.u === 'A' ? 'W' : 'A';
++        return { grande: x[pri][1], etq: x[pri][0], filas: Object.keys(x).filter(k => k !== pri && k !== d.u).map(k => x[k]) };
++      }
++    },
++    {
++      id: 'motor', titulo: 'Arranque de motor', uso: 'Contactor, relé térmico, breaker y cable.',
++      campos: [t('hp', 'Potencia (HP)', '3'), ...red('tri'), t('efi', 'Eficiencia (%)', '85'), t('fp', 'Factor de potencia', '0.85'), t('d', 'Distancia (m)', '15')],
++      calc(d) {
++        const m = C.motor({ tipo: d.tipo, v: val(d.v), hp: val(d.hp), efi: val(d.efi), fp: val(d.fp), distancia: val(d.d) });
++        if (m.error) return m;
++        return { grande: amp(m.i), etq: 'Corriente nominal aproximada', filas: [['Relé térmico, regulado a', amp(m.i)], ['Contactor AC-3', m.contactor ? m.contactor + ' A' : 'Más de 150 A'], ['Breaker curva D', (d.tipo === 'tri' ? 3 : 2) + 'P × ' + m.r.breaker + ' A'], ['Cable de cobre', cableTxt(m.r)], ['Pico al arrancar', '≈ ' + amp(m.arranque)]], nota: 'Si la placa del motor dice otra corriente, manda la placa.' };
++      }
++    },
++    {
++      id: 'fp', titulo: 'Factor de potencia', uso: 'Qué capacitor corrige la multa por reactiva.',
++      campos: [t('kw', 'Potencia activa (kW)', '10'), t('a', 'Factor actual', '0.75'), t('q', 'Factor deseado', '0.95'), ...red('tri')],
++      calc(d) {
++        const r = C.corrigeFP({ tipo: d.tipo, v: val(d.v), kw: val(d.kw), fp1: val(d.a), fp2: val(d.q), hz: 50 });
++        return r.error ? r : { grande: dec(r.kvar, 2) + ' kVAr', etq: 'Banco de capacitores', filas: [[d.tipo === 'tri' ? 'Por rama, en triángulo (50 Hz)' : 'Capacitor (50 Hz)', dec(r.c * 1e6, 1) + ' µF'], ['Corriente antes', amp(r.i1)], ['Corriente después', amp(r.i2)]], nota: 'Un capacitor queda cargado aunque cortes la luz. Descárgalo y mide antes de tocarlo.', notaTipo: 'mal' };
++      }
++    },
++    {
++      id: 'corto', titulo: 'Cortocircuito', uso: 'Cuántos kA debe aguantar el breaker.',
++      campos: [t('kva', 'Transformador (kVA)', '100'), t('z', 'Impedancia de la placa (%)', '4'), ...red('tri'), t('awg', 'Cable de cobre hasta el tablero', '2', CALIBRE), t('d', 'Distancia al transformador (m)', '30')],
++      calc(d) {
++        const r = C.cortocircuito({ tipo: d.tipo, v: val(d.v), kva: val(d.kva), z: val(d.z), awg: d.awg, distancia: val(d.d) });
++        return r.error ? r : { grande: dec(r.icc / 1000, 2) + ' kA', etq: 'Cortocircuito en tu tablero', filas: [['Poder de corte mínimo', r.corte ? r.corte + ' kA' : 'Más de 50 kA'], ['En bornes del transformador', dec(r.bornes / 1000, 2) + ' kA']], nota: 'Pide a la distribuidora los datos del transformador. En altura (más de 2.000 m) el breaker corta menos: consulta al fabricante.' };
++      }
++    },
++    {
++      id: 'tierra', titulo: 'Puesta a tierra', uso: 'Cuántas jabalinas hacen falta.',
++      campos: [
++        t('rho', 'Terreno', '100', { opciones: [['50', 'Arcilla húmeda (50 Ω·m)'], ['100', 'Tierra de cultivo (100 Ω·m)'], ['300', 'Arena húmeda (300 Ω·m)'], ['1000', 'Grava o rocoso (1.000 Ω·m)']] }),
++        t('l', 'Largo de la jabalina (m)', '2.4'), t('d', 'Diámetro', '0.016', { opciones: [['0.0127', '1/2"'], ['0.016', '5/8"'], ['0.019', '3/4"']] }), t('n', 'Cantidad', '1', { opciones: [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']] }), t('q', 'Resistencia que buscas (Ω)', '10')
++      ],
++      calc(d) {
++        const q = val(d.q), datos = { rho: +d.rho, l: val(d.l), d: +d.d }, r = C.tierra(Object.assign({ n: +d.n }, datos));
++        if (r.error || !(q > 0)) return { error: 'Revisa el largo y la resistencia que buscas.' };
++        const n = [1, 2, 3, 4].find(x => C.tierra(Object.assign({ n: x }, datos)).r <= q);
++        return { grande: b(r.r, 'Ω'), etq: 'Resistencia estimada', filas: [['Con una sola', b(r.una, 'Ω')], ['Para llegar a ' + b(q, 'Ω'), n ? n + (n === 1 ? ' jabalina' : ' jabalinas') : 'Más de 4, o tratar el terreno']], nota: 'Sepáralas al menos su propio largo. El terreno cambia mucho: el valor real se mide con telurómetro.', notaTipo: r.r <= q ? '' : 'ojo' };
++      }
++    },
++    {
++      id: 'tubo', titulo: 'Cables en un tubo', uso: 'Qué tubo comprar para que entren sin pelear.',
++      campos: [t('a', 'Calibre 1', '12', CALIBRE), t('na', 'Cantidad', '3'), t('b', 'Calibre 2', '14', CALIBRE), t('nb', 'Cantidad', '4')],
++      calc(d) {
++        const na = val(d.na), nb = val(d.nb);
++        if (Number.isNaN(na) || Number.isNaN(nb)) return { error: 'Escribe las cantidades con números (0 si no usas el segundo).' };
++        const r = C.llenaTubo([[d.a, na], [d.b, nb]]);
++        return r.error ? r : { grande: r.t, etq: 'Tubo PVC', filas: [['Cables', String(r.n)], ['Llenado', dec(r.llenado, 0) + ' % (máximo 40 %)']], nota: r.n > 4 ? 'Con más de 3 cables cargados en el mismo tubo se calientan entre ellos y soportan menos corriente. Reparte los circuitos.' : '' };
++      }
++    },
++    {
++      id: 'luces', titulo: 'Cuántos focos', uso: 'Para que el ambiente quede bien iluminado.',
++      campos: [
++        t('l', 'Largo (m)', '4'), t('a', 'Ancho (m)', '3'),
++        t('lux', 'Ambiente', '200', { opciones: [['100', 'Pasillo (100 lux)'], ['150', 'Dormitorio (150 lux)'], ['200', 'Sala (200 lux)'], ['300', 'Cocina o tienda (300 lux)'], ['500', 'Oficina o aula (500 lux)'], ['1000', 'Mesa de reparación (1.000 lux)']] }),
++        t('lm', 'Lúmenes de cada foco', '800'), t('w', 'Vatios de cada foco', '9')
++      ],
++      calc(d) {
++        const r = C.iluminacion({ largo: val(d.l), ancho: val(d.a), lux: +d.lux, lm: val(d.lm), w: val(d.w) });
++        return r.error ? r : { grande: r.n + (r.n === 1 ? ' foco' : ' focos'), etq: 'Para ' + dec(r.area) + ' m²', filas: [['Quedan', dec(r.luxReal, 0) + ' lux'], ['Consumo total', vat(r.w)]], nota: 'Los lúmenes salen en la caja del foco. Paredes oscuras piden un poco más.', notaTipo: '' };
++      }
++    },
++    {
++      id: 'solar', titulo: 'Panel solar con baterías', uso: 'Tamaño inicial de un sistema aislado.',
++      campos: [
++        t('kwh', 'Consumo al día (kWh)', '2'), t('hsp', 'Horas de sol pico', '5'), t('p', 'Panel (W)', '450'), t('vb', 'Baterías', '24', { opciones: [['12', '12 V'], ['24', '24 V'], ['48', '48 V']] }),
++        t('dias', 'Días sin sol', '1'), t('dod', 'Tipo de batería', '80', { opciones: [['50', 'Plomo, gel o AGM (usa 50 %)'], ['80', 'Litio LiFePO4 (usa 80 %)']] })
++      ],
++      calc(d) {
++        const r = C.solar({ kwh: val(d.kwh), hsp: val(d.hsp), panel: val(d.p), vb: +d.vb, dias: val(d.dias), dod: +d.dod });
++        return r.error ? r : { grande: r.n + (r.n === 1 ? ' panel' : ' paneles'), etq: 'De ' + dec(val(d.p), 0) + ' W cada uno', filas: [['Potencia solar', vat(r.wp)], ['Banco de baterías', dec(r.ah, 0) + ' Ah a ' + d.vb + ' V'], ['Controlador de al menos', amp(r.ctrl)]], nota: 'Usa las horas de sol del peor mes de tu zona, no el promedio del año.' };
++      }
++    },
++    {
++      id: 'tabla', titulo: 'Tabla AWG y mm²', uso: 'Para no estar buscando en internet.',
++      campos: [t('m', 'Conductor', 'cu', MATERIAL)],
++      calc(d) {
++        const l = C.CABLES[d.m].lista;
++        return { grande: C.CABLES[d.m].nombre, etq: 'mm² comercial, corriente y breaker máximo', filas: l.map(c => [c.awg + ' AWG', dec(c.com) + ' mm² · ' + c.iz + ' A · breaker ' + C.BREAKERS.filter(x => x <= Math.min(c.iz, c.lim || 999)).pop() + ' A']), nota: 'A 75 °C, hasta 3 cables cargados por tubo y 30 °C de ambiente.', notaTipo: '' };
++      }
++    }
++  ];
++})();
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/js/herramientas.js salida/labcel-electronics/js/herramientas.js
+--- v1/js/herramientas.js	2026-12-24 12:53:13.277296825 -0400
++++ salida/labcel-electronics/js/herramientas.js	2026-12-24 12:57:28.466575631 -0400
+@@ -1,4 +1,4 @@
+-/* ElectroTaller — herramientas de electrónica.
++/* LabCel Electronics — herramientas de electrónica.
+    Para agregar otra: suma un objeto a la lista con id, titulo, campos y calc(). */
+ (function () {
+   'use strict';
+@@ -124,7 +124,7 @@
+       }
+     },
+     {
+-      id: 'fuente', titulo: 'Qué fuente necesito', uso: 'Suma lo que gasta cada cosa y elige el adaptador.', consumos: true,
++      id: 'fuente', titulo: 'Qué fuente necesito', uso: 'Suma lo que gasta cada cosa y elige el adaptador.', lista: 'consumos', // CAMBIO v2: lista reutilizable
+       campos: [],
+       calc(d) {
+         const r = C.fuente(d.lista);
+@@ -163,5 +163,17 @@
+       }
+     }
+   ];
+-  window.CONSUMOS = [['Arduino Uno', 50], ['Arduino Mega', 70], ['ESP32 con WiFi', 250], ['HC-05', 40], ['LED', 15], ['Ultrasónico HC-SR04', 15], ['Buzzer', 30], ['Relé (1 canal)', 75], ['Servo SG90', 650], ['Pantalla LCD 16x2', 30]];
++  // CAMBIO v2: listas editables que comparten las herramientas. El primer campo es el nombre.
++  window.Listas = {
++    consumos: {
++      cols: [['n', 'Componente'], ['cant', 'Cant.'], ['ma', 'mA c/u']],
++      inicio: [{ n: 'Arduino Mega', cant: 1, ma: 70 }, { n: 'HC-05', cant: 1, ma: 40 }, { n: 'LED', cant: 36, ma: 15 }],
++      rapidos: [['Arduino Uno', 50], ['Arduino Mega', 70], ['ESP32 con WiFi', 250], ['HC-05', 40], ['LED', 15], ['Ultrasónico HC-SR04', 15], ['Buzzer', 30], ['Relé (1 canal)', 75], ['Servo SG90', 650], ['Pantalla LCD 16x2', 30]]
++    },
++    aparatos: {
++      cols: [['n', 'Equipo'], ['cant', 'Cant.'], ['w', 'W c/u'], ['h', 'h/día']],
++      inicio: [{ n: 'Foco LED', cant: 8, w: 9, h: 5 }, { n: 'Refrigerador', cant: 1, w: 150, h: 8 }, { n: 'Ducha eléctrica', cant: 1, w: 5400, h: 0.5 }, { n: 'Televisor', cant: 1, w: 100, h: 5 }],
++      rapidos: [['Foco LED', 9, 5], ['Ducha eléctrica', 5400, 0.5], ['Refrigerador', 150, 8], ['Televisor', 100, 5], ['Laptop', 65, 6], ['PC de escritorio', 300, 6], ['Cargador de celular', 20, 3], ['Microondas', 1200, 0.3], ['Hervidor', 1800, 0.3], ['Hornilla eléctrica', 1500, 1], ['Horno eléctrico', 2000, 0.5], ['Lavadora', 500, 0.7], ['Plancha', 1200, 0.3], ['Estufa eléctrica', 1500, 4], ['Cautín o estación', 60, 4], ['Router', 10, 24]]
++    }
++  };
+ })();
+diff -ruN -x '*.html.bak' -x ElectroTaller.html -x LabCel-Electronics.html v1/pruebas/calculos.test.js salida/labcel-electronics/pruebas/calculos.test.js
+--- v1/pruebas/calculos.test.js	2026-12-24 12:53:13.277505508 -0400
++++ salida/labcel-electronics/pruebas/calculos.test.js	2026-12-24 12:57:28.466664602 -0400
+@@ -137,3 +137,65 @@
+   for (const [c, v] of Object.entries(casos)) assert.ok(Math.abs(C.smd(c).v - v) < 1e-6, c + ' → ' + C.smd(c).v);
+   assert.ok(C.smd('ZZ').error); assert.ok(C.smd('99C').error);
+ });
++
++// ───────── CAMBIO v2: electricidad ─────────
++const cir = o => C.circuito({ tipo: 'mono', tension: 220, w: 5400, fp: 1, distancia: 15, material: 'cu', caidaMax: 3, continua: false, ...o });
++test('ducha de 5.400 W: 24,5 A, breaker 25 A, cable 10 AWG', () => {
++  const r = cir({}); cerca(r.p.corriente, 24.55); assert.equal(r.breaker, 25); assert.equal(r.cable.awg, '10');
++});
++test('circuitos: barrido de seguridad', () => {
++  let n = 0, malos = 0;
++  for (const [tipo, tension] of TIPOS) for (const material of ['cu', 'al']) for (const continua of [true, false]) for (const distancia of [3, 30, 120]) for (let w = 100; w < 90000; w = Math.ceil(w * 1.09)) {
++    const r = cir({ tipo, tension, material, continua, distancia, w, minimos: { awg: '12', breaker: 16 } }); n++;
++    if (r.error) { malos++; continue; }
++    assert.ok(r.breaker >= r.p.corriente * (continua ? 1.25 : 1) - 1e-9); assert.ok(r.soporta >= r.breaker); assert.ok(r.breaker >= 16);
++    assert.ok(r.dvPct <= 3); assert.ok(r.cable.mm2 >= 3.31); assert.ok(r.tubo.llenado <= 40);
++  }
++  assert.ok(n > 2000 && malos < n / 2);
++});
++test('circuito imposible o con datos malos avisa', () => {
++  assert.match(cir({ w: 1e6 }).error, /demasiada/); assert.ok(cir({ w: NaN }).error); assert.ok(cir({ fp: 1.5 }).error);
++});
++test('materiales del circuito', () => {
++  const m = C.materialesCircuito(cir({}), true);
++  assert.deepEqual(m.map(x => x.cant), [34, 17, 1, 1, 15]); m.forEach(x => assert.ok(C.precioBase(x.clave) > 0));
++  assert.equal(C.materialesCircuito(cir({}), false).length, 4); assert.equal(C.precioBase('tm|2|160'), 0);
++});
++test('conversiones ida y vuelta', () => {
++  for (const tipo of ['mono', 'tri']) {
++    const r = C.convierte({ tipo, v: 380, fp: 0.9, dato: 7460, unidad: 'W' }); cerca(r.hp, 10, 1e-9);
++    for (const [u, x] of [['A', r.a], ['HP', r.hp], ['VA', r.va]]) cerca(C.convierte({ tipo, v: 380, fp: 0.9, dato: x, unidad: u }).w, 7460, 1e-9);
++  }
++  cerca(C.convierte({ tipo: 'tri', v: 380, fp: 1, dato: 10, unidad: 'A' }).w, 6582, 0.001);
++});
++test('motor 3 HP trifásico 380 V', () => {
++  const m = C.motor({ tipo: 'tri', v: 380, hp: 3, efi: 85, fp: 0.85, distancia: 15 });
++  cerca(m.i, 4.71); assert.equal(m.contactor, 9); assert.equal(m.r.breaker, 6); assert.equal(m.r.cable.awg, '12');
++});
++test('factor de potencia 0,75 → 0,95 con 10 kW', () => {
++  const r = C.corrigeFP({ tipo: 'tri', v: 380, kw: 10, fp1: 0.75, fp2: 0.95, hz: 50 });
++  cerca(r.kvar, 5.53, 0.005); cerca(r.c * 1e6, 40.7, 0.01); assert.ok(r.i2 < r.i1);
++  assert.ok(C.corrigeFP({ tipo: 'tri', v: 380, kw: 10, fp1: 0.95, fp2: 0.9, hz: 50 }).error);
++});
++test('revisar cable: 12 AWG no va con 30 A', () => {
++  const d = { tipo: 'mono', v: 220, material: 'cu', awg: '12', a: 30, distancia: 10, caidaMax: 3 };
++  const r = C.revisaCable(d); assert.equal(r.okA, false); assert.equal(r.breaker, 20);
++  const z = C.revisaCable({ ...d, a: 15, distancia: r.dMax * 2 }); cerca(z.pct, 3, 0.001);
++  assert.ok(C.revisaCable({ ...d, material: 'al', awg: '14' }).error);
++});
++test('consumo y tablero general', () => {
++  const l = [{ n: 'Ducha', cant: 1, w: 5400, h: 0.5 }, { n: 'Foco', cant: 10, w: 10, h: 5 }];
++  const r = C.consumo(l, 1); cerca(r.kwh, 96, 1e-9); cerca(r.costo, 96, 1e-9); assert.equal(r.top[0].n, 'Ducha'); assert.equal(C.consumo(l, 0).costo, null);
++  const g = C.tableroGeneral(l, { tipo: 'mono', v: 220, fs: 40, fp: 0.95 }); assert.equal(g.demanda, 5400); assert.equal(g.breaker, 40);
++  assert.ok(C.tableroGeneral([], { tipo: 'mono', v: 220, fs: 60, fp: 1 }).error);
++});
++test('focos, tierra, tubo y solar', () => {
++  const f = C.iluminacion({ largo: 4, ancho: 3, lux: 200, lm: 800, w: 9 }); assert.equal(f.n, 7); assert.ok(f.luxReal >= 200);
++  const t = n => C.tierra({ rho: 100, l: 2.4, d: 0.016, n }).r; cerca(t(1), 40.3); assert.ok(t(4) < t(3) && t(3) < t(2) && t(2) < t(1));
++  assert.equal(C.llenaTubo([['12', 3], ['14', 4]]).t, '3/4"'); assert.ok(C.llenaTubo([['12', 0]]).error); assert.ok(C.llenaTubo([['4/0', 40]]).error);
++  const s = C.solar({ kwh: 2, hsp: 5, panel: 450, vb: 24, dias: 1, dod: 80 }); assert.equal(s.n, 2); cerca(s.ah, 115.7);
++});
++test('cortocircuito: 100 kVA, 4 %, 380 V', () => {
++  const r = C.cortocircuito({ tipo: 'tri', v: 380, kva: 100, z: 4, awg: '2', distancia: 0 }); cerca(r.icc, 3798, 0.001); assert.equal(r.corte, 6);
++  assert.ok(C.cortocircuito({ tipo: 'tri', v: 380, kva: 100, z: 4, awg: '2', distancia: 50 }).icc < r.icc);
++});
