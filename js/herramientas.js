@@ -1,4 +1,4 @@
-/* LabCel Electronics — herramientas de electrónica.
+/* Egrez — herramientas de electrónica.
    Para agregar otra: suma un objeto a la lista con id, titulo, campos y calc(). */
 (function () {
   'use strict';

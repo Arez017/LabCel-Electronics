@@ -1,4 +1,4 @@
-/* LabCel Electronics — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
+/* Egrez — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
    Se agregan a la caja de Electrónica. `monta` dibuja una herramienta con pantalla propia. */
 (function () {
   'use strict';

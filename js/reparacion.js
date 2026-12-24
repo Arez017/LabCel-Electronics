@@ -1,4 +1,4 @@
-/* LabCel Electronics — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
+/* Egrez — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
 window.Reparacion = function (App) {
   'use strict';
   const G = window.Diagnostico, { $, esc, avisa, persiste } = App, V = () => App.datos().rep;

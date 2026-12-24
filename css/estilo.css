@@ -1,6 +1,6 @@
-/* LabCel Electronics. Letras del sistema: todo funciona sin internet. */
+/* Egrez. Letras del sistema: todo funciona sin internet. */
 :root{
-  /* CAMBIO v2: colores de LabCel (celeste #0BB4E4 y verde #84E03C) */
+  /* CAMBIO v2: colores (celeste #0BB4E4 y verde #84E03C) */
   --marca:#0bb4e4; --marca2:#84e03c; --noche:#0b0f14;
   /* CAMBIO v4: celeste en vez de blanco. Para otro tono, toca --cielo1, --cielo2 y --papel */
   --cielo1:#6fbfdf; --cielo2:#a6d9ec;
@@ -31,7 +31,7 @@ button{cursor:pointer}
 .pestanas a{color:#d6dee6;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap}
 .pestanas a:hover{background:#273543}
 .pestanas a[aria-current]{background:#fff;color:var(--tinta);font-weight:600}
-/* la firma: franja de cable con los colores de LabCel */
+/* la firma: franja de cable con los dos colores de la marca */
 .cinta-tierra{height:6px;background:repeating-linear-gradient(115deg,var(--marca) 0 26px,var(--marca2) 26px 40px)}
 
 main{max-width:1240px;margin:auto;padding:24px 20px 60px}
@@ -161,7 +161,7 @@ td .in-desc{min-width:210px}
 .quiz{max-width:640px} .resp{display:grid;gap:8px;margin:14px 0} .resp .btn{text-align:left} .resp .btn:disabled{opacity:1} .btn.bien{border-color:var(--verde);background:#e3f6e4;color:#14592a} .btn.fallo{border-color:var(--rojo);background:var(--rojo-luz);color:var(--rojo)}
 .cir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)} .cir span{flex:1;min-width:0;overflow-wrap:anywhere} .cir small{display:block;color:var(--suave)} #cirLista{margin-bottom:14px;max-height:40vh;overflow:auto}
 
-/* CAMBIO v4: títulos en azul, verde LabCel para lo activo y lo importante */
+/* CAMBIO v4: títulos en azul, verde para lo activo y lo importante */
 .panel{box-shadow:0 3px 14px #0a4c6a26} .panel-cab{background:linear-gradient(95deg,#063f5b,#046a8e);color:#fff;border-bottom:3px solid var(--marca2)} .panel-cab .suave{color:#d3f0fb} .panel-cab .enlace{color:#c6f59c}
 .pestanas a[aria-current]{background:var(--marca2);color:#0c2405}
 .btn.principal{background:var(--marca2);border-color:#5cb51c;color:#0c2405} .btn.principal:hover{background:#9bef57;border-color:#5cb51c;color:#0c2405}
@@ -189,6 +189,22 @@ td .in-desc{min-width:210px}
 .folio{color:var(--azul)} .vencida{color:var(--rojo)} .proy select,.proy input{width:auto;max-width:150px} .proy-plata{text-align:right} .proy-plata span,.proy-plata small{display:block} a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center} .est-aceptada{border-left:6px solid #e0a100} .est-pagada{border-left:6px solid #3f9f16} .est-rechazada{opacity:.72} .est-pendiente{border-left:6px solid var(--marca)}
 #firmaLienzo{display:block;width:100%;background:#fff;border:2px dashed var(--borde);border-radius:10px;touch-action:none;margin-bottom:12px;cursor:crosshair} dialog.ancho{width:min(640px,calc(100vw - 32px))} #codArd{background:#0d2230;color:#dff3f4;border-radius:10px;padding:14px;overflow:auto;max-height:50vh;font:13px/1.55 Consolas,"Cascadia Mono",monospace;margin:0 0 12px} dialog{max-height:calc(100dvh - 24px);overflow:auto}
 
+/* CAMBIO v6: marca de agua en el fondo y créditos */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='250'%3E%3Cg transform='rotate(-22 260 125)' fill='%23043a52' fill-opacity='.11' font-family='Segoe UI,Roboto,sans-serif' text-anchor='middle'%3E%3Ctext x='260' y='118' font-size='23' font-weight='700'%3EUSO GRATUITO · PROHIBIDA SU VENTA%3C/text%3E%3Ctext x='260' y='146' font-size='18' font-weight='600'%3EArezDev + Chispas%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.creditos{max-width:1240px;margin:-30px auto 0;padding:0 20px 30px;text-align:center;font-size:14px} .creditos .enlace{color:var(--azul-osc);padding:2px 4px}
+
+/* CAMBIO v7: física */
+.pestanas a{padding:9px 11px}
+.con-sel{display:flex;gap:6px} .con-sel input{flex:1;min-width:0} .con-sel select{width:auto;max-width:46%;flex:0 0 auto} .con-sel .fija{align-self:center;color:var(--suave)}
+.dos-ideas,.versus,.dos-barras{display:grid;grid-template-columns:1fr 1fr;gap:16px} .dos-ideas>div{border-radius:10px;padding:14px 16px;background:#c4e9f8} .dos-ideas>div+div{background:#d3f3c0} .dos-ideas h3{font-size:18px;margin-bottom:4px}
+.aparato{border-radius:10px;padding:14px 14px 0;background:var(--hundido);border-top:6px solid var(--marca)} .aparato.dos{border-color:#f08a24} .aparato>input{font-weight:600;margin-bottom:10px}
+.dos-barras{margin-top:16px} .barra-f{margin-top:8px} .barra-f span{font-size:14px} .barra-f b{font-variant-numeric:tabular-nums} .barra-f div{height:20px;background:#b4d9e8;border-radius:6px;overflow:hidden;margin:2px 0} .barra-f i{display:block;height:100%} .barra-f i.uno{background:#058db3} .barra-f i.dos{background:#f08a24}
+.corre{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .corre p{grid-column:1/-1} .corre>div{background:var(--hundido);border-radius:10px;padding:12px 16px} .corre span,.corre b,.corre small{display:block} .corre p b{display:inline} .corre .grande{font-variant-numeric:tabular-nums} .corre small{color:var(--suave)}
+.compara{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse} .compara th,.compara td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere} .compara th{font-size:13px;white-space:normal} .compara .der{text-align:right;width:27%;white-space:normal}
+.fis-lado input{margin-bottom:10px} .fis-lado .lista-herr{max-height:calc(100dvh - 210px);overflow-y:auto} .fis-lado h3{padding:10px 12px 2px;color:var(--azul-osc)} .fis-lado a{display:block} .fis-lado a small{display:block;opacity:.85} .fis-lado{position:sticky;top:86px}
+.formula{font:600 34px/1.25 var(--rotulo);color:var(--azul-osc);margin-bottom:12px;overflow-wrap:anywhere} .letra{display:inline-block;min-width:22px;color:var(--azul)} #fisPanel .herr{border-top:1px solid var(--linea)}
+.pasos{background:var(--campo);border-radius:10px;padding:12px 16px;font-variant-numeric:tabular-nums} .pasos p{margin-top:4px;overflow-wrap:anywhere} .pasos small{display:block;margin-top:8px;color:var(--suave)}
+
 dialog{background:var(--papel);border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0005} dialog::backdrop{background:#17212b99}
 dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 .dlg-pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px} .enlaces{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
@@ -196,7 +212,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 #aviso.ver{opacity:1;transform:translate(-50%,0)}
 #hoja{display:none}
 
-@media (max-width:1180px){.pestanas a{padding:9px 10px;font-size:14px}}
+@media (max-width:1220px){.pestanas a{padding:9px 8px;font-size:14px}}
 @media (max-width:960px){
   .paleta{grid-template-columns:repeat(8,minmax(0,1fr))!important}
   .dos-col{grid-template-columns:minmax(0,1fr)}
@@ -204,10 +220,13 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   .pestanas{overflow-x:auto;scrollbar-width:none} .pestanas a{flex:1 0 auto;text-align:center;padding:9px 10px;font-size:14px}
   .opciones{grid-template-columns:repeat(3,1fr)} .opciones span{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;height:100%} .opciones b{font-size:14px}
   .lab-col{grid-template-columns:minmax(0,1fr)} .paleta{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fis-lado{position:static} .fis-lado .lista-herr{display:block;max-height:240px} .fis-lado .lista-herr a{white-space:normal}
   .lista-herr{display:flex;overflow-x:auto} .lista-herr a{white-space:nowrap}
 }
 @media (max-width:640px){
   main{padding:16px 12px 50px} h1{font-size:22px}
+  .versus .fila2{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)} .versus select{padding-left:8px;padding-right:4px}
+  .dos-ideas,.versus,.dos-barras{grid-template-columns:minmax(0,1fr)} .corre{grid-template-columns:minmax(0,1fr)} .formula{font-size:26px}
   .logica-cab,.logica{grid-template-columns:minmax(0,1fr)} .cto,.cto.con3{grid-template-columns:22px 1fr 1fr 34px} .cto.cab{display:none} .cto select{grid-column:3/5} .cto [data-cc=w]{grid-column:2} .cto [data-cc=d]{grid-column:3} .cto .quitar{grid-column:4} .cto{padding-bottom:8px;border-bottom:1px solid var(--linea)}
   .cabecera{position:static} .sub-tabs{width:100%} .sub-tabs a{flex:1;text-align:center;padding:8px 8px;font-size:14px}
   .paleta{display:flex!important;overflow-x:auto} .pza{flex:0 0 84px} .lab-barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} .lab-barra select{width:100%} .lab-barra .principal{margin:0}
@@ -233,6 +252,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   :root{--papel:#fff;--hundido:#fff;--linea:#d5dce2;--suave:#5a6875} /* el PDF sigue en blanco: gasta menos tinta */
   #hoja .totales{background:none}
   .no-imprimir,dialog{display:none!important}
+  body::before{display:none} .h-marca{margin-top:8px;text-align:center;font-size:8pt;color:var(--suave)}
   body{background:#fff!important;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #hoja{display:block}
   .h-cab{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}

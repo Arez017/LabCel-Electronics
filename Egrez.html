@@ -1,13 +1,17 @@
 <!DOCTYPE html>
+<!-- Egrez. Creado por ArezDev y Chispas. Uso estrictamente gratuito: prohibida su venta. Ver LICENCIA.md -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LabCel Electronics</title>
+<title>Egrez</title>
+<meta name="description" content="Egrez: electricidad, electrónica, física y reparación. Gratis y sin internet.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316222d'/%3E%3Cpath d='M31 8.5H10v23h21' fill='none' stroke='%230bb4e4' stroke-width='4.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z' fill='%2384e03c' stroke='%2384e03c' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-/* LabCel Electronics. Letras del sistema: todo funciona sin internet. */
+/* Egrez. Letras del sistema: todo funciona sin internet. */
 :root{
-  /* CAMBIO v2: colores de LabCel (celeste #0BB4E4 y verde #84E03C) */
+  /* CAMBIO v2: colores (celeste #0BB4E4 y verde #84E03C) */
   --marca:#0bb4e4; --marca2:#84e03c; --noche:#0b0f14;
   /* CAMBIO v4: celeste en vez de blanco. Para otro tono, toca --cielo1, --cielo2 y --papel */
   --cielo1:#6fbfdf; --cielo2:#a6d9ec;
@@ -38,7 +42,7 @@ button{cursor:pointer}
 .pestanas a{color:#d6dee6;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap}
 .pestanas a:hover{background:#273543}
 .pestanas a[aria-current]{background:#fff;color:var(--tinta);font-weight:600}
-/* la firma: franja de cable con los colores de LabCel */
+/* la firma: franja de cable con los dos colores de la marca */
 .cinta-tierra{height:6px;background:repeating-linear-gradient(115deg,var(--marca) 0 26px,var(--marca2) 26px 40px)}
 
 main{max-width:1240px;margin:auto;padding:24px 20px 60px}
@@ -168,7 +172,7 @@ td .in-desc{min-width:210px}
 .quiz{max-width:640px} .resp{display:grid;gap:8px;margin:14px 0} .resp .btn{text-align:left} .resp .btn:disabled{opacity:1} .btn.bien{border-color:var(--verde);background:#e3f6e4;color:#14592a} .btn.fallo{border-color:var(--rojo);background:var(--rojo-luz);color:var(--rojo)}
 .cir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)} .cir span{flex:1;min-width:0;overflow-wrap:anywhere} .cir small{display:block;color:var(--suave)} #cirLista{margin-bottom:14px;max-height:40vh;overflow:auto}
 
-/* CAMBIO v4: títulos en azul, verde LabCel para lo activo y lo importante */
+/* CAMBIO v4: títulos en azul, verde para lo activo y lo importante */
 .panel{box-shadow:0 3px 14px #0a4c6a26} .panel-cab{background:linear-gradient(95deg,#063f5b,#046a8e);color:#fff;border-bottom:3px solid var(--marca2)} .panel-cab .suave{color:#d3f0fb} .panel-cab .enlace{color:#c6f59c}
 .pestanas a[aria-current]{background:var(--marca2);color:#0c2405}
 .btn.principal{background:var(--marca2);border-color:#5cb51c;color:#0c2405} .btn.principal:hover{background:#9bef57;border-color:#5cb51c;color:#0c2405}
@@ -196,6 +200,22 @@ td .in-desc{min-width:210px}
 .folio{color:var(--azul)} .vencida{color:var(--rojo)} .proy select,.proy input{width:auto;max-width:150px} .proy-plata{text-align:right} .proy-plata span,.proy-plata small{display:block} a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center} .est-aceptada{border-left:6px solid #e0a100} .est-pagada{border-left:6px solid #3f9f16} .est-rechazada{opacity:.72} .est-pendiente{border-left:6px solid var(--marca)}
 #firmaLienzo{display:block;width:100%;background:#fff;border:2px dashed var(--borde);border-radius:10px;touch-action:none;margin-bottom:12px;cursor:crosshair} dialog.ancho{width:min(640px,calc(100vw - 32px))} #codArd{background:#0d2230;color:#dff3f4;border-radius:10px;padding:14px;overflow:auto;max-height:50vh;font:13px/1.55 Consolas,"Cascadia Mono",monospace;margin:0 0 12px} dialog{max-height:calc(100dvh - 24px);overflow:auto}
 
+/* CAMBIO v6: marca de agua en el fondo y créditos */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='250'%3E%3Cg transform='rotate(-22 260 125)' fill='%23043a52' fill-opacity='.11' font-family='Segoe UI,Roboto,sans-serif' text-anchor='middle'%3E%3Ctext x='260' y='118' font-size='23' font-weight='700'%3EUSO GRATUITO · PROHIBIDA SU VENTA%3C/text%3E%3Ctext x='260' y='146' font-size='18' font-weight='600'%3EArezDev + Chispas%3C/text%3E%3C/g%3E%3C/svg%3E")}
+.creditos{max-width:1240px;margin:-30px auto 0;padding:0 20px 30px;text-align:center;font-size:14px} .creditos .enlace{color:var(--azul-osc);padding:2px 4px}
+
+/* CAMBIO v7: física */
+.pestanas a{padding:9px 11px}
+.con-sel{display:flex;gap:6px} .con-sel input{flex:1;min-width:0} .con-sel select{width:auto;max-width:46%;flex:0 0 auto} .con-sel .fija{align-self:center;color:var(--suave)}
+.dos-ideas,.versus,.dos-barras{display:grid;grid-template-columns:1fr 1fr;gap:16px} .dos-ideas>div{border-radius:10px;padding:14px 16px;background:#c4e9f8} .dos-ideas>div+div{background:#d3f3c0} .dos-ideas h3{font-size:18px;margin-bottom:4px}
+.aparato{border-radius:10px;padding:14px 14px 0;background:var(--hundido);border-top:6px solid var(--marca)} .aparato.dos{border-color:#f08a24} .aparato>input{font-weight:600;margin-bottom:10px}
+.dos-barras{margin-top:16px} .barra-f{margin-top:8px} .barra-f span{font-size:14px} .barra-f b{font-variant-numeric:tabular-nums} .barra-f div{height:20px;background:#b4d9e8;border-radius:6px;overflow:hidden;margin:2px 0} .barra-f i{display:block;height:100%} .barra-f i.uno{background:#058db3} .barra-f i.dos{background:#f08a24}
+.corre{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px} .corre p{grid-column:1/-1} .corre>div{background:var(--hundido);border-radius:10px;padding:12px 16px} .corre span,.corre b,.corre small{display:block} .corre p b{display:inline} .corre .grande{font-variant-numeric:tabular-nums} .corre small{color:var(--suave)}
+.compara{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse} .compara th,.compara td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top;overflow-wrap:anywhere} .compara th{font-size:13px;white-space:normal} .compara .der{text-align:right;width:27%;white-space:normal}
+.fis-lado input{margin-bottom:10px} .fis-lado .lista-herr{max-height:calc(100dvh - 210px);overflow-y:auto} .fis-lado h3{padding:10px 12px 2px;color:var(--azul-osc)} .fis-lado a{display:block} .fis-lado a small{display:block;opacity:.85} .fis-lado{position:sticky;top:86px}
+.formula{font:600 34px/1.25 var(--rotulo);color:var(--azul-osc);margin-bottom:12px;overflow-wrap:anywhere} .letra{display:inline-block;min-width:22px;color:var(--azul)} #fisPanel .herr{border-top:1px solid var(--linea)}
+.pasos{background:var(--campo);border-radius:10px;padding:12px 16px;font-variant-numeric:tabular-nums} .pasos p{margin-top:4px;overflow-wrap:anywhere} .pasos small{display:block;margin-top:8px;color:var(--suave)}
+
 dialog{background:var(--papel);border:0;border-radius:14px;padding:22px;width:min(460px,calc(100vw - 32px));color:inherit;box-shadow:0 20px 60px #0005} dialog::backdrop{background:#17212b99}
 dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 .dlg-pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:8px} .enlaces{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
@@ -203,7 +223,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 #aviso.ver{opacity:1;transform:translate(-50%,0)}
 #hoja{display:none}
 
-@media (max-width:1180px){.pestanas a{padding:9px 10px;font-size:14px}}
+@media (max-width:1220px){.pestanas a{padding:9px 8px;font-size:14px}}
 @media (max-width:960px){
   .paleta{grid-template-columns:repeat(8,minmax(0,1fr))!important}
   .dos-col{grid-template-columns:minmax(0,1fr)}
@@ -211,10 +231,13 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   .pestanas{overflow-x:auto;scrollbar-width:none} .pestanas a{flex:1 0 auto;text-align:center;padding:9px 10px;font-size:14px}
   .opciones{grid-template-columns:repeat(3,1fr)} .opciones span{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;height:100%} .opciones b{font-size:14px}
   .lab-col{grid-template-columns:minmax(0,1fr)} .paleta{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fis-lado{position:static} .fis-lado .lista-herr{display:block;max-height:240px} .fis-lado .lista-herr a{white-space:normal}
   .lista-herr{display:flex;overflow-x:auto} .lista-herr a{white-space:nowrap}
 }
 @media (max-width:640px){
   main{padding:16px 12px 50px} h1{font-size:22px}
+  .versus .fila2{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)} .versus select{padding-left:8px;padding-right:4px}
+  .dos-ideas,.versus,.dos-barras{grid-template-columns:minmax(0,1fr)} .corre{grid-template-columns:minmax(0,1fr)} .formula{font-size:26px}
   .logica-cab,.logica{grid-template-columns:minmax(0,1fr)} .cto,.cto.con3{grid-template-columns:22px 1fr 1fr 34px} .cto.cab{display:none} .cto select{grid-column:3/5} .cto [data-cc=w]{grid-column:2} .cto [data-cc=d]{grid-column:3} .cto .quitar{grid-column:4} .cto{padding-bottom:8px;border-bottom:1px solid var(--linea)}
   .cabecera{position:static} .sub-tabs{width:100%} .sub-tabs a{flex:1;text-align:center;padding:8px 8px;font-size:14px}
   .paleta{display:flex!important;overflow-x:auto} .pza{flex:0 0 84px} .lab-barra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} .lab-barra select{width:100%} .lab-barra .principal{margin:0}
@@ -240,6 +263,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   :root{--papel:#fff;--hundido:#fff;--linea:#d5dce2;--suave:#5a6875} /* el PDF sigue en blanco: gasta menos tinta */
   #hoja .totales{background:none}
   .no-imprimir,dialog{display:none!important}
+  body::before{display:none} .h-marca{margin-top:8px;text-align:center;font-size:8pt;color:var(--suave)}
   body{background:#fff!important;font-size:10.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #hoja{display:block}
   .h-cab{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
@@ -257,7 +281,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 <body>
 <header class="cabecera no-imprimir">
   <div class="cabecera-in">
-    <button class="marca" id="btnMarca" title="Cambiar nombre, logo y teléfono">
+    <button class="marca" id="btnMarca" data-negocio title="Datos de mi negocio para las proformas">
       <span id="marcaLogo"></span>
       <span><b id="marcaNombre"></b><small id="marcaLema"></small></span>
     </button>
@@ -266,6 +290,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
       <a href="#electricidad">Electricidad</a>
       <a href="#reparacion">Reparación</a>
       <a href="#electronica">Electrónica</a>
+      <a href="#fisica">Física</a>
       <a href="#laboratorio">Laboratorio</a>
       <a href="#presupuesto">Presupuesto</a>
       <a href="#proyectos">Proformas</a>
@@ -335,6 +360,13 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   </div>
 </section>
 
+<!-- ═════════ FÍSICA (CAMBIO v7) ═════════ -->
+<section id="v-fisica" class="vista">
+  <div class="barra"><div class="barra-titulo"><h1>Física</h1><p>Entiende primero, calcula después.</p></div>
+    <nav class="sub-tabs" id="fisTabs" aria-label="Partes de física"><a href="#fisica/watts">Watts y joules</a><a href="#fisica/formulas">Fórmulas</a><a href="#fisica/unidades">Unidades</a></nav></div>
+  <div id="fisCaja" class="resultados"></div>
+</section>
+
 <!-- ═════════ LABORATORIO (CAMBIO v3) ═════════ -->
 <section id="v-laboratorio" class="vista">
   <div class="barra"><div class="barra-titulo"><h1>Laboratorio</h1><p>Arma, mide y equivócate sin quemar nada.</p></div>
@@ -393,12 +425,14 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
     <div class="barra-titulo"><h1>Proformas y clientes</h1><p>Viven solo en este navegador. Baja un respaldo de vez en cuando.</p></div>
     <nav class="sub-tabs" id="proyTabs" aria-label="Ver"><a href="#proyectos/proformas">Proformas</a><a href="#proyectos/clientes">Clientes</a></nav>
     <div class="acciones">
+      <button class="btn" data-negocio>Mi negocio</button>
       <button class="btn" id="btnImportar">Cargar respaldo</button>
       <button class="btn principal" id="btnExportar">Bajar respaldo</button>
       <input type="file" id="archivoRespaldo" accept=".json,application/json" hidden>
     </div>
   </div>
   <div id="proyFormas">
+    <p class="nota ojo" id="faltaNegocio" hidden style="margin-bottom:14px">Tus proformas salen sin nombre. <button type="button" class="enlace" data-negocio>Pon los datos de tu negocio</button></p>
     <div class="caja-resumen" id="proyResumen"></div>
     <input type="search" id="buscar" class="buscar" placeholder="Buscar por número, trabajo o cliente" aria-label="Buscar proformas">
     <div id="proyLista"></div>
@@ -406,6 +440,23 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
   <div id="proyClientes" hidden></div>
 </section>
 </main>
+
+<!-- CAMBIO v6: créditos y licencia -->
+<footer class="creditos no-imprimir">
+  <p><b>Uso estrictamente gratuito. Prohibida su venta.</b></p>
+  <p>Creado por <b>ArezDev</b> y <b>Chispas</b> ⚡ <button type="button" class="enlace" id="btnLicencia">Ver licencia</button></p>
+</footer>
+<dialog id="dlgLicencia" class="ancho"><form method="dialog">
+  <h2>Licencia de uso gratuito</h2>
+  <ul class="ayuda">
+    <li><b>Puedes</b> usarla, copiarla y compartirla gratis, también en tu trabajo. Lo que cobras por tus servicios es tuyo.</li>
+    <li><b>No puedes</b> venderla, alquilarla, cobrar por el acceso ni meterla en un producto de pago.</li>
+    <li>Si la compartes o la modificas, tiene que seguir siendo gratis y conservar estos créditos.</li>
+    <li>Se entrega sin garantía. Los cálculos son de apoyo: verifícalos antes de instalar o reparar.</li>
+  </ul>
+  <p class="nota" style="margin:16px 0">Creado en Bolivia por <b>ArezDev</b> y <b>Chispas</b> ⚡ Diciembre de 2026.</p>
+  <div class="dlg-pie"><button type="button" class="btn principal" data-cerrar>Entendido</button></div>
+</form></dialog>
 
 <dialog id="dlgGuardar"><form method="dialog">
   <h2>Guardar proforma</h2>
@@ -419,9 +470,9 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 </form></dialog>
 
 <dialog id="dlgAjustes"><form method="dialog">
-  <h2>Mi laboratorio</h2>
-  <p class="suave">Sale en la cabecera y en las cotizaciones impresas.</p>
-  <div class="campo"><label for="aNombre">Nombre</label><input id="aNombre" maxlength="60"></div>
+  <h2>Mi negocio</h2>
+  <p class="suave">Sale en las proformas, los planos impresos y los mensajes de WhatsApp.</p>
+  <div class="campo"><label for="aNombre">Nombre del negocio</label><input id="aNombre" maxlength="60"></div>
   <div class="campo"><label for="aLema">Lema o rubro</label><input id="aLema" maxlength="90"></div>
   <div class="campo"><label for="aTel">Teléfono y dirección</label><input id="aTel" maxlength="120"></div>
   <div class="campo"><label for="aLogo">Logo (imagen)</label><input id="aLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
@@ -459,7 +510,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 <div id="aviso" role="status" popover="manual" class="no-imprimir"></div>
 <div id="hoja"></div>
 <script>
-/* LabCel Electronics — motor de cálculo (sin pantalla, sin internet).
+/* Egrez — motor de cálculo (sin pantalla, sin internet).
    Funciona en el navegador (window.Calc) y en Node (para las pruebas). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
@@ -930,7 +981,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 });
 </script>
 <script>
-/* LabCel Electronics — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
+/* Egrez — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.Proforma = fabrica();
@@ -951,7 +1002,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 });
 </script>
 <script>
-/* LabCel Electronics — herramientas de electrónica.
+/* Egrez — herramientas de electrónica.
    Para agregar otra: suma un objeto a la lista con id, titulo, campos y calc(). */
 (function () {
   'use strict';
@@ -1134,7 +1185,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 })();
 </script>
 <script>
-/* LabCel Electronics — herramientas de electricidad (nuevo en v2).
+/* Egrez — herramientas de electricidad (nuevo en v2).
    Mismo formato que herramientas.js: id, titulo, uso, campos y calc(). */
 (function () {
   'use strict';
@@ -1300,7 +1351,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 })();
 </script>
 <script>
-/* LabCel Electronics — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
+/* Egrez — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.Digital = fabrica();
@@ -1417,7 +1468,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 });
 </script>
 <script>
-/* LabCel Electronics — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
+/* Egrez — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
    Se agregan a la caja de Electrónica. `monta` dibuja una herramienta con pantalla propia. */
 (function () {
   'use strict';
@@ -1510,7 +1561,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 })();
 </script>
 <script>
-/* LabCel Electronics — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
+/* Egrez — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./calculos.js'));
   else raiz.Plano = fabrica(raiz.Calc);
@@ -1607,7 +1658,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 });
 </script>
 <script>
-/* LabCel Electronics — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
+/* Egrez — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
 (function () {
   'use strict';
   const P = window.Plano, C = window.Calc;
@@ -1665,7 +1716,7 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
 })();
 </script>
 <script>
-/* LabCel Electronics — motor de la protoboard (nuevo en v3).
+/* Egrez — motor de la protoboard (nuevo en v3).
    Resuelve el circuito completo por nodos, con diodos y LED reales.
    La idea y la distribución de la protoboard vienen de «Pequeños Genios», de Arez. */
 (function (raiz, fabrica) {
@@ -2001,14 +2052,14 @@ dialog h2{margin-bottom:12px} dialog .suave{margin:-8px 0 14px}
       if (x.m === 'inverso') loop.push('  digitalWrite(' + p + ', !digitalRead(' + n(x.de) + '));');
       if (x.m === 'menor' || x.m === 'mayor') { def.push('const int LIMITE_' + p + ' = ' + x.um + '; // se compara con ' + x.de); loop.push('  digitalWrite(' + p + ', analogRead(' + x.de + ') ' + (x.m === 'menor' ? '<' : '>') + ' LIMITE_' + p + ');'); }
     });
-    return '// Hecho con LabCel Electronics\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
+    return '// Hecho con Egrez\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
   }
 
   return { PINES, DIGITALES, MODOS, patas, limpiaArduino, codigo, COLS, LED, PILAS, LUZ, TIPOS, EJEMPLOS, RETOS, hoyo, red, limpiaCircuito, nombres, simula };
 });
 </script>
 <script>
-/* LabCel Electronics — contenido del laboratorio (nuevo en v3).
+/* Egrez — contenido del laboratorio (nuevo en v3).
    Símbolos, esquemas y base del quiz: proyecto «Pequeños Genios», de Arez. */
 window.LabDatos = {
   iconos: {
@@ -2073,12 +2124,17 @@ window.LabDatos = {
     ["Una resistencia amarillo, violeta, rojo y dorado es de…", ["470 Ω", "4,7 kΩ", "47 kΩ", "7,4 kΩ"], 1, "4, 7 y dos ceros: 4.700 Ω, con ±5 %."],
     ["Vas a medir ohmios en una placa. ¿Qué haces primero?", ["Subo la escala de voltaje", "Quito la alimentación y descargo los capacitores", "Pongo las puntas en el enchufe", "Cambio el fusible"], 1, "Con energía, la lectura sale mal y puedes dañar el tester."],
     ["¿Dónde está el − en un capacitor electrolítico?", ["En la pata larga", "En la franja del costado", "En la tapa de aluminio", "No importa"], 1, "Al revés se calienta y puede reventar."],
-    ["Un fusible se quemó. ¿Qué haces?", ["Pongo uno de más amperios", "Lo puenteo con un cable", "Busco la falla y pongo uno del mismo valor", "Lo dejo sin fusible"], 2, "El fusible avisó de un problema: si lo agrandas, se quema otra cosa."]
+    ["Un fusible se quemó. ¿Qué haces?", ["Pongo uno de más amperios", "Lo puenteo con un cable", "Busco la falla y pongo uno del mismo valor", "Lo dejo sin fusible"], 2, "El fusible avisó de un problema: si lo agrandas, se quema otra cosa."],
+    ["Un foco de 60 W prendido 1 minuto gasta…", ["60 J", "3.600 J", "1 J", "6 J"], 1, "60 joules cada segundo, por 60 segundos: 3.600 J."],
+    ["¿Qué mide un watt?", ["Cuánta energía se gastó en total", "Qué tan rápido se gasta la energía", "La fuerza de la pila", "Cuánta carga entra en una batería"], 1, "1 W es 1 joule cada segundo."],
+    ["¿Qué te cobra la factura de luz?", ["Los volts", "Los amperios", "Los kWh, que son energía", "Los watts del medidor"], 2, "1 kWh son 3.600.000 joules."],
+    ["Por un cable pasa el doble de corriente. Su calor…", ["Queda igual", "Sube al doble", "Sube cuatro veces", "Baja a la mitad"], 2, "P = I² × R: la corriente va al cuadrado."],
+    ["Dos aparatos gastaron los mismos joules. Entonces…", ["Tienen los mismos watts", "Pueden tener watts distintos y tiempos distintos", "Estuvieron prendidos lo mismo", "Uno está malogrado"], 1, "Un foco de 9 W en 10 horas gasta igual que una ducha de 5.400 W en 1 minuto."]
   ]
 };
 </script>
 <script>
-/* LabCel Electronics — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
+/* Egrez — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
    app.js lo arranca y le pasa sus herramientas (guardar, avisar, dibujar textos seguros). */
 window.Laboratorio = function (App) {
   'use strict';
@@ -2482,7 +2538,7 @@ window.Laboratorio = function (App) {
 };
 </script>
 <script>
-/* LabCel Electronics — reparación de celulares: reglas de diagnóstico (nuevo en v5).
+/* Egrez — reparación de celulares: reglas de diagnóstico (nuevo en v5).
    Son orientaciones de banco. Los valores cambian por modelo: lo mejor siempre es comparar con una placa sana igual.
    Cada función devuelve { nivel: 'ok'|'ojo'|'mal', titulo, causas: [], pasos: [], filas: [] } o { error }. */
 (function (raiz, fabrica) {
@@ -2608,7 +2664,7 @@ window.Laboratorio = function (App) {
 });
 </script>
 <script>
-/* LabCel Electronics — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
+/* Egrez — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
 window.Reparacion = function (App) {
   'use strict';
   const G = window.Diagnostico, { $, esc, avisa, persiste } = App, V = () => App.datos().rep;
@@ -2668,7 +2724,300 @@ window.Reparacion = function (App) {
 };
 </script>
 <script>
-/* LabCel Electronics — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
+/* Egrez — física: unidades y fórmulas que se despejan solas (nuevo en v7).
+   Casi todas las fórmulas son productos: E = P·t se guarda como E¹·P⁻¹·t⁻¹ = 1 y de ahí sale cualquier despeje.
+   Las demás llevan sus despejes escritos en `r`. */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrica();
+  else raiz.Fisica = fabrica();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const PI = Math.PI;
+  // tipo: [nombre, dimensiones [kg, m, s, A, K, mol], unidades [símbolo, valor en unidad base, desplazamiento]]
+  const UNIDADES = {
+    energia: ['Energía', [1, 2, -2], [['J', 1], ['kJ', 1e3], ['MJ', 1e6], ['Wh', 3600], ['kWh', 3.6e6], ['cal', 4.184], ['kcal', 4184], ['eV', 1.602176634e-19]]],
+    potencia: ['Potencia', [1, 2, -3], [['W', 1], ['mW', 1e-3], ['kW', 1e3], ['MW', 1e6], ['HP', 745.7]]],
+    tiempo: ['Tiempo', [0, 0, 1], [['s', 1], ['ms', 1e-3], ['min', 60], ['h', 3600], ['días', 86400]]],
+    longitud: ['Longitud', [0, 1], [['m', 1], ['mm', 1e-3], ['cm', 1e-2], ['km', 1e3], ['pulg', 0.0254], ['nm', 1e-9]]],
+    masa: ['Masa', [1], [['kg', 1], ['g', 1e-3], ['t', 1e3], ['lb', 0.45359237]]],
+    fuerza: ['Fuerza', [1, 1, -2], [['N', 1], ['kN', 1e3], ['kgf', 9.80665]]],
+    velocidad: ['Velocidad', [0, 1, -1], [['m/s', 1], ['km/h', 1 / 3.6]]],
+    aceleracion: ['Aceleración', [0, 1, -2], [['m/s²', 1]]],
+    area: ['Área', [0, 2], [['m²', 1], ['cm²', 1e-4], ['mm²', 1e-6]]],
+    volumen: ['Volumen', [0, 3], [['m³', 1], ['L', 1e-3], ['mL', 1e-6]]],
+    densidad: ['Densidad', [1, -3], [['kg/m³', 1], ['g/cm³', 1e3]]],
+    presion: ['Presión', [1, -1, -2], [['Pa', 1], ['kPa', 1e3], ['bar', 1e5], ['atm', 101325], ['psi', 6894.757]]],
+    caudal: ['Caudal', [0, 3, -1], [['m³/s', 1], ['L/s', 1e-3], ['L/min', 1e-3 / 60]]],
+    torque: ['Torque', [1, 2, -2], [['N·m', 1], ['kgf·cm', 0.0980665]]],
+    giro: ['Velocidad de giro', [0, 0, -1], [['rad/s', 1], ['rpm', 2 * PI / 60]]],
+    voltaje: ['Voltaje', [1, 2, -3, -1], [['V', 1], ['mV', 1e-3], ['kV', 1e3]]],
+    corriente: ['Corriente', [0, 0, 0, 1], [['A', 1], ['mA', 1e-3], ['µA', 1e-6]]],
+    resistencia: ['Resistencia', [1, 2, -3, -2], [['Ω', 1], ['kΩ', 1e3], ['MΩ', 1e6], ['mΩ', 1e-3]]],
+    carga: ['Carga eléctrica', [0, 0, 1, 1], [['C', 1], ['µC', 1e-6], ['nC', 1e-9], ['mAh', 3.6], ['Ah', 3600]]],
+    capacidad: ['Capacitancia', [-1, -2, 4, 2], [['F', 1], ['µF', 1e-6], ['nF', 1e-9], ['pF', 1e-12]]],
+    inductancia: ['Inductancia', [1, 2, -2, -2], [['H', 1], ['mH', 1e-3], ['µH', 1e-6]]],
+    frecuencia: ['Frecuencia', [0, 0, -1], [['Hz', 1], ['kHz', 1e3], ['MHz', 1e6], ['GHz', 1e9], ['THz', 1e12]]],
+    iman: ['Campo magnético', [1, 0, -2, -1], [['T', 1], ['mT', 1e-3], ['µT', 1e-6], ['G', 1e-4]]],
+    campo: ['Campo eléctrico', [1, 1, -3, -1], [['N/C', 1], ['kV/m', 1e3]]],
+    temp: ['Temperatura', [0, 0, 0, 0, 1], [['°C', 1], ['°F', 5 / 9, -160 / 9], ['K', 1, -273.15]]],
+    dt: ['Cambio de temperatura', [0, 0, 0, 0, 1], [['°C', 1], ['°F', 5 / 9]]],
+    kelvin: ['Temperatura absoluta', [0, 0, 0, 0, 1], [['K', 1], ['°C', 1, 273.15]]],
+    calorEsp: ['Calor específico', [0, 2, -2, 0, -1], [['J/(kg·°C)', 1]]], latente: ['Calor latente', [0, 2, -2], [['kJ/kg', 1e3]]], conduc: ['Conductividad térmica', [1, 1, -3, 0, -1], [['W/(m·°C)', 1]]],
+    alfa: ['Coeficiente', [0, 0, 0, 0, -1], [['1/°C', 1]]], resistividad: ['Resistividad', [1, 3, -3, -2], [['Ω·mm²/m', 1e-6], ['Ω·m', 1]]], resorte: ['Rigidez', [1, 0, -2], [['N/m', 1]]],
+    impulso: ['Cantidad de movimiento', [1, 1, -1], [['kg·m/s', 1]]], intensidad: ['Intensidad', [1, 0, -3], [['W/m²', 1]]], moles: ['Cantidad de gas', [0, 0, 0, 0, 0, 1], [['mol', 1]]],
+    precio: ['Precio de la energía', [-1, -2, 2], [['Bs/kWh', 1 / 3.6e6]]], dinero: ['Dinero', [], [['Bs', 1]]], angulo: ['Ángulo', [], [['°', 1]]], pct: ['Porcentaje', [], [['%', 0.01]]], num: ['Número', [], [['', 1]]], db: ['Nivel de sonido', [], [['dB', 1]]], va: ['Potencia aparente', [1, 2, -3], [['VA', 1], ['kVA', 1e3]]]
+  };
+  const base = (x, tipo, u) => { const q = UNIDADES[tipo][2][u]; return x * q[1] + (q[2] || 0); };
+  const desde = (x, tipo, u) => { const q = UNIDADES[tipo][2][u]; return (x - (q[2] || 0)) / q[1]; };
+
+  const GRUPOS = { energia: 'Energía y potencia', electricidad: 'Electricidad', alterna: 'Corriente alterna', campos: 'Carga, imanes y bobinas', movimiento: 'Movimiento', fuerza: 'Fuerza y máquinas', calor: 'Calor', fluidos: 'Líquidos y gases', ondas: 'Ondas, sonido y luz' };
+  const G = ['g', 'Gravedad', 'aceleracion', 9.81], RAD = PI / 180;
+  // e: exponentes · n y d: constante arriba y abajo [valor, texto] · dim: dimensiones de la constante · v: [símbolo, nombre, tipo, ejemplo, unidad]
+  const f = (id, g, nombre, ver, idea, v, x) => Object.assign({ id, g, nombre, ver, idea, v: v.map(q => ({ k: q[0], n: q[1], t: q[2], x: q[3], u: q[4] || 0, max: q[5] })) }, x);
+  const FORMULAS = [
+    // ── Energía y potencia
+    f('energia', 'energia', 'Energía que se gasta', 'E = P · t', 'Los watts son qué tan rápido gastas; los joules, cuánto gastaste en total. Es como el caño: watts es el chorro, joules el agua que juntaste en el balde.', [['E', 'Energía', 'energia', 216000], ['P', 'Potencia', 'potencia', 60], ['t', 'Tiempo', 'tiempo', 1, 3]], { e: { E: 1, P: -1, t: -1 } }),
+    f('trabajo', 'energia', 'Trabajo de una fuerza', 'W = F · d · cos θ', 'Empujar algo gasta energía solo si se mueve. Empujar una pared cansa, pero su trabajo es cero.', [['W', 'Trabajo', 'energia', 100], ['F', 'Fuerza', 'fuerza', 50], ['d', 'Distancia', 'longitud', 2], ['θ', 'Ángulo con el movimiento', 'angulo', 0, 0, 89.9]], {
+      r: { W: ['{F} · {d} · cos {θ}', o => o.F * o.d * Math.cos(o.θ * RAD)], F: ['{W} ÷ ({d} · cos {θ})', o => o.W / (o.d * Math.cos(o.θ * RAD))], d: ['{W} ÷ ({F} · cos {θ})', o => o.W / (o.F * Math.cos(o.θ * RAD))], θ: ['arccos({W} ÷ ({F} · {d}))', o => Math.acos(o.W / (o.F * o.d)) / RAD] } }),
+    f('cinetica', 'energia', 'Energía cinética', 'Ec = ½ · m · v²', 'La energía de lo que se mueve. Si vas al doble de velocidad, el golpe tiene cuatro veces más energía.', [['Ec', 'Energía cinética', 'energia', 100], ['m', 'Masa', 'masa', 70], ['v', 'Velocidad', 'velocidad', 36, 1]], { e: { Ec: 1, m: -1, v: -2 }, d: [2, '2'] }),
+    f('potencial', 'energia', 'Energía potencial', 'Ep = m · g · h', 'La energía guardada por estar alto. Una maceta en el balcón ya la tiene; si cae, la suelta.', [['Ep', 'Energía potencial', 'energia', 100], ['m', 'Masa', 'masa', 70], G, ['h', 'Altura', 'longitud', 10]], { e: { Ep: 1, m: -1, g: -1, h: -1 } }),
+    f('elastica', 'energia', 'Energía de un resorte', 'E = ½ · k · x²', 'Lo que guarda una liga estirada antes de soltarla.', [['E', 'Energía', 'energia', 1], ['k', 'Rigidez', 'resorte', 200], ['x', 'Cuánto se estira', 'longitud', 10, 2]], { e: { E: 1, k: -1, x: -2 }, d: [2, '2'] }),
+    f('potmec', 'energia', 'Potencia con fuerza y velocidad', 'P = F · v', 'Subir un gas al tercer piso cansa igual en joules; subirlo corriendo pide más watts.', [['P', 'Potencia', 'potencia', 500], ['F', 'Fuerza', 'fuerza', 250], ['v', 'Velocidad', 'velocidad', 2]], { e: { P: 1, F: -1, v: -1 } }),
+    f('eficiencia', 'energia', 'Eficiencia', 'η = Psale ÷ Pentra', 'De lo que pagas, cuánto se vuelve útil. El resto casi siempre se va en calor.', [['η', 'Eficiencia', 'pct', 85, 0, 100], ['Psale', 'Potencia útil', 'potencia', 850], ['Pentra', 'Potencia que consume', 'potencia', 1000]], { e: { η: 1, Psale: -1, Pentra: 1 } }),
+    f('costo', 'energia', 'Cuánto cuesta', 'Costo = E × precio', 'La factura cobra kWh, que son joules en paquetes grandes: 1 kWh = 3.600.000 J.', [['Costo', 'Costo', 'dinero', 10], ['E', 'Energía', 'energia', 50, 4], ['precio', 'Precio por kWh', 'precio', 0.9]], { e: { Costo: 1, E: -1, precio: -1 } }),
+    f('masaenergia', 'energia', 'Masa y energía', 'E = m · c²', 'La materia es energía guardada, y muchísima: un gramo daría 25 millones de kWh.', [['E', 'Energía', 'energia', 9e13], ['m', 'Masa', 'masa', 1, 1]], { e: { E: 1, m: -1 }, n: [299792458 ** 2, 'c²'], cte: 'c es la velocidad de la luz: 299.792.458 m/s', dim: [0, 2, -2] }),
+    // ── Electricidad
+    f('ohm', 'electricidad', 'Ley de Ohm', 'V = I · R', 'El voltaje empuja, la resistencia frena y la corriente es lo que logra pasar.', [['V', 'Voltaje', 'voltaje', 12], ['I', 'Corriente', 'corriente', 0.5], ['R', 'Resistencia', 'resistencia', 24]], { e: { V: 1, I: -1, R: -1 } }),
+    f('potencia', 'electricidad', 'Potencia eléctrica', 'P = V · I', 'Watts es empuje por caudal. Con más voltaje necesitas menos corriente para el mismo trabajo.', [['P', 'Potencia', 'potencia', 1100], ['V', 'Voltaje', 'voltaje', 220], ['I', 'Corriente', 'corriente', 5]], { e: { P: 1, V: -1, I: -1 } }),
+    f('potir', 'electricidad', 'Calor en un cable', 'P = I² · R', 'Con el doble de corriente, el cable se calienta cuatro veces más. Por eso se queman los cables delgados.', [['P', 'Potencia en calor', 'potencia', 40], ['I', 'Corriente', 'corriente', 20], ['R', 'Resistencia', 'resistencia', 0.1]], { e: { P: 1, I: -2, R: -1 } }),
+    f('potvr', 'electricidad', 'Potencia de una resistencia', 'P = V² ÷ R', 'Una hornilla de 220 V enchufada a 110 V no calienta la mitad, sino la cuarta parte.', [['P', 'Potencia', 'potencia', 1000], ['V', 'Voltaje', 'voltaje', 220], ['R', 'Resistencia', 'resistencia', 48.4]], { e: { P: 1, V: -2, R: 1 } }),
+    f('joule', 'electricidad', 'Efecto Joule', 'E = I² · R · t', 'La energía que se vuelve calor cuando pasa corriente. Así funcionan la ducha, la plancha y el cautín.', [['E', 'Calor producido', 'energia', 100], ['I', 'Corriente', 'corriente', 2], ['R', 'Resistencia', 'resistencia', 10], ['t', 'Tiempo', 'tiempo', 5, 2]], { e: { E: 1, I: -2, R: -1, t: -1 } }),
+    f('carga', 'electricidad', 'Carga eléctrica', 'Q = I · t', 'Cuánta electricidad pasó. Los mAh de una batería son esto mismo.', [['Q', 'Carga', 'carga', 2000, 3], ['I', 'Corriente', 'corriente', 500, 1], ['t', 'Tiempo', 'tiempo', 4, 3]], { e: { Q: 1, I: -1, t: -1 } }),
+    f('volt', 'electricidad', 'Qué es un volt', 'V = E ÷ Q', 'Un volt es un joule por cada coulomb: cuánta energía lleva cada paquete de carga.', [['V', 'Voltaje', 'voltaje', 12], ['E', 'Energía', 'energia', 120], ['Q', 'Carga', 'carga', 10]], { e: { V: 1, E: -1, Q: 1 } }),
+    f('bateria', 'electricidad', 'Energía de una batería', 'E = V · Q', 'Los mAh solos engañan: 5.000 mAh a 3,85 V guardan más que 5.000 mAh a 1,2 V.', [['E', 'Energía', 'energia', 19.25, 3], ['V', 'Voltaje', 'voltaje', 3.85], ['Q', 'Capacidad', 'carga', 5000, 3]], { e: { E: 1, V: -1, Q: -1 } }),
+    f('resistividad', 'electricidad', 'Resistencia de un cable', 'R = ρ · L ÷ A', 'Cable largo y delgado, más resistencia. Como tomar jugo con una bombilla larga y finita.', [['R', 'Resistencia', 'resistencia', 0.344], ['ρ', 'Resistividad (cobre 0,0172)', 'resistividad', 0.0172], ['L', 'Largo', 'longitud', 50], ['A', 'Sección', 'area', 2.5, 2]], { e: { R: 1, ρ: -1, L: -1, A: 1 } }),
+    f('serie', 'electricidad', 'Dos resistencias en serie', 'Rt = R₁ + R₂', 'Un solo camino: los frenos se suman.', [['Rt', 'Total', 'resistencia', 320], ['R₁', 'Resistencia 1', 'resistencia', 100], ['R₂', 'Resistencia 2', 'resistencia', 220]], { r: { Rt: ['{R₁} + {R₂}', o => o['R₁'] + o['R₂']], 'R₁': ['{Rt} − {R₂}', o => o.Rt - o['R₂']], 'R₂': ['{Rt} − {R₁}', o => o.Rt - o['R₁']] } }),
+    f('paralelo', 'electricidad', 'Dos resistencias en paralelo', 'Rt = (R₁ · R₂) ÷ (R₁ + R₂)', 'Dos caminos: pasa más corriente y el total siempre es menor que la más chica.', [['Rt', 'Total', 'resistencia', 110], ['R₁', 'Resistencia 1', 'resistencia', 220], ['R₂', 'Resistencia 2', 'resistencia', 220]], { r: { Rt: ['({R₁} · {R₂}) ÷ ({R₁} + {R₂})', o => o['R₁'] * o['R₂'] / (o['R₁'] + o['R₂'])], 'R₁': ['({Rt} · {R₂}) ÷ ({R₂} − {Rt})', o => o.Rt * o['R₂'] / (o['R₂'] - o.Rt)], 'R₂': ['({Rt} · {R₁}) ÷ ({R₁} − {Rt})', o => o.Rt * o['R₁'] / (o['R₁'] - o.Rt)] } }),
+    f('rtemp', 'electricidad', 'Resistencia con el calor', 'R = R₀ · (1 + α · ΔT)', 'Los metales calientes frenan más. El cobre sube cerca de 0,4 % por cada grado.', [['R', 'Resistencia caliente', 'resistencia', 12], ['R₀', 'Resistencia en frío', 'resistencia', 10], ['α', 'Coeficiente (cobre 0,00393)', 'alfa', 0.00393], ['ΔT', 'Cuánto subió', 'dt', 50]], { r: { R: ['{R₀} · (1 + {α} · {ΔT})', o => o['R₀'] * (1 + o.α * o.ΔT)], 'R₀': ['{R} ÷ (1 + {α} · {ΔT})', o => o.R / (1 + o.α * o.ΔT)], α: ['({R} ÷ {R₀} − 1) ÷ {ΔT}', o => (o.R / o['R₀'] - 1) / o.ΔT], ΔT: ['({R} ÷ {R₀} − 1) ÷ {α}', o => (o.R / o['R₀'] - 1) / o.α] } }),
+    // ── Alterna
+    f('aparente', 'alterna', 'Potencia aparente', 'S = V · I', 'Lo que tiene que aguantar el cable, aunque no todo se aproveche. La espuma también ocupa vaso.', [['S', 'Potencia aparente', 'va', 1100], ['V', 'Voltaje', 'voltaje', 220], ['I', 'Corriente', 'corriente', 5]], { e: { S: 1, V: -1, I: -1 } }),
+    f('activa', 'alterna', 'Potencia real, monofásica', 'P = V · I · cos φ', 'La parte que sí trabaja: la cerveza sin la espuma. El cos φ dice qué tan lleno está el vaso.', [['P', 'Potencia real', 'potencia', 935], ['V', 'Voltaje', 'voltaje', 220], ['I', 'Corriente', 'corriente', 5], ['cosφ', 'Factor de potencia', 'num', 0.85, 0, 1]], { e: { P: 1, V: -1, I: -1, cosφ: -1 } }),
+    f('trifasica', 'alterna', 'Potencia trifásica', 'P = √3 · V · I · cos φ', 'Tres fases empujan por turnos, como tres personas en una bici: más fuerza y más pareja.', [['P', 'Potencia real', 'potencia', 5.6, 2], ['V', 'Voltaje entre fases', 'voltaje', 380], ['I', 'Corriente por fase', 'corriente', 10], ['cosφ', 'Factor de potencia', 'num', 0.85, 0, 1]], { e: { P: 1, V: -1, I: -1, cosφ: -1 }, n: [Math.sqrt(3), '√3'] }),
+    f('pico', 'alterna', 'Voltaje pico', 'Vp = √2 · Vrms', 'Tu enchufe dice 220 V, pero en cada onda llega a 311 V. Los componentes deben aguantar el pico.', [['Vp', 'Voltaje pico', 'voltaje', 311], ['Vrms', 'Voltaje eficaz (tester)', 'voltaje', 220]], { e: { Vp: 1, Vrms: -1 }, n: [Math.SQRT2, '√2'] }),
+    f('trafo', 'alterna', 'Transformador', 'V₁ ÷ V₂ = N₁ ÷ N₂', 'Más vueltas de un lado, más voltaje de ese lado.', [['V₁', 'Voltaje de entrada', 'voltaje', 220], ['V₂', 'Voltaje de salida', 'voltaje', 12], ['N₁', 'Vueltas de entrada', 'num', 1100], ['N₂', 'Vueltas de salida', 'num', 60]], { e: { 'V₁': 1, 'V₂': -1, 'N₁': -1, 'N₂': 1 } }),
+    f('xc', 'alterna', 'Freno de un capacitor', 'Xc = 1 ÷ (2π · f · C)', 'El capacitor deja pasar fácil lo rápido y frena lo lento.', [['Xc', 'Reactancia', 'resistencia', 318], ['f', 'Frecuencia', 'frecuencia', 50], ['C', 'Capacitancia', 'capacidad', 10, 1]], { e: { Xc: 1, f: 1, C: 1 }, d: [2 * PI, '2π'] }),
+    f('xl', 'alterna', 'Freno de una bobina', 'XL = 2π · f · L', 'La bobina hace lo contrario: frena lo rápido y deja pasar lo lento.', [['XL', 'Reactancia', 'resistencia', 31.4], ['f', 'Frecuencia', 'frecuencia', 50], ['L', 'Inductancia', 'inductancia', 100, 1]], { e: { XL: 1, f: -1, L: -1 }, n: [2 * PI, '2π'] }),
+    f('resonancia', 'alterna', 'Resonancia LC', 'f = 1 ÷ (2π · √(L · C))', 'La frecuencia preferida del circuito, como el columpio que se mueve solo si empujas a tiempo. Así se sintoniza una radio.', [['f', 'Frecuencia', 'frecuencia', 1.6, 2], ['L', 'Inductancia', 'inductancia', 100, 2], ['C', 'Capacitancia', 'capacidad', 100, 3]], { e: { f: 2, L: 1, C: 1 }, d: [4 * PI * PI, '4π²'] }),
+    // ── Carga, imanes y bobinas
+    f('capacitor', 'campos', 'Carga de un capacitor', 'Q = C · V', 'Un tanquecito: cuánta carga entra depende del tamaño y de la presión.', [['Q', 'Carga', 'carga', 12000, 1], ['C', 'Capacitancia', 'capacidad', 1000, 1], ['V', 'Voltaje', 'voltaje', 12]], { e: { Q: 1, C: -1, V: -1 } }),
+    f('ecap', 'campos', 'Energía de un capacitor', 'E = ½ · C · V²', 'Pocos joules, pero salen de golpe. Por eso el flash de una cámara patea aunque esté apagada.', [['E', 'Energía', 'energia', 5.4], ['C', 'Capacitancia', 'capacidad', 120, 1], ['V', 'Voltaje', 'voltaje', 300]], { e: { E: 1, C: -1, V: -2 }, d: [2, '2'] }),
+    f('tau', 'campos', 'Constante de tiempo RC', 'τ = R · C', 'Lo que tarda en cargarse al 63 %. En 5 τ ya está lleno.', [['τ', 'Constante de tiempo', 'tiempo', 1], ['R', 'Resistencia', 'resistencia', 10, 1], ['C', 'Capacitancia', 'capacidad', 100, 1]], { e: { τ: 1, R: -1, C: -1 } }),
+    f('ebobina', 'campos', 'Energía de una bobina', 'E = ½ · L · I²', 'Lo que suelta un relé al apagarse. De esto protege el diodo en paralelo.', [['E', 'Energía', 'energia', 0.05], ['L', 'Inductancia', 'inductancia', 100, 1], ['I', 'Corriente', 'corriente', 1]], { e: { E: 1, L: -1, I: -2 }, d: [2, '2'] }),
+    f('coulomb', 'campos', 'Ley de Coulomb', 'F = k · q₁ · q₂ ÷ d²', 'Cargas iguales se empujan y distintas se jalan. Al doble de distancia, la cuarta parte de fuerza.', [['F', 'Fuerza', 'fuerza', 0.9], ['q₁', 'Carga 1', 'carga', 1, 1], ['q₂', 'Carga 2', 'carga', 1, 1], ['d', 'Distancia', 'longitud', 10, 2]], { e: { F: 1, 'q₁': -1, 'q₂': -1, d: 2 }, n: [8.9875517923e9, 'k'], cte: 'k vale 8,9876 × 10⁹ N·m²/C²', dim: [1, 3, -4, -2] }),
+    f('campoe', 'campos', 'Campo eléctrico', 'E = F ÷ q', 'Cuánta fuerza sentiría una carga puesta en ese lugar.', [['E', 'Campo', 'campo', 1000], ['F', 'Fuerza', 'fuerza', 0.002], ['q', 'Carga', 'carga', 2, 1]], { e: { E: 1, F: -1, q: 1 } }),
+    f('hilo', 'campos', 'Imán de un cable', 'B = μ₀ · I ÷ (2π · r)', 'Todo cable con corriente es un imán débil. La pinza amperimétrica mide esto.', [['B', 'Campo magnético', 'iman', 40, 2], ['I', 'Corriente', 'corriente', 10], ['r', 'Distancia al cable', 'longitud', 5, 2]], { e: { B: 1, I: -1, r: 1 }, n: [4e-7 * PI, 'μ₀'], cte: 'μ₀ vale 4π × 10⁻⁷ T·m/A', d: [2 * PI, '2π'], dim: [1, 1, -2, -2] }),
+    f('motor', 'campos', 'Fuerza en un motor', 'F = B · I · L', 'Un cable con corriente dentro de un imán recibe un empujón. Eso hace girar a los motores.', [['F', 'Fuerza', 'fuerza', 0.5], ['B', 'Campo magnético', 'iman', 0.5], ['I', 'Corriente', 'corriente', 10], ['L', 'Largo del cable', 'longitud', 10, 2]], { e: { F: 1, B: -1, I: -1, L: -1 } }),
+    // ── Movimiento
+    f('velocidad', 'movimiento', 'Velocidad', 'v = d ÷ t', 'Cuánto avanzas en cada segundo.', [['v', 'Velocidad', 'velocidad', 60, 1], ['d', 'Distancia', 'longitud', 120, 3], ['t', 'Tiempo', 'tiempo', 2, 3]], { e: { v: 1, d: -1, t: 1 } }),
+    f('mruv1', 'movimiento', 'Velocidad final', 'v = v₀ + a · t', 'Empiezas a una velocidad y cada segundo sumas un poco.', [['v', 'Velocidad final', 'velocidad', 20], ['v₀', 'Velocidad inicial', 'velocidad', 0], ['a', 'Aceleración', 'aceleracion', 2], ['t', 'Tiempo', 'tiempo', 10]], { r: { v: ['{v₀} + {a} · {t}', o => o['v₀'] + o.a * o.t], 'v₀': ['{v} − {a} · {t}', o => o.v - o.a * o.t], a: ['({v} − {v₀}) ÷ {t}', o => (o.v - o['v₀']) / o.t], t: ['({v} − {v₀}) ÷ {a}', o => (o.v - o['v₀']) / o.a] } }),
+    f('mruv2', 'movimiento', 'Distancia acelerando', 'd = v₀ · t + ½ · a · t²', 'Al acelerar, cada segundo avanzas más que en el anterior.', [['d', 'Distancia', 'longitud', 100], ['v₀', 'Velocidad inicial', 'velocidad', 0], ['a', 'Aceleración', 'aceleracion', 2], ['t', 'Tiempo', 'tiempo', 10]], { r: { d: ['{v₀} · {t} + ½ · {a} · {t}²', o => o['v₀'] * o.t + o.a * o.t * o.t / 2], 'v₀': ['({d} − ½ · {a} · {t}²) ÷ {t}', o => (o.d - o.a * o.t * o.t / 2) / o.t], a: ['2 · ({d} − {v₀} · {t}) ÷ {t}²', o => 2 * (o.d - o['v₀'] * o.t) / (o.t * o.t)], t: ['(√({v₀}² + 2 · {a} · {d}) − {v₀}) ÷ {a}', o => (Math.abs(o.a) < 1e-12 ? o.d / o['v₀'] : (Math.sqrt(o['v₀'] ** 2 + 2 * o.a * o.d) - o['v₀']) / o.a)] } }),
+    f('mruv3', 'movimiento', 'Velocidad sin saber el tiempo', 'v² = v₀² + 2 · a · d', 'Sirve para frenadas: al doble de velocidad necesitas cuatro veces más pista.', [['v', 'Velocidad final', 'velocidad', 20], ['v₀', 'Velocidad inicial', 'velocidad', 0], ['a', 'Aceleración', 'aceleracion', 2], ['d', 'Distancia', 'longitud', 100]], { r: { v: ['√({v₀}² + 2 · {a} · {d})', o => Math.sqrt(o['v₀'] ** 2 + 2 * o.a * o.d)], 'v₀': ['√({v}² − 2 · {a} · {d})', o => Math.sqrt(o.v ** 2 - 2 * o.a * o.d)], a: ['({v}² − {v₀}²) ÷ (2 · {d})', o => (o.v ** 2 - o['v₀'] ** 2) / (2 * o.d)], d: ['({v}² − {v₀}²) ÷ (2 · {a})', o => (o.v ** 2 - o['v₀'] ** 2) / (2 * o.a)] } }),
+    f('caida', 'movimiento', 'Caída libre', 'h = ½ · g · t²', 'Sin aire, una pluma y un martillo caen juntos.', [['h', 'Altura', 'longitud', 20], G, ['t', 'Tiempo de caída', 'tiempo', 2]], { e: { h: 1, g: -1, t: -2 }, d: [2, '2'] }),
+    f('momento', 'movimiento', 'Cantidad de movimiento', 'p = m · v', 'Qué tan difícil es frenar algo. Un camión lento puede tener más que una moto rápida.', [['p', 'Cantidad de movimiento', 'impulso', 700], ['m', 'Masa', 'masa', 70], ['v', 'Velocidad', 'velocidad', 10]], { e: { p: 1, m: -1, v: -1 } }),
+    f('giro', 'movimiento', 'Velocidad en el borde', 'v = ω · r', 'En una rueda, el borde va más rápido que el centro.', [['v', 'Velocidad del borde', 'velocidad', 18], ['ω', 'Giro', 'giro', 3000, 1], ['r', 'Radio', 'longitud', 57, 1]], { e: { v: 1, ω: -1, r: -1 } }),
+    // ── Fuerza
+    f('newton', 'fuerza', 'Segunda ley de Newton', 'F = m · a', 'Para mover algo más pesado, o más rápido, hay que empujar más.', [['F', 'Fuerza', 'fuerza', 140], ['m', 'Masa', 'masa', 70], ['a', 'Aceleración', 'aceleracion', 2]], { e: { F: 1, m: -1, a: -1 } }),
+    f('peso', 'fuerza', 'Peso', 'P = m · g', 'Tu masa es la misma en la Luna; tu peso no.', [['P', 'Peso', 'fuerza', 687], ['m', 'Masa', 'masa', 70], G], { e: { P: 1, m: -1, g: -1 } }),
+    f('roce', 'fuerza', 'Rozamiento', 'Fr = μ · N', 'Lo que se resiste a deslizar. El hielo tiene μ chico; la lija, grande.', [['Fr', 'Fuerza de roce', 'fuerza', 200], ['μ', 'Coeficiente', 'num', 0.4], ['N', 'Fuerza de apoyo', 'fuerza', 500]], { e: { Fr: 1, μ: -1, N: -1 } }),
+    f('hooke', 'fuerza', 'Ley de Hooke', 'F = k · x', 'El doble de fuerza estira el doble. Así funciona una balanza de resorte.', [['F', 'Fuerza', 'fuerza', 20], ['k', 'Rigidez', 'resorte', 200], ['x', 'Cuánto se estira', 'longitud', 10, 2]], { e: { F: 1, k: -1, x: -1 } }),
+    f('torque', 'fuerza', 'Torque', 'τ = F · r', 'Con una llave más larga aflojas el mismo perno con menos fuerza.', [['τ', 'Torque', 'torque', 25], ['F', 'Fuerza', 'fuerza', 100], ['r', 'Largo del brazo', 'longitud', 25, 2]], { e: { τ: 1, F: -1, r: -1 } }),
+    f('potgiro', 'fuerza', 'Potencia de un motor', 'P = τ · ω', 'Con los mismos watts eliges: mucha fuerza girando lento o poca fuerza girando rápido. Eso hace una caja de cambios.', [['P', 'Potencia', 'potencia', 746], ['τ', 'Torque', 'torque', 5], ['ω', 'Giro', 'giro', 1450, 1]], { e: { P: 1, τ: -1, ω: -1 } }),
+    f('centripeta', 'fuerza', 'Fuerza en una curva', 'F = m · v² ÷ r', 'Lo que te jala hacia adentro al doblar. Curva cerrada y rápida, mucha fuerza.', [['F', 'Fuerza', 'fuerza', 2000], ['m', 'Masa', 'masa', 1000], ['v', 'Velocidad', 'velocidad', 36, 1], ['r', 'Radio de la curva', 'longitud', 50]], { e: { F: 1, m: -1, v: -2, r: 1 } }),
+    f('impulso', 'fuerza', 'Impulso', 'F · t = m · Δv', 'Frenar en más tiempo golpea menos. Por eso existen el airbag y las fundas de celular.', [['F', 'Fuerza', 'fuerza', 7000], ['t', 'Tiempo del golpe', 'tiempo', 100, 1], ['m', 'Masa', 'masa', 70], ['Δv', 'Cambio de velocidad', 'velocidad', 10]], { e: { F: 1, t: 1, m: -1, Δv: -1 } }),
+    // ── Calor
+    f('calor', 'calor', 'Calentar algo', 'Q = m · c · ΔT', 'El agua es dura de calentar: cada litro pide 4.186 J por grado. Por eso la ducha gasta tanto.', [['Q', 'Calor', 'energia', 293, 1], ['m', 'Masa (1 L de agua = 1 kg)', 'masa', 1], ['c', 'Calor específico (agua 4.186)', 'calorEsp', 4186], ['ΔT', 'Cuánto sube', 'dt', 70]], { e: { Q: 1, m: -1, c: -1, ΔT: -1 } }),
+    f('latente', 'calor', 'Derretir o evaporar', 'Q = m · L', 'Mientras el hielo se derrite, el calor entra pero la temperatura no sube.', [['Q', 'Calor', 'energia', 334, 1], ['m', 'Masa', 'masa', 1], ['L', 'Calor latente (hielo 334, vapor 2.257)', 'latente', 334]], { e: { Q: 1, m: -1, L: -1 } }),
+    f('conduccion', 'calor', 'Calor que cruza una pared', 'P = k · A · ΔT ÷ L', 'Una frazada no da calor: frena el que ya tienes. Más gruesa, frena más.', [['P', 'Calor por segundo', 'potencia', 800], ['k', 'Conductividad (ladrillo 0,6)', 'conduc', 0.6], ['A', 'Área', 'area', 10], ['ΔT', 'Diferencia de temperatura', 'dt', 20], ['L', 'Grosor', 'longitud', 15, 2]], { e: { P: 1, k: -1, A: -1, ΔT: -1, L: 1 } }),
+    f('dilatacion', 'calor', 'Dilatación', 'ΔL = α · L₀ · ΔT', 'Los metales crecen con el calor. Por eso las rieles y los puentes dejan un espacio.', [['ΔL', 'Cuánto crece', 'longitud', 4.8, 1], ['α', 'Coeficiente (acero 0,000012)', 'alfa', 0.000012], ['L₀', 'Largo inicial', 'longitud', 10], ['ΔT', 'Cuánto sube', 'dt', 40]], { e: { ΔL: 1, α: -1, 'L₀': -1, ΔT: -1 } }),
+    f('fahrenheit', 'calor', 'Celsius y Fahrenheit', '°F = 1,8 · °C + 32', 'Dos reglas distintas para medir lo mismo. Solo coinciden en −40.', [['°F', 'Fahrenheit', 'num', 77], ['°C', 'Celsius', 'num', 25]], { r: { '°F': ['1,8 · {°C} + 32', o => 1.8 * o['°C'] + 32], '°C': ['({°F} − 32) ÷ 1,8', o => (o['°F'] - 32) / 1.8] } }),
+    f('gas', 'calor', 'Gas ideal', 'p · V = n · R · T', 'Aire encerrado que se calienta empuja más. Por eso no se echa un aerosol al fuego.', [['p', 'Presión', 'presion', 1, 3], ['V', 'Volumen', 'volumen', 24, 1], ['n', 'Cantidad de gas', 'moles', 1], ['T', 'Temperatura', 'kelvin', 20, 1]], { e: { p: 1, V: 1, n: -1, T: -1 }, n: [8.314462618, 'R'], cte: 'R vale 8,3145 J/(mol·K). No es una resistencia', dim: [1, 2, -2, 0, -1, -1] }),
+    // ── Fluidos
+    f('densidad', 'fluidos', 'Densidad', 'ρ = m ÷ V', 'Qué tan apretada está la materia. Lo menos denso flota.', [['ρ', 'Densidad', 'densidad', 1000], ['m', 'Masa', 'masa', 1], ['V', 'Volumen', 'volumen', 1, 1]], { e: { ρ: 1, m: -1, V: 1 } }),
+    f('presion', 'fluidos', 'Presión', 'p = F ÷ A', 'La misma fuerza en menos espacio pincha más: por eso corta el cuchillo afilado.', [['p', 'Presión', 'presion', 100, 1], ['F', 'Fuerza', 'fuerza', 100], ['A', 'Área', 'area', 10, 1]], { e: { p: 1, F: -1, A: 1 } }),
+    f('hidro', 'fluidos', 'Presión del agua', 'p = ρ · g · h', 'Cada 10 m de altura del tanque dan cerca de 1 bar en el caño.', [['p', 'Presión', 'presion', 1, 2], ['ρ', 'Densidad (agua 1.000)', 'densidad', 1000], G, ['h', 'Altura', 'longitud', 10]], { e: { p: 1, ρ: -1, g: -1, h: -1 } }),
+    f('caudal', 'fluidos', 'Caudal', 'C = V ÷ t', 'Los litros que salen por minuto. Es el primo del amperio, pero con agua.', [['C', 'Caudal', 'caudal', 10, 2], ['V', 'Volumen', 'volumen', 20, 1], ['t', 'Tiempo', 'tiempo', 2, 2]], { e: { C: 1, V: -1, t: 1 } }),
+    f('tubo', 'fluidos', 'Agua en un tubo', 'C = A · v', 'Si tapas media manguera, el agua sale más rápido.', [['C', 'Caudal', 'caudal', 0.5, 1], ['A', 'Sección del tubo', 'area', 5, 1], ['v', 'Velocidad del agua', 'velocidad', 1]], { e: { C: 1, A: -1, v: -1 } }),
+    f('bomba', 'fluidos', 'Potencia de una bomba', 'P = ρ · g · C · h ÷ η', 'Subir agua es levantar peso todo el tiempo. La eficiencia dice cuánto se pierde.', [['P', 'Potencia', 'potencia', 500], ['ρ', 'Densidad (agua 1.000)', 'densidad', 1000], G, ['C', 'Caudal', 'caudal', 60, 2], ['h', 'Altura', 'longitud', 20], ['η', 'Eficiencia', 'pct', 50, 0, 100]], { e: { P: 1, ρ: -1, g: -1, C: -1, h: -1, η: 1 } }),
+    f('prensa', 'fluidos', 'Prensa hidráulica', 'F₁ ÷ A₁ = F₂ ÷ A₂', 'Empujas poco en un pistón chico y levantas un auto en el grande.', [['F₁', 'Fuerza que haces', 'fuerza', 100], ['A₁', 'Pistón chico', 'area', 2, 1], ['F₂', 'Fuerza que sale', 'fuerza', 5000], ['A₂', 'Pistón grande', 'area', 100, 1]], { e: { 'F₁': 1, 'A₁': -1, 'F₂': -1, 'A₂': 1 } }),
+    f('empuje', 'fluidos', 'Empuje (Arquímedes)', 'E = ρ · g · V', 'El agua te empuja hacia arriba con el peso del agua que desplazaste.', [['E', 'Empuje', 'fuerza', 9.81], ['ρ', 'Densidad del líquido', 'densidad', 1000], G, ['V', 'Volumen hundido', 'volumen', 1, 1]], { e: { E: 1, ρ: -1, g: -1, V: -1 } }),
+    // ── Ondas
+    f('onda', 'ondas', 'Velocidad de una onda', 'v = λ · f', 'Pasos largos o pasos seguidos: la velocidad es el largo por la cantidad.', [['v', 'Velocidad', 'velocidad', 340], ['λ', 'Longitud de onda', 'longitud', 0.34], ['f', 'Frecuencia', 'frecuencia', 1000]], { e: { v: 1, λ: -1, f: -1 } }),
+    f('antena', 'ondas', 'Onda de radio y antenas', 'λ = c ÷ f', 'Una antena común mide un cuarto de esta onda. A 2,4 GHz (WiFi) son unos 3 cm.', [['λ', 'Longitud de onda', 'longitud', 12.5, 2], ['f', 'Frecuencia', 'frecuencia', 2.4, 3]], { e: { λ: 1, f: 1 }, n: [299792458, 'c'], cte: 'c es la velocidad de la luz: 299.792.458 m/s', dim: [0, 1, -1] }),
+    f('periodo', 'ondas', 'Periodo', 'T = 1 ÷ f', 'Lo que tarda una vuelta. La red de 50 Hz repite cada 20 ms.', [['T', 'Periodo', 'tiempo', 20, 1], ['f', 'Frecuencia', 'frecuencia', 50]], { e: { T: 1, f: 1 } }),
+    f('foton', 'ondas', 'Energía de la luz', 'E = h · f', 'La luz viaja en paquetitos. El azul trae más energía que el rojo: por eso el LED azul pide más voltaje.', [['E', 'Energía de un fotón', 'energia', 2.6, 7], ['f', 'Frecuencia', 'frecuencia', 630, 4]], { e: { E: 1, f: -1 }, n: [6.62607015e-34, 'h'], cte: 'h es la constante de Planck: 6,6261 × 10⁻³⁴ J·s', dim: [1, 2, -1] }),
+    f('decibel', 'ondas', 'Decibeles', 'L = 10 · log(I ÷ I₀)', 'Cada 10 dB es diez veces más energía. Desde 85 dB por horas, el oído se daña.', [['L', 'Nivel', 'db', 60], ['I', 'Intensidad', 'intensidad', 0.000001]], { cte: 'I₀ es lo más débil que oímos: 10⁻¹² W/m²', r: { L: ['10 · log({I} ÷ 10⁻¹²)', o => 10 * Math.log10(o.I / 1e-12)], I: ['10⁻¹² · 10^({L} ÷ 10)', o => 1e-12 * 10 ** (o.L / 10)] } }),
+    f('snell', 'ondas', 'Refracción (Snell)', 'n₁ · sen θ₁ = n₂ · sen θ₂', 'La luz se dobla al entrar al agua. Por eso la bombilla parece quebrada en el vaso.', [['n₁', 'Índice 1 (aire 1)', 'num', 1], ['θ₁', 'Ángulo de entrada', 'angulo', 30, 0, 89.9], ['n₂', 'Índice 2 (agua 1,33)', 'num', 1.33], ['θ₂', 'Ángulo de salida', 'angulo', 22, 0, 89.9]], { ini: 'θ₂', r: { 'θ₂': ['arcsen({n₁} · sen {θ₁} ÷ {n₂})', o => Math.asin(o['n₁'] * Math.sin(o['θ₁'] * RAD) / o['n₂']) / RAD], 'θ₁': ['arcsen({n₂} · sen {θ₂} ÷ {n₁})', o => Math.asin(o['n₂'] * Math.sin(o['θ₂'] * RAD) / o['n₁']) / RAD], 'n₂': ['{n₁} · sen {θ₁} ÷ sen {θ₂}', o => o['n₁'] * Math.sin(o['θ₁'] * RAD) / Math.sin(o['θ₂'] * RAD)], 'n₁': ['{n₂} · sen {θ₂} ÷ sen {θ₁}', o => o['n₂'] * Math.sin(o['θ₂'] * RAD) / Math.sin(o['θ₁'] * RAD)] } })
+  ];
+  const busca = id => FORMULAS.find(x => x.id === id);
+
+  /** Texto del despeje. Las letras van entre llaves para poder cambiarlas por números. */
+  function despeje(F, k) {
+    if (F.r) return F.r[k][0];
+    const ek = F.e[k], s = Math.sign(ek), n = [], d = [], sup = e => (Math.abs(e) === 1 ? '' : '²');
+    const pon = (arriba, t) => (arriba ? n : d).push(t);
+    if (F.n) pon(s > 0, F.n[1]); if (F.d) pon(s < 0, F.d[1]);
+    F.v.forEach(v => { if (v.k !== k) pon(-F.e[v.k] * s > 0, '{' + v.k + '}' + sup(F.e[v.k])); });
+    const t = (n.join(' · ') || '1') + (d.length ? ' ÷ ' + (d.length > 1 ? '(' + d.join(' · ') + ')' : d[0]) : '');
+    return Math.abs(ek) === 2 ? '√(' + t + ')' : t;
+  }
+  /** vals en unidades base. Devuelve {x} o {error}. */
+  function resuelve(F, k, vals) {
+    for (const v of F.v) {
+      if (v.k === k) continue; const x = vals[v.k];
+      if (!Number.isFinite(x)) return { error: 'Falta ' + v.n.replace(/ \(.*/, '').toLowerCase() + '.' };
+      if (v.max != null && desde(x, v.t, 0) > v.max + 1e-9) return { error: v.n + ' no puede pasar de ' + String(v.max === 89.9 ? 90 : v.max).replace('.', ',') + (v.t === 'pct' ? ' %' : v.t === 'angulo' ? '°' : '') + '.' };
+    }
+    let x;
+    if (F.r) x = F.r[k][1](vals);
+    else {
+      x = (F.n ? F.n[0] : 1) / (F.d ? F.d[0] : 1);
+      for (const v of F.v) if (v.k !== k) x /= vals[v.k] ** F.e[v.k];
+      const e = F.e[k]; if (Math.abs(e) === 2 && x < 0) return { error: 'Con esos signos no hay resultado: revisa los negativos.' };
+      x = e === 1 ? x : e === -1 ? 1 / x : e === 2 ? Math.sqrt(x) : 1 / Math.sqrt(x);
+    }
+    if (!Number.isFinite(x)) return { error: 'Con esos números no hay resultado. Revisa que ninguno sea cero o imposible.' };
+    const q = F.v.find(v => v.k === k); let aviso = '';
+    if (q.max != null && desde(x, q.t, 0) > q.max + 1e-6) aviso = q.n + ' pasa de ' + q.max + (q.t === 'pct' ? ' %' : '') + ': eso no existe en la vida real. Revisa los datos.';
+    if (x < 0 && ['resistencia', 'masa', 'tiempo'].includes(q.t)) aviso = 'Salió negativo: con esos datos no puede pasar de verdad.';
+    return { x, aviso };
+  }
+
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  /** 324000 → "324.000" · 9e13 → "9 × 10¹³" */
+  function numero(x, cifras) {
+    if (!Number.isFinite(x)) return '—'; if (x === 0) return '0';
+    const a = Math.abs(x); let p = Number(x.toPrecision(cifras || 5));
+    if (a >= 1e9 || a < 1e-4) { let [m, e] = p.toExponential().split('e'); return m.replace('.', ',') + ' × 10' + [...String(Number(e))].map(c => SUP[c]).join(''); }
+    let [i, d] = Math.abs(p).toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 10 }).split('.');
+    return (x < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+$)/g, '.') + (d ? ',' + d : '');
+  }
+
+  /** Para sentir cuánta energía es: [qué, joules de uno] */
+  const COMPARA = [['Levantar 1 litro de agua a 1 metro', 9.81], ['Subir a una persona de 70 kg diez pisos (30 m)', 70 * 9.81 * 30], ['Cargar un celular de 5.000 mAh', 5 * 3600 * 3.85], ['Calentar una taza de agua 70 °C', 0.25 * 4186 * 70]];
+  return { UNIDADES, GRUPOS, FORMULAS, COMPARA, base, desde, busca, despeje, resuelve, numero };
+});
+</script>
+<script>
+/* Egrez — pantalla de física (nueva en v7). Las fórmulas y unidades están en fisica.js. */
+window.FisicaPantalla = function (App) {
+  'use strict';
+  const F = window.Fisica, { $, esc, persiste } = App, S = () => App.datos().fis, U = t => F.UNIDADES[t][2], N = F.numero;
+  const lee = t => { const s = String(t == null ? '' : t).trim().replace(',', '.').replace(/\s/g, '').replace(/[x×*]10\^?/i, 'e'); return s === '' ? NaN : /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : window.Calc.leeValor(t); };
+  const INI = () => ({ a: { n: 'Foco LED', w: '9', t: '10', u: 3 }, b: { n: 'Ducha eléctrica', w: '5400', t: '1', u: 2 }, k: {}, v: {}, conv: { t: 'energia', x: '1', u: 4 } });
+  App.limpiaFis = o => {
+    const d = INI(), ok = x => x && typeof x === 'object', s = (x, n) => (typeof x === 'string' ? x.slice(0, n) : null), u = (x, t, def) => (Number.isInteger(x) && x >= 0 && x < U(t).length ? x : def); if (!ok(o)) return d;
+    for (const k of ['a', 'b']) if (ok(o[k])) d[k] = { n: s(o[k].n, 40) ?? d[k].n, w: s(o[k].w, 14) ?? d[k].w, t: s(o[k].t, 14) ?? d[k].t, u: u(o[k].u, 'tiempo', 3) };
+    F.FORMULAS.forEach(q => { const k = ok(o.k) && o.k[q.id], v = ok(o.v) && o.v[q.id]; if (q.v.some(x => x.k === k)) d.k[q.id] = k; if (ok(v)) { d.v[q.id] = {}; q.v.forEach(x => { const y = v[x.k]; if (Array.isArray(y) && typeof y[0] === 'string') d.v[q.id][x.k] = [y[0].slice(0, 20), u(y[1], x.t, x.u)]; }); } });
+    if (ok(o.conv) && Object.hasOwn(F.UNIDADES, o.conv.t) && U(o.conv.t).length > 1) d.conv = { t: o.conv.t, x: s(o.conv.x, 20) ?? '1', u: u(o.conv.u, o.conv.t, 0) };
+    return d;
+  };
+  const caja = $('#fisCaja'), txt = x => String(x).replace('.', ','), unidades = (t, u) => U(t).map((q, i) => '<option value="' + i + '"' + (i === u ? ' selected' : '') + '>' + (q[0] || '—') + '</option>').join('');
+  let actual = '', id = 'energia', reloj = null, desdeT = 0;
+
+  // ───────── Watts y joules ─────────
+  const energia = x => { const w = lee(x.w), t = F.base(lee(x.t), 'tiempo', x.u); return w >= 0 && t >= 0 ? { w, t, e: w * t } : null; };
+  const lado = (k, c) => { const x = S()[k]; return '<div class="aparato ' + c + '" data-lado="' + k + '"><input data-l="n" aria-label="Aparato" maxlength="40" value="' + esc(x.n) + '"><div class="fila2"><div class="campo"><label for="w-' + k + '">Potencia</label><div class="con-unidad"><input id="w-' + k + '" data-l="w" inputmode="decimal" autocomplete="off" value="' + esc(x.w) + '"><i>W</i></div></div><div class="campo"><label for="t-' + k + '">Prendido</label><div class="con-sel"><input id="t-' + k + '" data-l="t" inputmode="decimal" autocomplete="off" value="' + esc(x.t) + '"><select data-l="u" aria-label="Unidad de tiempo">' + unidades('tiempo', x.u) + '</select></div></div></div></div>'; };
+  function watts() {
+    caja.innerHTML = '<section class="panel"><div class="panel-cab"><h2>Watts no es lo mismo que joules</h2></div><div class="panel-cuerpo"><div class="dos-ideas"><div><h3>Watt (W): qué tan rápido</h3><p>Es el chorro del caño. 1 watt gasta <b>1 joule cada segundo</b>.</p></div><div><h3>Joule (J): cuánto en total</h3><p>Es el agua que juntaste en el balde. Depende del chorro <b>y del tiempo</b>.</p></div></div>' +
+      '<h3 style="margin:20px 0 10px">Compara dos aparatos</h3><div class="versus">' + lado('a', 'uno') + lado('b', 'dos') + '</div><div id="wjRes" aria-live="polite"></div></div></section>' +
+      '<section class="panel"><div class="panel-cab"><h2>Míralo correr</h2><span class="suave">Cada segundo cae otro paquete de joules</span></div><div class="panel-cuerpo"><button type="button" class="btn principal" id="wjPlay">Prender los dos</button><div class="corre" id="wjCorre"></div></div></section>';
+    comparar(); pinta0();
+  }
+  function comparar() {
+    const a = energia(S().a), b = energia(S().b), R = $('#wjRes'); if (!a || !b) { R.innerHTML = '<p class="nota ojo">Escribe la potencia y el tiempo con números.</p>'; return; }
+    const na = esc(S().a.n || 'El primero'), nb = esc(S().b.n || 'El segundo'), mw = Math.max(a.w, b.w) || 1, me = Math.max(a.e, b.e) || 1;
+    const barras = (t, x, y, m, u) => '<div class="barras"><h3>' + t + '</h3>' + [[na, x, 'uno'], [nb, y, 'dos']].map(q => '<div class="barra-f"><span>' + q[0] + '</span><div><i class="' + q[2] + '" style="width:' + Math.max(q[1] ? 0.6 : 0, q[1] / m * 100).toFixed(1) + '%"></i></div><b>' + N(q[1], 6) + ' ' + u + '</b></div>').join('') + '</div>';
+    const veces = (x, y) => N(x / y, 2), igual = Math.abs(a.e - b.e) <= me * 0.01, [gana, pierde, ng, np] = a.e >= b.e ? [a, b, na, nb] : [b, a, nb, na];
+    const frase = !me || !gana.e ? 'Sin potencia o sin tiempo no hay energía.' : igual ? '<b>Gastan lo mismo.</b> ' + (Math.abs(a.w - b.w) > mw * 0.01 ? (a.w > b.w ? na : nb) + ' gasta ' + veces(mw, Math.min(a.w, b.w)) + ' veces más rápido, pero funcionó mucho menos tiempo.' : 'Tienen la misma potencia y el mismo tiempo.') : '<b>' + ng + ' gasta más' + (pierde.e ? ': ' + veces(gana.e, pierde.e) + ' veces' : '') + '.</b>' + (gana.w < pierde.w ? ' Tiene menos watts, pero funcionó más tiempo.' : '');
+    R.innerHTML = '<div class="dos-barras">' + barras('Potencia: qué tan rápido gasta', a.w, b.w, mw, 'W') + barras('Energía: cuánto gastó', a.e, b.e, me, 'J') + '</div><p class="nota ok" style="margin:14px 0">' + frase + '</p>' +
+      '<table class="compara"><thead><tr><th>Con esa energía alcanza para…</th><th class="der">' + na + '</th><th class="der">' + nb + '</th></tr></thead><tbody>' + F.COMPARA.map(q => '<tr><td>' + q[0] + '</td><td class="der">' + N(a.e / q[1], 3) + ' ' + (Math.abs(a.e / q[1] - 1) < 0.005 ? 'vez' : 'veces') + '</td><td class="der">' + N(b.e / q[1], 3) + ' ' + (Math.abs(b.e / q[1] - 1) < 0.005 ? 'vez' : 'veces') + '</td></tr>').join('') + '<tr><td>En la factura se cobra como</td><td class="der">' + N(a.e / 3.6e6, 3) + ' kWh</td><td class="der">' + N(b.e / 3.6e6, 3) + ' kWh</td></tr></tbody></table>';
+  }
+  function pinta0() { para(); tic(0); }
+  function tic(s) {
+    const z = $('#wjCorre'); if (!z) return para();
+    z.innerHTML = '<p class="etq">Van <b>' + N(Math.floor(s * 10) / 10, 4) + ' s</b></p>' + ['a', 'b'].map(k => { const x = S()[k], w = lee(x.w); return '<div><span>' + esc(x.n || 'Aparato') + '</span><b class="grande">' + (w >= 0 ? N(Math.floor(w * s), 9) : '—') + ' J</b><small>' + (w >= 0 ? N(w) : '—') + ' J más cada segundo</small></div>'; }).join('');
+  }
+  function para() { clearInterval(reloj); reloj = null; const b = $('#wjPlay'); if (b) b.textContent = 'Prender los dos'; }
+
+  // ───────── Fórmulas ─────────
+  function lista(q) {
+    const t = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(), limpio = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const l = F.FORMULAS.filter(x => !t || limpio([x.nombre, x.ver, F.GRUPOS[x.g], ...x.v.map(v => v.n + ' ' + F.UNIDADES[v.t][0])].join(' ')).includes(t));
+    $('#fisLista').innerHTML = Object.entries(F.GRUPOS).map(([g, n]) => { const m = l.filter(x => x.g === g); return m.length ? '<h3>' + n + '</h3>' + m.map(x => '<a href="#fisica/formulas/' + x.id + '"' + (x.id === id ? ' aria-current="page"' : '') + '>' + x.nombre + '<small>' + x.ver + '</small></a>').join('') : ''; }).join('') || '<p class="suave" style="padding:10px">No hay ninguna con ese nombre.</p>';
+  }
+  function formulas() {
+    caja.innerHTML = '<div class="dos-col fis"><div class="fis-lado"><input type="search" id="fisBusca" placeholder="Buscar entre ' + F.FORMULAS.length + ' fórmulas" aria-label="Buscar fórmula"><nav class="lista-herr" id="fisLista" aria-label="Fórmulas"></nav></div><div id="fisPanel"></div></div>';
+    lista(''); ficha();
+    const a = $('#fisLista [aria-current]'), l = $('#fisLista'); if (a) { l.scrollTop = a.offsetTop - l.offsetTop - 60; }
+  }
+  const halla = q => S().k[q.id] || q.ini || q.v[0].k, dato = (q, v) => (S().v[q.id] || {})[v.k] || [txt(v.x), v.u];
+  function ficha() {
+    const q = F.busca(id), k = halla(q);
+    $('#fisPanel').innerHTML = '<section class="panel"><div class="panel-cab"><h2>' + q.nombre + '</h2><span class="suave">' + F.GRUPOS[q.g] + '</span></div><div class="panel-cuerpo"><p class="formula">' + q.ver + '</p><p class="nota" style="margin-bottom:18px">' + q.idea + '</p><fieldset class="campo"><legend>¿Qué quieres hallar?</legend><div class="chips" style="margin:0">' + q.v.map(v => '<button type="button" class="chip" data-halla="' + v.k + '" aria-pressed="' + (v.k === k) + '"><b>' + v.k + '</b> ' + v.n.replace(/ \(.*/, '') + '</button>').join('') + '</div></fieldset></div><div class="herr"><div>' +
+      q.v.filter(v => v.k !== k).map(v => { const d = dato(q, v); return '<div class="campo"><label for="f-' + v.k + '"><span><b class="letra">' + v.k + '</b> ' + v.n + '</span></label><div class="con-sel"><input id="f-' + v.k + '" data-f="' + v.k + '" inputmode="decimal" autocomplete="off" value="' + esc(d[0]) + '">' + (U(v.t).length > 1 ? '<select data-fu="' + v.k + '" aria-label="Unidad de ' + v.n + '">' + unidades(v.t, d[1]) + '</select>' : U(v.t)[0][0] ? '<span class="fija">' + U(v.t)[0][0] + '</span>' : '') + '</div></div>'; }).join('') + '</div><div class="herr-res" id="fisRes" aria-live="polite"></div></div></section>';
+    calcula();
+  }
+  function calcula() {
+    const q = F.busca(id), k = halla(q), vals = {}, sale = q.v.find(v => v.k === k), us = U(sale.t), uS = dato(q, sale)[1];
+    q.v.forEach(v => { if (v.k !== k) { const d = dato(q, v); vals[v.k] = F.base(lee(d[0]), v.t, d[1]); } });
+    const r = F.resuelve(q, k, vals), Z = $('#fisRes'); if (r.error) { Z.innerHTML = '<p class="nota ojo">' + esc(r.error) + '</p>'; return; }
+    const pasos = F.despeje(q, k), num = pasos.replace(/\{([^}]+)\}(²?)/g, (_, x, dos) => { const v = q.v.find(y => y.k === x), b = vals[x], s = U(v.t)[0], u0 = v.t === 'latente' || v.t === 'pct' || v.t === 'precio' ? { latente: 'J/kg', pct: '', precio: '' }[v.t] : v.t === 'resistividad' ? 'Ω·m' : s[0]; const y = v.t === 'precio' ? N(b * 3.6e6) + ' Bs/kWh' : N(b); const tx = y + (v.t === 'precio' ? '' : u0 ? (u0 === '°' ? '' : ' ') + u0 : ''); return b < 0 || (dos && /[ ×]/.test(tx)) ? '(' + tx + ')' + dos : tx + dos; });
+    const convierte = q.v.some(v => v.k !== k && U(v.t).length > 1 && dato(q, v)[1] !== 0 && !['pct', 'precio', 'latente'].includes(v.t)), res = (u, c) => N(F.desde(r.x, sale.t, u), c) + (us[u][0] === '°' ? '' : ' ') + us[u][0];
+    const numE = q.id === 'costo' ? pasos.replace('{E}', N(vals.E / 3.6e6) + ' kWh').replace('{precio}', N(vals.precio * 3.6e6) + ' Bs/kWh').replace('{Costo}', 'Bs ' + N(vals.Costo)) : num;
+    Z.innerHTML = '<div><p class="etq">' + sale.n.replace(/ \(.*/, '') + '</p><p class="grande">' + sale.k + ' = ' + res(uS) + '</p></div>' + (us.length > 1 ? '<div class="campo" style="margin:0"><label for="fisU">Ver en</label><select id="fisU">' + unidades(sale.t, uS) + '</select></div>' : '') +
+      '<div class="pasos"><h3>Cómo se resuelve</h3><p>' + sale.k + ' = ' + pasos.replace(/[{}]/g, '') + '</p><p>' + sale.k + ' = ' + esc(numE) + '</p><p><b>' + sale.k + ' = ' + (q.id === 'costo' ? res(sale.k === 'E' ? 4 : 0) : sale.t === 'pct' ? N(r.x) + ' = ' + res(0) : res(0)) + '</b></p>' + (q.cte ? '<small>' + q.cte + '</small>' : '') + (convierte && q.id !== 'costo' ? '<small>Primero se pasa todo a unidades base: metros, kilos, segundos.</small>' : '') + '</div>' +
+      (r.aviso ? '<p class="nota ojo">' + esc(r.aviso) + '</p>' : '') + (sale.t === 'energia' && r.x > 0 && q.id !== 'foton' ? '<p class="nota">Alcanza para ' + (c => c[0][0].toLowerCase() + c[0].slice(1) + ': ' + N(r.x / c[1], 3) + (Math.abs(r.x / c[1] - 1) < 0.005 ? ' vez.' : ' veces.'))(F.COMPARA.slice().reverse().find(c => r.x >= c[1]) || F.COMPARA[0]) + '</p>' : '');
+  }
+
+  // ───────── Unidades ─────────
+  function conversor() {
+    const c = S().conv, T = Object.entries(F.UNIDADES).filter(([k, v]) => v[2].length > 1 && !['dt', 'kelvin'].includes(k));
+    caja.innerHTML = '<section class="panel"><div class="panel-cab"><h2>Cambiar de unidad</h2><span class="suave">Escribe un valor y salen todas</span></div><div class="herr"><div><div class="campo"><label for="cT">Qué mides</label><select id="cT">' + T.map(([k, v]) => '<option value="' + k + '"' + (k === c.t ? ' selected' : '') + '>' + v[0] + '</option>').join('') + '</select></div><div class="campo"><label for="cX">Valor</label><div class="con-sel"><input id="cX" inputmode="decimal" autocomplete="off" value="' + esc(c.x) + '"><select id="cU" aria-label="Unidad">' + unidades(c.t, c.u) + '</select></div></div></div><div class="herr-res" id="cR" aria-live="polite"></div></div></section>';
+    convertir();
+  }
+  function convertir() { const c = S().conv, x = F.base(lee(c.x), c.t, c.u); $('#cR').innerHTML = Number.isFinite(x) ? '<dl class="filas">' + U(c.t).map((u, i) => (i === c.u ? '' : '<div><dt>' + u[0] + '</dt><dd>' + N(F.desde(x, c.t, i), 7) + '</dd></div>')).join('') + '</dl>' : '<p class="nota ojo">Escribe un número, por ejemplo 2,5.</p>'; }
+
+  // ───────── Eventos ─────────
+  caja.addEventListener('input', e => {
+    const t = e.target, l = t.dataset.l, q = F.busca(id);
+    if (l) { const x = S()[t.closest('[data-lado]').dataset.lado]; x[l] = l === 'u' ? Number(t.value) : t.value.slice(0, l === 'n' ? 40 : 14); persiste(); comparar(); pinta0(); }
+    if (t.dataset.f || t.dataset.fu) { const k = t.dataset.f || t.dataset.fu, v = q.v.find(x => x.k === k), d = dato(q, v).slice(); if (t.dataset.f) d[0] = t.value.slice(0, 20); else d[1] = Number(t.value); (S().v[id] = S().v[id] || {})[k] = d; persiste(); calcula(); }
+    if (t.id === 'fisU') { const k = halla(q), v = q.v.find(x => x.k === k); (S().v[id] = S().v[id] || {})[k] = [dato(q, v)[0], Number(t.value)]; persiste(); calcula(); $('#fisU').focus(); }
+    if (t.id === 'fisBusca') lista(t.value);
+    if (t.id === 'cT') { S().conv = { t: t.value, x: S().conv.x, u: 0 }; persiste(); conversor(); $('#cT').focus(); }
+    if (t.id === 'cX') { S().conv.x = t.value.slice(0, 20); persiste(); convertir(); } if (t.id === 'cU') { S().conv.u = Number(t.value); persiste(); convertir(); }
+  });
+  caja.addEventListener('click', e => {
+    const h = e.target.closest('[data-halla]'), q = F.busca(id);
+    if (h && h.dataset.halla !== halla(q)) { // lo que salió pasa a ser un dato más, para seguir jugando con los mismos números
+      const k = halla(q), v = q.v.find(x => x.k === k), vals = {}; q.v.forEach(x => { if (x.k !== k) { const d = dato(q, x); vals[x.k] = F.base(lee(d[0]), x.t, d[1]); } }); const r = F.resuelve(q, k, vals), u = dato(q, v)[1];
+      if (!r.error) (S().v[id] = S().v[id] || {})[k] = [txt(Number(F.desde(r.x, v.t, u).toPrecision(6))), u];
+      S().k[id] = h.dataset.halla; persiste(); ficha(); $('#fisPanel [data-halla="' + h.dataset.halla + '"]').focus();
+    }
+    if (e.target.id === 'wjPlay') { if (reloj) return para(); desdeT = Date.now(); e.target.textContent = 'Apagar'; reloj = setInterval(() => { const s = (Date.now() - desdeT) / 1000; tic(s); if (s > 600) para(); }, 100); }
+  });
+  return function pinta(parte, extra) {
+    if (parte === 'fuera') { if (actual) para(); actual = ''; return; }
+    const v = ['watts', 'formulas', 'unidades'].includes(parte) ? parte : 'watts', antes = actual; actual = v; if (extra && F.busca(extra)) id = extra;
+    document.querySelectorAll('#fisTabs a').forEach(a => { if (a.hash === '#fisica/' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (v !== 'watts') para();
+    if (v === 'formulas' && antes === 'formulas' && $('#fisLista')) { lista($('#fisBusca').value); ficha(); if (matchMedia('(max-width:960px)').matches) $('#fisPanel').scrollIntoView({ block: 'start' }); return; } // conserva la búsqueda
+    ({ watts, formulas, unidades: conversor })[v]();
+  };
+};
+</script>
+<script>
+/* Egrez — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
 (function () {
   'use strict';
   const C = window.Calc;
@@ -2681,7 +3030,8 @@ window.Reparacion = function (App) {
   // ───────── Datos guardados ─────────
   const LLAVE = 'electrotaller.v1';
   // CAMBIO v2: la llave no cambia para no perder lo guardado en la v1
-  const AJUSTES = { nombre: 'LabCel Electronics', lema: 'Lo complicado también tiene solución', tel: '', logo: '', tc: 6.96 };
+  // CAMBIO v8: la app siempre es APP. Los ajustes son del negocio de cada quien y solo salen en lo que recibe el cliente.
+  const APP = { nombre: 'Egrez', lema: 'Entiende la corriente' }, AJUSTES = { nombre: '', lema: '', tel: '', logo: '', tc: 6.96 };
   const txt = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, n);
   const pos = (v, max) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max || 1e9, Math.max(0, n)) : 0; };
   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -2705,9 +3055,9 @@ window.Reparacion = function (App) {
   }
   function limpiaAjustes(a) {
     a = Object.assign({}, obj(a));
-    if (a.nombre === 'ElectroTaller') { a.nombre = AJUSTES.nombre; if (a.lema === 'Electricidad y electrónica') a.lema = AJUSTES.lema; } // CAMBIO v2
+    if (['ElectroTaller', 'LabCel Electronics'].includes(a.nombre)) { a.nombre = ''; if (['Electricidad y electrónica', 'Lo complicado también tiene solución'].includes(a.lema)) a.lema = ''; } // CAMBIO v8: eran nombres de la app, no de un negocio
     return {
-      nombre: txt(a.nombre, 60) || AJUSTES.nombre, lema: a.lema == null ? AJUSTES.lema : txt(a.lema, 90), tel: txt(a.tel, 120),
+      nombre: txt(a.nombre, 60), lema: txt(a.lema, 90), tel: txt(a.tel, 120),
       logo: IMG.test(a.logo) ? a.logo : '', tc: pos(a.tc, 1000) >= 1 ? pos(a.tc, 1000) : AJUSTES.tc
     };
   }
@@ -2728,7 +3078,7 @@ window.Reparacion = function (App) {
       proyectos: (Array.isArray(t.proyectos) ? t.proyectos : []).map(limpiaDoc).filter(p => p.id), precios: limpiaPrecios(t.precios), ajustes: limpiaAjustes(t.ajustes),
       listas: limpiaListas(t.listas), valores: limpiaValores(t.valores), lab: limpiaLab(t.lab), // CAMBIO v3
       // CAMBIO v5
-      folio: Math.round(pos(t.folio, 1e6)), ult: condiciones(t.ult), rep: App.limpiaRep ? App.limpiaRep(t.rep) : obj(t.rep), logica: window.LogicaLimpia(t.logica), plano: window.Plano.limpia(t.plano),
+      folio: Math.round(pos(t.folio, 1e6)), ult: condiciones(t.ult), rep: App.limpiaRep(t.rep), fis: App.limpiaFis(t.fis), logica: window.LogicaLimpia(t.logica), plano: window.Plano.limpia(t.plano),
       planos: (Array.isArray(t.planos) ? t.planos : []).slice(0, 100).map(window.Plano.limpia).filter(p => p.nombre),
       clientes: (Array.isArray(t.clientes) ? t.clientes : []).slice(0, 2000).map(c => ({ nombre: txt(obj(c).nombre, 80).trim(), tel: txt(obj(c).tel, 30), nit: txt(obj(c).nit, 30) })).filter(c => c.nombre),
       ve: Object.assign(limpiaDoc(obj(t.ve)), { tipo: 've' }), pre: Object.assign(limpiaDoc(obj(t.pre)), { tipo: 'pre' })
@@ -2737,7 +3087,7 @@ window.Reparacion = function (App) {
   let D, guardadoOk = true;
   // CAMBIO v5: lo que comparten las pantallas que viven en su propio archivo
   const App = { $, esc, avisa: t => avisa(t), persiste: () => persiste(), datos: () => D, alPresupuesto: l => alPresupuesto(l), copiar: (t, m) => copiar(t, m), cabeza: t => cabeza(t) };
-  const pintaRep = window.Reparacion(App);
+  const pintaRep = window.Reparacion(App), pintaFis = window.FisicaPantalla(App); // CAMBIO v7: física
   try { D = limpiaTodo(JSON.parse(localStorage.getItem(LLAVE))); } catch (e) { D = limpiaTodo(null); }
   { // Lo guardado antes de la v5 recibe su número, en orden de fecha
     const sin = D.proyectos.filter(p => !p.num).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
@@ -2995,7 +3345,7 @@ window.Reparacion = function (App) {
     persiste(); pintaLista(); calculaHerr();
     if (a && a.dataset.consumo === '-1') { const n = document.querySelectorAll('#consumos [data-f=n]'); n[n.length - 1].focus(); }
   });
-  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo (pasó en LabCel v2.76)
+  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo
   document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
 
   // ───────── Guardar, copiar, imprimir ─────────
@@ -3005,7 +3355,7 @@ window.Reparacion = function (App) {
   const fecha = f => new Date(f || Date.now()).toLocaleDateString('es', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
   function resumen(d) {
-    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = ['*' + D.ajustes.nombre + '*', (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
+    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = [...(D.ajustes.nombre ? ['*' + D.ajustes.nombre + '*'] : []), (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
     if (d.cliente) l.push('Cliente: ' + d.cliente);
     l.push('');
     if (d.tipo === 've') {
@@ -3050,11 +3400,14 @@ window.Reparacion = function (App) {
       '<h2>Detalle</h2><table><thead><tr><th>Descripción</th><th>Unidad</th><th class="der">Cant.</th><th class="der">P. unit.</th><th class="der">Subtotal</th></tr></thead><tbody>' +
       autos.concat(d.items).map(x => '<tr><td>' + esc(x.desc) + '</td><td>' + esc(x.unidad) + '</td><td class="der">' + corto(x.cant) + '</td><td class="der">' + fijo(aMoneda(x.precio, m), 2) + '</td><td class="der">' + fijo(aMoneda(subtotal(x), m), 2) + '</td></tr>').join('') +
       '</tbody></table><div class="totales">' + totalesHTML(d, autos, true) + '</div>' + (d.notas ? '<h2>Notas</h2><p class="h-notas">' + esc(d.notas) + '</p>' : '') +
-      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre) + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
+      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre || 'Quien ofrece') + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
   }
+  $('#btnLicencia').addEventListener('click', () => $('#dlgLicencia').showModal()); // CAMBIO v6
+  // CAMBIO v6: crédito al pie de lo impreso. No dice «gratuito» para que el cliente no crea que el trabajo es gratis.
+  const CREDITO = '<p class="h-marca">Documento hecho con Egrez, app creada por ArezDev y Chispas.</p>';
   window.addEventListener('beforeprint', () => {
-    if (vista === 'electricidad' && actual && actual.hoja) { $('#hoja').innerHTML = actual.hoja(App); return; } // plano del tablero
-    const d = docActual(); $('#hoja').innerHTML = d.tipo === 've' && !C.dimensionarVE(d.ve).ok ? '' : hoja(d);
+    if (vista === 'electricidad' && actual && actual.hoja) { const h = actual.hoja(App); $('#hoja').innerHTML = h && h + CREDITO; return; } // plano del tablero
+    const d = docActual(); $('#hoja').innerHTML = d.tipo === 've' && !C.dimensionarVE(d.ve).ok ? '' : hoja(d) + CREDITO;
   });
 
   const dG = $('#dlgGuardar'), CAMPOS = ['tel', 'nit', 'validez', 'adel', 'desc', 'garantia'];
@@ -3174,7 +3527,7 @@ window.Reparacion = function (App) {
   $('#btnExportar').addEventListener('click', () => {
     const a = document.createElement('a'), f = new Date();
     a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }));
-    a.download = 'labcel-electronics-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
+    a.download = 'egrez-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   });
   $('#btnImportar').addEventListener('click', () => $('#archivoRespaldo').click());
@@ -3193,19 +3546,19 @@ window.Reparacion = function (App) {
       n.lab.guardados.forEach(c => { if (!D.lab.guardados.some(x => x.nombre === c.nombre)) D.lab.guardados.push(c); }); // CAMBIO v3
       n.planos.forEach(c => { if (!D.planos.some(x => x.nombre === c.nombre)) D.planos.push(c); }); n.clientes.forEach(c => anotaCliente({ cliente: c.nombre, tel: c.tel, nit: c.nit }));
       D.precios = Object.assign({}, n.precios, D.precios);
-      if (D.ajustes.nombre === AJUSTES.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
+      if (!D.ajustes.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
       persiste(); pintaProy(); avisa('Respaldo cargado. Nuevos: ' + nuevos + '. Actualizados: ' + act + '.');
-    } catch (x) { avisa('Ese archivo no es un respaldo de LabCel Electronics.'); }
+    } catch (x) { avisa('Ese archivo no es un respaldo de Egrez.'); }
   });
 
-  // ───────── Mi taller ─────────
-  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M4 20h7l3-8 4 12" fill="none" stroke="#0bb4e4" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 24l2 5 5-17 4 8h7" fill="none" stroke="#84e03c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  // ───────── Mi negocio ─────────
+  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M31 8.5H10v23h21" fill="none" stroke="#0bb4e4" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z" fill="#84e03c" stroke="#84e03c" stroke-width="1" stroke-linejoin="round"/></svg>'; // CAMBIO v8: E con un rayo, igual que img/egrez.svg
   function pintaMarca() {
-    const A = D.ajustes; $('#marcaNombre').textContent = A.nombre; $('#marcaLema').textContent = A.lema; document.title = A.nombre;
-    $('#marcaLogo').innerHTML = A.logo ? '<img src="' + A.logo + '" alt="">' : LOGO;
+    $('#marcaNombre').textContent = document.title = APP.nombre; $('#marcaLema').textContent = APP.lema; $('#marcaLogo').innerHTML = LOGO;
+    $('#faltaNegocio').hidden = !!D.ajustes.nombre;
   }
   const dA = $('#dlgAjustes'); let logoNuevo = '';
-  $('#btnMarca').addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); });
+  document.querySelectorAll('[data-negocio]').forEach(b => b.addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); }));
   $('#aLogo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -3229,12 +3582,13 @@ window.Reparacion = function (App) {
 
   // ───────── Navegación ─────────
   function navega() {
-    const [v, parte] = location.hash.slice(1).split('/');
-    vista = ['cargador', 'electricidad', 'reparacion', 'electronica', 'laboratorio', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
+    const [v, parte, extra] = location.hash.slice(1).split('/');
+    vista = ['cargador', 'electricidad', 'reparacion', 'electronica', 'fisica', 'laboratorio', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
     document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activa', x.id === 'v-' + (vista === 'electricidad' ? 'electronica' : vista)));
     document.querySelectorAll('.pestanas a').forEach(a => { if (a.hash === '#' + vista) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; } else a.removeAttribute('aria-current'); });
     porBorrar = null; cliBorrar = null; sub = parte === 'clientes' ? 'clientes' : 'proformas';
-    ({ cargador: pintaVE, electricidad: () => pintaHerr('electricidad', parte), reparacion: () => pintaRep(parte), electronica: () => pintaHerr('electronica', parte), laboratorio: () => pintaLab(parte), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
+    if (vista !== 'fisica') pintaFis('fuera');
+    ({ cargador: pintaVE, fisica: () => pintaFis(parte, extra), electricidad: () => pintaHerr('electricidad', parte), reparacion: () => pintaRep(parte), electronica: () => pintaHerr('electronica', parte), laboratorio: () => pintaLab(parte), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
   }
   let vistaPrev;
   window.addEventListener('hashchange', () => { navega(); if (vista !== vistaPrev) scrollTo(0, 0); vistaPrev = vista; });

@@ -1,4 +1,4 @@
-/* LabCel Electronics — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
+/* Egrez — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./calculos.js'));
   else raiz.Plano = fabrica(raiz.Calc);

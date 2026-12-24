@@ -1,4 +1,4 @@
-/* LabCel Electronics — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
+/* Egrez — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.Proforma = fabrica();

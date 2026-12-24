@@ -1,4 +1,4 @@
-/* LabCel Electronics — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
+/* Egrez — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
 (function () {
   'use strict';
   const C = window.Calc;
@@ -11,7 +11,8 @@
   // ───────── Datos guardados ─────────
   const LLAVE = 'electrotaller.v1';
   // CAMBIO v2: la llave no cambia para no perder lo guardado en la v1
-  const AJUSTES = { nombre: 'LabCel Electronics', lema: 'Lo complicado también tiene solución', tel: '', logo: '', tc: 6.96 };
+  // CAMBIO v8: la app siempre es APP. Los ajustes son del negocio de cada quien y solo salen en lo que recibe el cliente.
+  const APP = { nombre: 'Egrez', lema: 'Entiende la corriente' }, AJUSTES = { nombre: '', lema: '', tel: '', logo: '', tc: 6.96 };
   const txt = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, n);
   const pos = (v, max) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max || 1e9, Math.max(0, n)) : 0; };
   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
@@ -35,9 +36,9 @@
   }
   function limpiaAjustes(a) {
     a = Object.assign({}, obj(a));
-    if (a.nombre === 'ElectroTaller') { a.nombre = AJUSTES.nombre; if (a.lema === 'Electricidad y electrónica') a.lema = AJUSTES.lema; } // CAMBIO v2
+    if (['ElectroTaller', 'LabCel Electronics'].includes(a.nombre)) { a.nombre = ''; if (['Electricidad y electrónica', 'Lo complicado también tiene solución'].includes(a.lema)) a.lema = ''; } // CAMBIO v8: eran nombres de la app, no de un negocio
     return {
-      nombre: txt(a.nombre, 60) || AJUSTES.nombre, lema: a.lema == null ? AJUSTES.lema : txt(a.lema, 90), tel: txt(a.tel, 120),
+      nombre: txt(a.nombre, 60), lema: txt(a.lema, 90), tel: txt(a.tel, 120),
       logo: IMG.test(a.logo) ? a.logo : '', tc: pos(a.tc, 1000) >= 1 ? pos(a.tc, 1000) : AJUSTES.tc
     };
   }
@@ -58,7 +59,7 @@
       proyectos: (Array.isArray(t.proyectos) ? t.proyectos : []).map(limpiaDoc).filter(p => p.id), precios: limpiaPrecios(t.precios), ajustes: limpiaAjustes(t.ajustes),
       listas: limpiaListas(t.listas), valores: limpiaValores(t.valores), lab: limpiaLab(t.lab), // CAMBIO v3
       // CAMBIO v5
-      folio: Math.round(pos(t.folio, 1e6)), ult: condiciones(t.ult), rep: App.limpiaRep ? App.limpiaRep(t.rep) : obj(t.rep), logica: window.LogicaLimpia(t.logica), plano: window.Plano.limpia(t.plano),
+      folio: Math.round(pos(t.folio, 1e6)), ult: condiciones(t.ult), rep: App.limpiaRep(t.rep), fis: App.limpiaFis(t.fis), logica: window.LogicaLimpia(t.logica), plano: window.Plano.limpia(t.plano),
       planos: (Array.isArray(t.planos) ? t.planos : []).slice(0, 100).map(window.Plano.limpia).filter(p => p.nombre),
       clientes: (Array.isArray(t.clientes) ? t.clientes : []).slice(0, 2000).map(c => ({ nombre: txt(obj(c).nombre, 80).trim(), tel: txt(obj(c).tel, 30), nit: txt(obj(c).nit, 30) })).filter(c => c.nombre),
       ve: Object.assign(limpiaDoc(obj(t.ve)), { tipo: 've' }), pre: Object.assign(limpiaDoc(obj(t.pre)), { tipo: 'pre' })
@@ -67,7 +68,7 @@
   let D, guardadoOk = true;
   // CAMBIO v5: lo que comparten las pantallas que viven en su propio archivo
   const App = { $, esc, avisa: t => avisa(t), persiste: () => persiste(), datos: () => D, alPresupuesto: l => alPresupuesto(l), copiar: (t, m) => copiar(t, m), cabeza: t => cabeza(t) };
-  const pintaRep = window.Reparacion(App);
+  const pintaRep = window.Reparacion(App), pintaFis = window.FisicaPantalla(App); // CAMBIO v7: física
   try { D = limpiaTodo(JSON.parse(localStorage.getItem(LLAVE))); } catch (e) { D = limpiaTodo(null); }
   { // Lo guardado antes de la v5 recibe su número, en orden de fecha
     const sin = D.proyectos.filter(p => !p.num).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
@@ -325,7 +326,7 @@
     persiste(); pintaLista(); calculaHerr();
     if (a && a.dataset.consumo === '-1') { const n = document.querySelectorAll('#consumos [data-f=n]'); n[n.length - 1].focus(); }
   });
-  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo (pasó en LabCel v2.76)
+  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo
   document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
 
   // ───────── Guardar, copiar, imprimir ─────────
@@ -335,7 +336,7 @@
   const fecha = f => new Date(f || Date.now()).toLocaleDateString('es', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
   function resumen(d) {
-    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = ['*' + D.ajustes.nombre + '*', (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
+    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = [...(D.ajustes.nombre ? ['*' + D.ajustes.nombre + '*'] : []), (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
     if (d.cliente) l.push('Cliente: ' + d.cliente);
     l.push('');
     if (d.tipo === 've') {
@@ -380,11 +381,14 @@
       '<h2>Detalle</h2><table><thead><tr><th>Descripción</th><th>Unidad</th><th class="der">Cant.</th><th class="der">P. unit.</th><th class="der">Subtotal</th></tr></thead><tbody>' +
       autos.concat(d.items).map(x => '<tr><td>' + esc(x.desc) + '</td><td>' + esc(x.unidad) + '</td><td class="der">' + corto(x.cant) + '</td><td class="der">' + fijo(aMoneda(x.precio, m), 2) + '</td><td class="der">' + fijo(aMoneda(subtotal(x), m), 2) + '</td></tr>').join('') +
       '</tbody></table><div class="totales">' + totalesHTML(d, autos, true) + '</div>' + (d.notas ? '<h2>Notas</h2><p class="h-notas">' + esc(d.notas) + '</p>' : '') +
-      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre) + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
+      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre || 'Quien ofrece') + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
   }
+  $('#btnLicencia').addEventListener('click', () => $('#dlgLicencia').showModal()); // CAMBIO v6
+  // CAMBIO v6: crédito al pie de lo impreso. No dice «gratuito» para que el cliente no crea que el trabajo es gratis.
+  const CREDITO = '<p class="h-marca">Documento hecho con Egrez, app creada por ArezDev y Chispas.</p>';
   window.addEventListener('beforeprint', () => {
-    if (vista === 'electricidad' && actual && actual.hoja) { $('#hoja').innerHTML = actual.hoja(App); return; } // plano del tablero
-    const d = docActual(); $('#hoja').innerHTML = d.tipo === 've' && !C.dimensionarVE(d.ve).ok ? '' : hoja(d);
+    if (vista === 'electricidad' && actual && actual.hoja) { const h = actual.hoja(App); $('#hoja').innerHTML = h && h + CREDITO; return; } // plano del tablero
+    const d = docActual(); $('#hoja').innerHTML = d.tipo === 've' && !C.dimensionarVE(d.ve).ok ? '' : hoja(d) + CREDITO;
   });
 
   const dG = $('#dlgGuardar'), CAMPOS = ['tel', 'nit', 'validez', 'adel', 'desc', 'garantia'];
@@ -504,7 +508,7 @@
   $('#btnExportar').addEventListener('click', () => {
     const a = document.createElement('a'), f = new Date();
     a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }));
-    a.download = 'labcel-electronics-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
+    a.download = 'egrez-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   });
   $('#btnImportar').addEventListener('click', () => $('#archivoRespaldo').click());
@@ -523,19 +527,19 @@
       n.lab.guardados.forEach(c => { if (!D.lab.guardados.some(x => x.nombre === c.nombre)) D.lab.guardados.push(c); }); // CAMBIO v3
       n.planos.forEach(c => { if (!D.planos.some(x => x.nombre === c.nombre)) D.planos.push(c); }); n.clientes.forEach(c => anotaCliente({ cliente: c.nombre, tel: c.tel, nit: c.nit }));
       D.precios = Object.assign({}, n.precios, D.precios);
-      if (D.ajustes.nombre === AJUSTES.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
+      if (!D.ajustes.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
       persiste(); pintaProy(); avisa('Respaldo cargado. Nuevos: ' + nuevos + '. Actualizados: ' + act + '.');
-    } catch (x) { avisa('Ese archivo no es un respaldo de LabCel Electronics.'); }
+    } catch (x) { avisa('Ese archivo no es un respaldo de Egrez.'); }
   });
 
-  // ───────── Mi taller ─────────
-  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M4 20h7l3-8 4 12" fill="none" stroke="#0bb4e4" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 24l2 5 5-17 4 8h7" fill="none" stroke="#84e03c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  // ───────── Mi negocio ─────────
+  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M31 8.5H10v23h21" fill="none" stroke="#0bb4e4" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z" fill="#84e03c" stroke="#84e03c" stroke-width="1" stroke-linejoin="round"/></svg>'; // CAMBIO v8: E con un rayo, igual que img/egrez.svg
   function pintaMarca() {
-    const A = D.ajustes; $('#marcaNombre').textContent = A.nombre; $('#marcaLema').textContent = A.lema; document.title = A.nombre;
-    $('#marcaLogo').innerHTML = A.logo ? '<img src="' + A.logo + '" alt="">' : LOGO;
+    $('#marcaNombre').textContent = document.title = APP.nombre; $('#marcaLema').textContent = APP.lema; $('#marcaLogo').innerHTML = LOGO;
+    $('#faltaNegocio').hidden = !!D.ajustes.nombre;
   }
   const dA = $('#dlgAjustes'); let logoNuevo = '';
-  $('#btnMarca').addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); });
+  document.querySelectorAll('[data-negocio]').forEach(b => b.addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); }));
   $('#aLogo').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -559,12 +563,13 @@
 
   // ───────── Navegación ─────────
   function navega() {
-    const [v, parte] = location.hash.slice(1).split('/');
-    vista = ['cargador', 'electricidad', 'reparacion', 'electronica', 'laboratorio', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
+    const [v, parte, extra] = location.hash.slice(1).split('/');
+    vista = ['cargador', 'electricidad', 'reparacion', 'electronica', 'fisica', 'laboratorio', 'presupuesto', 'proyectos'].includes(v) ? v : 'cargador';
     document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activa', x.id === 'v-' + (vista === 'electricidad' ? 'electronica' : vista)));
     document.querySelectorAll('.pestanas a').forEach(a => { if (a.hash === '#' + vista) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft - n.offsetLeft - 40; } else a.removeAttribute('aria-current'); });
     porBorrar = null; cliBorrar = null; sub = parte === 'clientes' ? 'clientes' : 'proformas';
-    ({ cargador: pintaVE, electricidad: () => pintaHerr('electricidad', parte), reparacion: () => pintaRep(parte), electronica: () => pintaHerr('electronica', parte), laboratorio: () => pintaLab(parte), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
+    if (vista !== 'fisica') pintaFis('fuera');
+    ({ cargador: pintaVE, fisica: () => pintaFis(parte, extra), electricidad: () => pintaHerr('electricidad', parte), reparacion: () => pintaRep(parte), electronica: () => pintaHerr('electronica', parte), laboratorio: () => pintaLab(parte), presupuesto: pintaPre, proyectos: pintaProy })[vista]();
   }
   let vistaPrev;
   window.addEventListener('hashchange', () => { navega(); if (vista !== vistaPrev) scrollTo(0, 0); vistaPrev = vista; });

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- Egrez. Creado por ArezDev y Chispas. Uso estrictamente gratuito: prohibida su venta. Ver LICENCIA.md -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egrez</title>
+<meta name="description" content="Egrez: electricidad, electrónica, física y reparación. Gratis y sin internet.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316222d'/%3E%3Cpath d='M31 8.5H10v23h21' fill='none' stroke='%230bb4e4' stroke-width='4.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z' fill='%2384e03c' stroke='%2384e03c' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="cabecera no-imprimir">
+  <div class="cabecera-in">
+    <button class="marca" id="btnMarca" data-negocio title="Datos de mi negocio para las proformas">
+      <span id="marcaLogo"></span>
+      <span><b id="marcaNombre"></b><small id="marcaLema"></small></span>
+    </button>
+    <nav class="pestanas" aria-label="Secciones">
+      <a href="#cargador">Cargador VE</a>
+      <a href="#electricidad">Electricidad</a>
+      <a href="#reparacion">Reparación</a>
+      <a href="#electronica">Electrónica</a>
+      <a href="#fisica">Física</a>
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#presupuesto">Presupuesto</a>
+      <a href="#proyectos">Proformas</a>
+    </nav>
+  </div>
+  <div class="cinta-tierra" aria-hidden="true"></div>
+</header>
+
+<main class="no-imprimir">
+
+<!-- ═════════ CARGADOR VE ═════════ -->
+<section id="v-cargador" class="vista">
+  <div class="barra">
+    <div class="barra-titulo"><h1>Cargador de vehículo eléctrico</h1><p id="veEstado"></p></div>
+    <div class="acciones">
+      <button class="btn" data-acc="guardar">Guardar proforma</button>
+      <button class="btn" data-acc="copiar">Copiar resumen</button>
+      <button class="btn" data-acc="whatsapp">WhatsApp</button>
+      <button class="btn principal" data-acc="imprimir">Imprimir / PDF</button>
+    </div>
+  </div>
+  <div class="dos-col">
+    <form class="panel" id="veForm" autocomplete="off">
+      <div class="panel-cab"><h2>Datos del circuito</h2><button type="button" class="enlace" id="veReiniciar">Reiniciar</button></div>
+      <div class="panel-cuerpo">
+        <fieldset class="campo"><legend>Alimentación</legend>
+          <div class="opciones">
+            <label><input type="radio" name="tipo" value="mono"><span><b>Monofásico</b>1F + N + tierra</span></label>
+            <label><input type="radio" name="tipo" value="bi"><span><b>Bifásico</b>2F + tierra</span></label>
+            <label><input type="radio" name="tipo" value="tri"><span><b>Trifásico</b>3F + N + tierra</span></label>
+          </div>
+        </fieldset>
+        <div class="fila2">
+          <div class="campo"><label for="corriente">Corriente <em id="veKw"></em></label>
+            <div class="con-unidad"><input id="corriente" name="corriente" type="number" inputmode="decimal" min="6" max="80" step="any"><i>A</i></div></div>
+          <div class="campo"><label for="tension">Tensión</label>
+            <div class="con-unidad"><input id="tension" name="tension" type="number" inputmode="decimal" min="100" max="480" step="any"><i>V</i></div></div>
+        </div>
+        <div class="chips" id="veAmps"></div>
+        <div class="campo"><label for="distancia">Distancia del tablero al cargador</label>
+          <div class="con-unidad"><input id="distancia" name="distancia" type="number" inputmode="decimal" min="1" max="500" step="any"><i>m</i></div>
+          <input type="range" id="distanciaR" min="1" max="150" aria-label="Distancia en metros"></div>
+        <div class="fila2">
+          <div class="campo"><label for="material">Conductor</label><select id="material" name="material"><option value="cu">Cobre THHN</option><option value="al">Aluminio XHHW</option></select></div>
+          <div class="campo"><label for="caidaMax">Caída máxima</label><select id="caidaMax" name="caidaMax"><option value="2">2 %</option><option value="3">3 %</option><option value="4">4 %</option><option value="5">5 %</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" name="holgura"> Sumar 10 % de holgura al cable</label>
+        <details><summary>Ajustes finos</summary>
+          <div class="fila2">
+            <div class="campo"><label for="fp">Factor de potencia</label><input id="fp" name="fp" type="number" inputmode="decimal" min="0.5" max="1" step="0.01"></div>
+            <div class="campo"><label for="tempAmb">Ambiente</label><select id="tempAmb" name="tempAmb"><option value="30">Hasta 30 °C</option><option value="35">35 °C</option><option value="40">40 °C</option><option value="45">45 °C</option><option value="50">50 °C</option></select></div>
+          </div>
+          <div class="campo"><label for="tempCable">Temperatura del cable para la caída</label><select id="tempCable" name="tempCable"><option value="75">75 °C, cable a plena carga (seguro)</option><option value="50">50 °C, carga media</option><option value="30">30 °C, casi frío (optimista)</option></select></div>
+        </details>
+      </div>
+    </form>
+    <div class="resultados" id="veRes" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ═════════ ELECTRICIDAD Y ELECTRÓNICA (CAMBIO v2) ═════════ -->
+<section id="v-electronica" class="vista">
+  <div class="barra"><div class="barra-titulo"><h1 id="herrTitulo"></h1><p id="herrUso"></p></div></div>
+  <div class="dos-col">
+    <nav class="lista-herr" id="herrLista" aria-label="Herramientas"></nav>
+    <div id="herrPanel"></div>
+  </div>
+</section>
+
+<!-- ═════════ FÍSICA (CAMBIO v7) ═════════ -->
+<section id="v-fisica" class="vista">
+  <div class="barra"><div class="barra-titulo"><h1>Física</h1><p>Entiende primero, calcula después.</p></div>
+    <nav class="sub-tabs" id="fisTabs" aria-label="Partes de física"><a href="#fisica/watts">Watts y joules</a><a href="#fisica/formulas">Fórmulas</a><a href="#fisica/unidades">Unidades</a></nav></div>
+  <div id="fisCaja" class="resultados"></div>
+</section>
+
+<!-- ═════════ LABORATORIO (CAMBIO v3) ═════════ -->
+<section id="v-laboratorio" class="vista">
+  <div class="barra"><div class="barra-titulo"><h1>Laboratorio</h1><p>Arma, mide y equivócate sin quemar nada.</p></div>
+    <nav class="sub-tabs" id="labTabs" aria-label="Partes del laboratorio"><a href="#laboratorio/protoboard">Protoboard</a><a href="#laboratorio/componentes">Componentes</a><a href="#laboratorio/teoria">Teoría</a><a href="#laboratorio/quiz">Quiz</a></nav></div>
+  <div class="sub-vista" id="lab-protoboard">
+    <div class="paleta" id="labPiezas" aria-label="Agregar componente"></div>
+    <div class="lab-barra">
+      <select id="labEjemplo" aria-label="Cargar un ejemplo"></select>
+      <button type="button" class="btn" id="btnMedir" aria-pressed="false">Medir voltaje</button>
+      <button type="button" class="btn" id="btnDeshacer">Deshacer</button>
+      <button type="button" class="btn" id="btnVaciar">Vaciar</button>
+      <button type="button" class="btn" id="btnCircuitos">Mis circuitos</button>
+      <button type="button" class="btn principal" id="btnLabPre">Pasar al presupuesto</button>
+    </div>
+    <div class="lab-col">
+      <div>
+        <div class="placa-caja"><svg id="placa" viewBox="-128 -4 774 344" role="group" aria-label="Protoboard"></svg></div>
+        <div id="labTester" class="tester" role="status" hidden></div>
+        <div id="labAvisos" aria-live="polite"></div>
+        <div id="labReto" class="reto"></div>
+      </div>
+      <aside class="panel panel-cuerpo" id="labPanel"></aside>
+    </div>
+  </div>
+  <div class="sub-vista" id="lab-componentes" hidden></div>
+  <div class="sub-vista" id="lab-teoria" hidden></div>
+  <div class="sub-vista" id="lab-quiz" hidden></div>
+</section>
+
+<!-- ═════════ PRESUPUESTO ═════════ -->
+<section id="v-presupuesto" class="vista">
+  <div class="barra">
+    <div class="barra-titulo"><h1>Presupuesto libre</h1><p id="preEstado"></p></div>
+    <div class="acciones">
+      <button class="btn" data-acc="nuevo">Nuevo</button>
+      <button class="btn" data-acc="guardar">Guardar proforma</button>
+      <button class="btn" data-acc="copiar">Copiar resumen</button>
+      <button class="btn" data-acc="whatsapp">WhatsApp</button>
+      <button class="btn principal" data-acc="imprimir">Imprimir / PDF</button>
+    </div>
+  </div>
+  <div id="preRes"></div>
+</section>
+
+<!-- ═════════ REPARACIÓN (CAMBIO v5) ═════════ -->
+<section id="v-reparacion" class="vista">
+  <div class="barra"><div class="barra-titulo"><h1>Reparación de celulares</h1><p>Anota lo que mides y te digo por dónde seguir. Los valores cambian por modelo.</p></div>
+    <nav class="sub-tabs" id="repTabs" aria-label="Pruebas"><a href="#reparacion/consumo">Por consumo</a><a href="#reparacion/carga">No carga</a><a href="#reparacion/corto">Buscar un corto</a><a href="#reparacion/bateria">Batería</a></nav></div>
+  <div class="rep-equipo"><label for="repEquipo">Equipo</label><input id="repEquipo" maxlength="60" autocomplete="off" placeholder="Marca y modelo"><button type="button" class="btn" id="btnRepNuevo">Otro equipo</button></div>
+  <div id="repCaja" class="resultados"></div>
+</section>
+
+<!-- ═════════ PROFORMAS Y CLIENTES (CAMBIO v5) ═════════ -->
+<section id="v-proyectos" class="vista">
+  <div class="barra">
+    <div class="barra-titulo"><h1>Proformas y clientes</h1><p>Viven solo en este navegador. Baja un respaldo de vez en cuando.</p></div>
+    <nav class="sub-tabs" id="proyTabs" aria-label="Ver"><a href="#proyectos/proformas">Proformas</a><a href="#proyectos/clientes">Clientes</a></nav>
+    <div class="acciones">
+      <button class="btn" data-negocio>Mi negocio</button>
+      <button class="btn" id="btnImportar">Cargar respaldo</button>
+      <button class="btn principal" id="btnExportar">Bajar respaldo</button>
+      <input type="file" id="archivoRespaldo" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <div id="proyFormas">
+    <p class="nota ojo" id="faltaNegocio" hidden style="margin-bottom:14px">Tus proformas salen sin nombre. <button type="button" class="enlace" data-negocio>Pon los datos de tu negocio</button></p>
+    <div class="caja-resumen" id="proyResumen"></div>
+    <input type="search" id="buscar" class="buscar" placeholder="Buscar por número, trabajo o cliente" aria-label="Buscar proformas">
+    <div id="proyLista"></div>
+  </div>
+  <div id="proyClientes" hidden></div>
+</section>
+</main>
+
+<!-- CAMBIO v6: créditos y licencia -->
+<footer class="creditos no-imprimir">
+  <p><b>Uso estrictamente gratuito. Prohibida su venta.</b></p>
+  <p>Creado por <b>ArezDev</b> y <b>Chispas</b> ⚡ <button type="button" class="enlace" id="btnLicencia">Ver licencia</button></p>
+</footer>
+<dialog id="dlgLicencia" class="ancho"><form method="dialog">
+  <h2>Licencia de uso gratuito</h2>
+  <ul class="ayuda">
+    <li><b>Puedes</b> usarla, copiarla y compartirla gratis, también en tu trabajo. Lo que cobras por tus servicios es tuyo.</li>
+    <li><b>No puedes</b> venderla, alquilarla, cobrar por el acceso ni meterla en un producto de pago.</li>
+    <li>Si la compartes o la modificas, tiene que seguir siendo gratis y conservar estos créditos.</li>
+    <li>Se entrega sin garantía. Los cálculos son de apoyo: verifícalos antes de instalar o reparar.</li>
+  </ul>
+  <p class="nota" style="margin:16px 0">Creado en Bolivia por <b>ArezDev</b> y <b>Chispas</b> ⚡ Diciembre de 2026.</p>
+  <div class="dlg-pie"><button type="button" class="btn principal" data-cerrar>Entendido</button></div>
+</form></dialog>
+
+<dialog id="dlgGuardar"><form method="dialog">
+  <h2>Guardar proforma</h2>
+  <div class="campo"><label for="gNombre">Trabajo</label><input id="gNombre" required maxlength="80"></div>
+  <div class="campo"><label for="gCliente">Cliente</label><input id="gCliente" maxlength="80" list="gClientes" autocomplete="off"><datalist id="gClientes"></datalist></div>
+  <div class="fila2"><div class="campo"><label for="g-tel">Celular</label><input id="g-tel" inputmode="tel" maxlength="30"></div><div class="campo"><label for="g-nit">NIT o CI</label><input id="g-nit" maxlength="30"></div>
+  <div class="campo"><label for="g-validez">Válida por (días)</label><input id="g-validez" type="number" min="1" max="365"></div><div class="campo"><label for="g-adel">Adelanto (%)</label><input id="g-adel" type="number" min="0" max="100" step="any"></div>
+  <div class="campo"><label for="g-desc">Descuento (%)</label><input id="g-desc" type="number" min="0" max="100" step="any"></div><div class="campo"><label for="g-garantia">Garantía</label><input id="g-garantia" maxlength="80" placeholder="30 días en mano de obra"></div></div>
+  <div class="campo"><label for="gNotas">Notas</label><textarea id="gNotas" rows="3" maxlength="600"></textarea></div>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn" value="copia" id="gCopia">Guardar como nuevo</button><button class="btn principal" value="ok" id="gOk">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dlgAjustes"><form method="dialog">
+  <h2>Mi negocio</h2>
+  <p class="suave">Sale en las proformas, los planos impresos y los mensajes de WhatsApp.</p>
+  <div class="campo"><label for="aNombre">Nombre del negocio</label><input id="aNombre" maxlength="60"></div>
+  <div class="campo"><label for="aLema">Lema o rubro</label><input id="aLema" maxlength="90"></div>
+  <div class="campo"><label for="aTel">Teléfono y dirección</label><input id="aTel" maxlength="120"></div>
+  <div class="campo"><label for="aLogo">Logo (imagen)</label><input id="aLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  <div class="campo"><label for="aTc">Tipo de cambio: 1 $us en Bs.</label><input id="aTc" type="number" inputmode="decimal" min="1" max="1000" step="any"></div>
+  <div class="enlaces"><button type="button" class="enlace" id="aQuitarLogo">Quitar logo</button><button type="button" class="enlace" id="aPrecios">Volver a los precios referenciales</button></div>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn principal" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dlgCircuitos"><form method="dialog">
+  <h2>Mis circuitos</h2>
+  <div id="cirLista"></div>
+  <div class="campo"><label for="cirNombre">Guardar el que está en la placa como</label><input id="cirNombre" maxlength="60" autocomplete="off"></div>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cerrar</button><button type="button" class="btn principal" id="cirGuardar">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dlgPago"><form method="dialog">
+  <h2>Anotar cobro</h2><p class="suave" id="pagoTxt"></p>
+  <div class="campo"><label for="pagoMonto" id="pagoUni"></label><input id="pagoMonto" type="number" inputmode="decimal" min="0" step="any"></div>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cancelar</button><button class="btn principal" value="ok">Anotar</button></div>
+</form></dialog>
+
+<dialog id="dlgFirma"><form method="dialog">
+  <h2>Firma del cliente</h2><p class="suave" id="firmaTxt"></p>
+  <canvas id="firmaLienzo" width="840" height="320" aria-label="Recuadro para firmar"></canvas>
+  <div class="campo"><label for="firmaNombre">Nombre de quien firma</label><input id="firmaNombre" maxlength="80" autocomplete="off"></div>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cancelar</button><button type="button" class="btn" id="firmaLimpiar">Limpiar</button><button type="button" class="btn principal" id="firmaOk">Aceptar firma</button></div>
+</form></dialog>
+
+<dialog id="dlgCodigo" class="ancho"><form method="dialog">
+  <h2>Código para tu Arduino</h2>
+  <pre id="codArd" tabindex="0"></pre>
+  <div class="dlg-pie"><button type="button" class="btn" data-cerrar>Cerrar</button><button type="button" class="btn principal" id="btnCopiaCod">Copiar código</button></div>
+</form></dialog>
+
+<div id="aviso" role="status" popover="manual" class="no-imprimir"></div>
+<div id="hoja"></div>
+<script src="js/calculos.js"></script>
+<script src="js/proforma.js"></script>
+<script src="js/herramientas.js"></script>
+<script src="js/electricidad.js"></script>
+<script src="js/digital.js"></script>
+<script src="js/logica.js"></script>
+<script src="js/plano.js"></script>
+<script src="js/tablero.js"></script>
+<script src="js/circuito.js"></script>
+<script src="js/lab-datos.js"></script>
+<script src="js/laboratorio.js"></script>
+<script src="js/diagnostico.js"></script>
+<script src="js/reparacion.js"></script>
+<script src="js/fisica.js"></script>
+<script src="js/formulas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

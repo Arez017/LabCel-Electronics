@@ -1,4 +1,4 @@
-/* LabCel Electronics — motor de la protoboard (nuevo en v3).
+/* Egrez — motor de la protoboard (nuevo en v3).
    Resuelve el circuito completo por nodos, con diodos y LED reales.
    La idea y la distribución de la protoboard vienen de «Pequeños Genios», de Arez. */
 (function (raiz, fabrica) {
@@ -334,7 +334,7 @@
       if (x.m === 'inverso') loop.push('  digitalWrite(' + p + ', !digitalRead(' + n(x.de) + '));');
       if (x.m === 'menor' || x.m === 'mayor') { def.push('const int LIMITE_' + p + ' = ' + x.um + '; // se compara con ' + x.de); loop.push('  digitalWrite(' + p + ', analogRead(' + x.de + ') ' + (x.m === 'menor' ? '<' : '>') + ' LIMITE_' + p + ');'); }
     });
-    return '// Hecho con LabCel Electronics\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
+    return '// Hecho con Egrez\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
   }
 
   return { PINES, DIGITALES, MODOS, patas, limpiaArduino, codigo, COLS, LED, PILAS, LUZ, TIPOS, EJEMPLOS, RETOS, hoyo, red, limpiaCircuito, nombres, simula };

@@ -1,4 +1,4 @@
-/* LabCel Electronics — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
+/* Egrez — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
    app.js lo arranca y le pasa sus herramientas (guardar, avisar, dibujar textos seguros). */
 window.Laboratorio = function (App) {
   'use strict';

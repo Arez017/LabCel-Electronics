@@ -1,4 +1,4 @@
-/* LabCel Electronics — contenido del laboratorio (nuevo en v3).
+/* Egrez — contenido del laboratorio (nuevo en v3).
    Símbolos, esquemas y base del quiz: proyecto «Pequeños Genios», de Arez. */
 window.LabDatos = {
   iconos: {
@@ -63,6 +63,11 @@ window.LabDatos = {
     ["Una resistencia amarillo, violeta, rojo y dorado es de…", ["470 Ω", "4,7 kΩ", "47 kΩ", "7,4 kΩ"], 1, "4, 7 y dos ceros: 4.700 Ω, con ±5 %."],
     ["Vas a medir ohmios en una placa. ¿Qué haces primero?", ["Subo la escala de voltaje", "Quito la alimentación y descargo los capacitores", "Pongo las puntas en el enchufe", "Cambio el fusible"], 1, "Con energía, la lectura sale mal y puedes dañar el tester."],
     ["¿Dónde está el − en un capacitor electrolítico?", ["En la pata larga", "En la franja del costado", "En la tapa de aluminio", "No importa"], 1, "Al revés se calienta y puede reventar."],
-    ["Un fusible se quemó. ¿Qué haces?", ["Pongo uno de más amperios", "Lo puenteo con un cable", "Busco la falla y pongo uno del mismo valor", "Lo dejo sin fusible"], 2, "El fusible avisó de un problema: si lo agrandas, se quema otra cosa."]
+    ["Un fusible se quemó. ¿Qué haces?", ["Pongo uno de más amperios", "Lo puenteo con un cable", "Busco la falla y pongo uno del mismo valor", "Lo dejo sin fusible"], 2, "El fusible avisó de un problema: si lo agrandas, se quema otra cosa."],
+    ["Un foco de 60 W prendido 1 minuto gasta…", ["60 J", "3.600 J", "1 J", "6 J"], 1, "60 joules cada segundo, por 60 segundos: 3.600 J."],
+    ["¿Qué mide un watt?", ["Cuánta energía se gastó en total", "Qué tan rápido se gasta la energía", "La fuerza de la pila", "Cuánta carga entra en una batería"], 1, "1 W es 1 joule cada segundo."],
+    ["¿Qué te cobra la factura de luz?", ["Los volts", "Los amperios", "Los kWh, que son energía", "Los watts del medidor"], 2, "1 kWh son 3.600.000 joules."],
+    ["Por un cable pasa el doble de corriente. Su calor…", ["Queda igual", "Sube al doble", "Sube cuatro veces", "Baja a la mitad"], 2, "P = I² × R: la corriente va al cuadrado."],
+    ["Dos aparatos gastaron los mismos joules. Entonces…", ["Tienen los mismos watts", "Pueden tener watts distintos y tiempos distintos", "Estuvieron prendidos lo mismo", "Uno está malogrado"], 1, "Un foco de 9 W en 10 horas gasta igual que una ducha de 5.400 W en 1 minuto."]
   ]
 };

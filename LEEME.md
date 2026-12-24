@@ -1,10 +1,12 @@
-# LabCel Electronics v5
+# Egrez v8
 
-Cargadores de vehículos eléctricos, electricidad, reparación de celulares, electrónica, laboratorio con protoboard y proformas.
+**Uso estrictamente gratuito. Prohibida su venta.** Creado por ArezDev y Chispas. Ver `LICENCIA.md`.
+
+Cargadores de vehículos eléctricos, electricidad, reparación de celulares, electrónica, física, laboratorio con protoboard y proformas.
 Funciona sin internet, sin servidor y sin login.
 
 ## Abrirlo
-Doble clic en `index.html`. `LabCel-Electronics.html` es lo mismo en un solo archivo.
+Doble clic en `index.html`. `Egrez.html` es lo mismo en un solo archivo.
 
 ## Archivos
 | Archivo | Qué tiene |
@@ -19,10 +21,12 @@ Doble clic en `index.html`. `LabCel-Electronics.html` es lo mismo en un solo arc
 | `js/digital.js` y `js/logica.js` | Tabla de verdad, Karnaugh, compuertas y bases |
 | `js/plano.js` y `js/tablero.js` | Cálculo, dibujo y pantalla del plano del tablero |
 | `js/proforma.js` | Cuentas, número y vencimiento de la proforma |
+| `js/fisica.js` y `js/formulas.js` | Fórmulas, unidades y pantalla de física |
 | `js/app.js` | Pantalla, guardado, cotización e impresión |
+| `img/` | Ícono en SVG y PNG |
 | `css/estilo.css` | Colores y diseño, también el impreso |
 | `pruebas/` | Pruebas de los cálculos y de la protoboard |
-| `armar.mjs` | Vuelve a crear `LabCel-Electronics.html` |
+| `armar.mjs` | Vuelve a crear `Egrez.html` |
 
 ## Después de cambiar algo (necesita Node)
 ```powershell
@@ -32,7 +36,11 @@ node armar.mjs
 
 ## Tus datos
 Se guardan en el navegador donde lo abres. Otro navegador, otra PC o mover la carpeta
-puede empezar vacío: usa Proyectos → Bajar respaldo y Cargar respaldo.
+puede empezar vacío: usa Proformas → Bajar respaldo y Cargar respaldo.
+La llave interna sigue siendo `electrotaller.v1`: no la cambies o la app abrirá vacía.
+
+## El nombre de tu negocio
+La app siempre se llama Egrez. En Proformas → Mi negocio pones tu nombre, logo y teléfono: eso es lo que ve tu cliente.
 
 ## Criterios del cargador
 - Corriente de diseño: 125 % de la nominal.
@@ -59,7 +67,14 @@ Los límites son orientaciones de banco y cambian por modelo. Compara siempre co
 Cada una recibe su número al guardarla. Los precios y el tipo de cambio quedan congelados. Si cambias una proforma
 firmada, la firma se quita. La firma en pantalla es constancia entre las partes, no firma digital certificada.
 
+## Agregar una fórmula de física
+En `js/fisica.js`, copia una línea de `FORMULAS`. Si es un producto (E = P · t) basta con los exponentes en `e`:
+el despeje de cada letra sale solo. Corre `node --test`: revisa que las unidades cuadren.
+
 ## Cambios
+- **v8**: la app ahora se llama Egrez (antes LabCel Electronics), con ícono y eslogan propios. Los datos del negocio van aparte.
+- **v7**: Física, con watts y joules, fórmulas que se despejan solas y cambio de unidades.
+- **v6**: marca de agua, créditos y licencia de uso gratuito.
 - **v5**: reparación de celulares, transistor, relé y Arduino en la protoboard, electrónica digital, plano del tablero, proformas con número, cobros, firma y clientes.
 - **v4**: colores nuevos, celeste y verde LabCel. El tono se cambia arriba en `css/estilo.css` (`--cielo1`, `--cielo2`, `--papel`).
 - **v3**: Laboratorio (protoboard, componentes, teoría y quiz), a partir de «Pequeños Genios».

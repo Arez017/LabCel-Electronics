@@ -1,4 +1,4 @@
-/* LabCel Electronics — motor de cálculo (sin pantalla, sin internet).
+/* Egrez — motor de cálculo (sin pantalla, sin internet).
    Funciona en el navegador (window.Calc) y en Node (para las pruebas). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();

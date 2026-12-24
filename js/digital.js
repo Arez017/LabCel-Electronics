@@ -1,4 +1,4 @@
-/* LabCel Electronics — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
+/* Egrez — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.Digital = fabrica();

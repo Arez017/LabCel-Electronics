@@ -1,4 +1,4 @@
-/* LabCel Electronics — reparación de celulares: reglas de diagnóstico (nuevo en v5).
+/* Egrez — reparación de celulares: reglas de diagnóstico (nuevo en v5).
    Son orientaciones de banco. Los valores cambian por modelo: lo mejor siempre es comparar con una placa sana igual.
    Cada función devuelve { nivel: 'ok'|'ojo'|'mal', titulo, causas: [], pasos: [], filas: [] } o { error }. */
 (function (raiz, fabrica) {

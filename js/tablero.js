@@ -1,4 +1,4 @@
-/* LabCel Electronics — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
+/* Egrez — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
 (function () {
   'use strict';
   const P = window.Plano, C = window.Calc;

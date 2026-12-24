@@ -1,0 +1,403 @@
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/LEEME.md electrotaller/LEEME.md
+--- v7ref/LEEME.md	2026-12-24 19:23:49.171518743 -0400
++++ electrotaller/LEEME.md	2026-12-24 19:24:57.301714490 -0400
+@@ -1,4 +1,4 @@
+-# LabCel Electronics v7
++# Egrez v8
+ 
+ **Uso estrictamente gratuito. Prohibida su venta.** Creado por ArezDev y Chispas. Ver `LICENCIA.md`.
+ 
+@@ -6,7 +6,7 @@
+ Funciona sin internet, sin servidor y sin login.
+ 
+ ## Abrirlo
+-Doble clic en `index.html`. `LabCel-Electronics.html` es lo mismo en un solo archivo.
++Doble clic en `index.html`. `Egrez.html` es lo mismo en un solo archivo.
+ 
+ ## Archivos
+ | Archivo | Qué tiene |
+@@ -23,9 +23,10 @@
+ | `js/proforma.js` | Cuentas, número y vencimiento de la proforma |
+ | `js/fisica.js` y `js/formulas.js` | Fórmulas, unidades y pantalla de física |
+ | `js/app.js` | Pantalla, guardado, cotización e impresión |
++| `img/` | Ícono en SVG y PNG |
+ | `css/estilo.css` | Colores y diseño, también el impreso |
+ | `pruebas/` | Pruebas de los cálculos y de la protoboard |
+-| `armar.mjs` | Vuelve a crear `LabCel-Electronics.html` |
++| `armar.mjs` | Vuelve a crear `Egrez.html` |
+ 
+ ## Después de cambiar algo (necesita Node)
+ ```powershell
+@@ -35,7 +36,11 @@
+ 
+ ## Tus datos
+ Se guardan en el navegador donde lo abres. Otro navegador, otra PC o mover la carpeta
+-puede empezar vacío: usa Proyectos → Bajar respaldo y Cargar respaldo.
++puede empezar vacío: usa Proformas → Bajar respaldo y Cargar respaldo.
++La llave interna sigue siendo `electrotaller.v1`: no la cambies o la app abrirá vacía.
++
++## El nombre de tu negocio
++La app siempre se llama Egrez. En Proformas → Mi negocio pones tu nombre, logo y teléfono: eso es lo que ve tu cliente.
+ 
+ ## Criterios del cargador
+ - Corriente de diseño: 125 % de la nominal.
+@@ -67,6 +72,7 @@
+ el despeje de cada letra sale solo. Corre `node --test`: revisa que las unidades cuadren.
+ 
+ ## Cambios
++- **v8**: la app ahora se llama Egrez (antes LabCel Electronics), con ícono y eslogan propios. Los datos del negocio van aparte.
+ - **v7**: Física, con watts y joules, fórmulas que se despejan solas y cambio de unidades.
+ - **v6**: marca de agua, créditos y licencia de uso gratuito.
+ - **v5**: reparación de celulares, transistor, relé y Arduino en la protoboard, electrónica digital, plano del tablero, proformas con número, cobros, firma y clientes.
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/LICENCIA.md electrotaller/LICENCIA.md
+--- v7ref/LICENCIA.md	2026-12-24 19:23:49.171452776 -0400
++++ electrotaller/LICENCIA.md	2026-12-24 19:24:57.300603373 -0400
+@@ -1,4 +1,4 @@
+-# Licencia de uso gratuito de LabCel Electronics
++# Licencia de uso gratuito de Egrez
+ 
+ Copyright (c) 2026 ArezDev. Creado por ArezDev y Chispas.
+ 
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/armar.mjs electrotaller/armar.mjs
+--- v7ref/armar.mjs	2026-12-24 19:23:49.171334471 -0400
++++ electrotaller/armar.mjs	2026-12-24 19:24:57.300810712 -0400
+@@ -3,5 +3,5 @@
+ let h = readFileSync('index.html', 'utf8');
+ h = h.replace(/<link rel="stylesheet" href="([^"]+)">/, (_, f) => '<style>\n' + readFileSync(f, 'utf8') + '</style>');
+ h = h.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => '<script>\n' + readFileSync(f, 'utf8') + '</script>');
+-writeFileSync('LabCel-Electronics.html', h);
+-console.log('Listo: LabCel-Electronics.html', Math.round(h.length / 1024) + ' KB');
++writeFileSync('Egrez.html', h);
++console.log('Listo: Egrez.html', Math.round(h.length / 1024) + ' KB');
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/css/estilo.css electrotaller/css/estilo.css
+--- v7ref/css/estilo.css	2026-12-24 19:23:49.170479431 -0400
++++ electrotaller/css/estilo.css	2026-12-24 19:24:57.301235065 -0400
+@@ -1,6 +1,6 @@
+-/* LabCel Electronics. Letras del sistema: todo funciona sin internet. */
++/* Egrez. Letras del sistema: todo funciona sin internet. */
+ :root{
+-  /* CAMBIO v2: colores de LabCel (celeste #0BB4E4 y verde #84E03C) */
++  /* CAMBIO v2: colores (celeste #0BB4E4 y verde #84E03C) */
+   --marca:#0bb4e4; --marca2:#84e03c; --noche:#0b0f14;
+   /* CAMBIO v4: celeste en vez de blanco. Para otro tono, toca --cielo1, --cielo2 y --papel */
+   --cielo1:#6fbfdf; --cielo2:#a6d9ec;
+@@ -31,7 +31,7 @@
+ .pestanas a{color:#d6dee6;text-decoration:none;padding:9px 14px;border-radius:8px;white-space:nowrap}
+ .pestanas a:hover{background:#273543}
+ .pestanas a[aria-current]{background:#fff;color:var(--tinta);font-weight:600}
+-/* la firma: franja de cable con los colores de LabCel */
++/* la firma: franja de cable con los dos colores de la marca */
+ .cinta-tierra{height:6px;background:repeating-linear-gradient(115deg,var(--marca) 0 26px,var(--marca2) 26px 40px)}
+ 
+ main{max-width:1240px;margin:auto;padding:24px 20px 60px}
+@@ -161,7 +161,7 @@
+ .quiz{max-width:640px} .resp{display:grid;gap:8px;margin:14px 0} .resp .btn{text-align:left} .resp .btn:disabled{opacity:1} .btn.bien{border-color:var(--verde);background:#e3f6e4;color:#14592a} .btn.fallo{border-color:var(--rojo);background:var(--rojo-luz);color:var(--rojo)}
+ .cir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)} .cir span{flex:1;min-width:0;overflow-wrap:anywhere} .cir small{display:block;color:var(--suave)} #cirLista{margin-bottom:14px;max-height:40vh;overflow:auto}
+ 
+-/* CAMBIO v4: títulos en azul, verde LabCel para lo activo y lo importante */
++/* CAMBIO v4: títulos en azul, verde para lo activo y lo importante */
+ .panel{box-shadow:0 3px 14px #0a4c6a26} .panel-cab{background:linear-gradient(95deg,#063f5b,#046a8e);color:#fff;border-bottom:3px solid var(--marca2)} .panel-cab .suave{color:#d3f0fb} .panel-cab .enlace{color:#c6f59c}
+ .pestanas a[aria-current]{background:var(--marca2);color:#0c2405}
+ .btn.principal{background:var(--marca2);border-color:#5cb51c;color:#0c2405} .btn.principal:hover{background:#9bef57;border-color:#5cb51c;color:#0c2405}
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/img/egrez.svg electrotaller/img/egrez.svg
+--- v7ref/img/egrez.svg	1969-12-31 20:00:00.000000000 -0400
++++ electrotaller/img/egrez.svg	2026-12-24 19:24:57.240373067 -0400
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M31 8.5H10v23h21" fill="none" stroke="#0bb4e4" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z" fill="#84e03c" stroke="#84e03c" stroke-width="1" stroke-linejoin="round"/></svg>
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/index.html electrotaller/index.html
+--- v7ref/index.html	2026-12-24 19:23:49.166097876 -0400
++++ electrotaller/index.html	2026-12-24 19:24:57.300105444 -0400
+@@ -1,16 +1,19 @@
+ <!DOCTYPE html>
+-<!-- LabCel Electronics. Creado por ArezDev y Chispas. Uso estrictamente gratuito: prohibida su venta. Ver LICENCIA.md -->
++<!-- Egrez. Creado por ArezDev y Chispas. Uso estrictamente gratuito: prohibida su venta. Ver LICENCIA.md -->
+ <html lang="es">
+ <head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+-<title>LabCel Electronics</title>
++<title>Egrez</title>
++<meta name="description" content="Egrez: electricidad, electrónica, física y reparación. Gratis y sin internet.">
++<meta name="theme-color" content="#0b0f14">
++<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316222d'/%3E%3Cpath d='M31 8.5H10v23h21' fill='none' stroke='%230bb4e4' stroke-width='4.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z' fill='%2384e03c' stroke='%2384e03c' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="css/estilo.css">
+ </head>
+ <body>
+ <header class="cabecera no-imprimir">
+   <div class="cabecera-in">
+-    <button class="marca" id="btnMarca" title="Cambiar nombre, logo y teléfono">
++    <button class="marca" id="btnMarca" data-negocio title="Datos de mi negocio para las proformas">
+       <span id="marcaLogo"></span>
+       <span><b id="marcaNombre"></b><small id="marcaLema"></small></span>
+     </button>
+@@ -154,12 +157,14 @@
+     <div class="barra-titulo"><h1>Proformas y clientes</h1><p>Viven solo en este navegador. Baja un respaldo de vez en cuando.</p></div>
+     <nav class="sub-tabs" id="proyTabs" aria-label="Ver"><a href="#proyectos/proformas">Proformas</a><a href="#proyectos/clientes">Clientes</a></nav>
+     <div class="acciones">
++      <button class="btn" data-negocio>Mi negocio</button>
+       <button class="btn" id="btnImportar">Cargar respaldo</button>
+       <button class="btn principal" id="btnExportar">Bajar respaldo</button>
+       <input type="file" id="archivoRespaldo" accept=".json,application/json" hidden>
+     </div>
+   </div>
+   <div id="proyFormas">
++    <p class="nota ojo" id="faltaNegocio" hidden style="margin-bottom:14px">Tus proformas salen sin nombre. <button type="button" class="enlace" data-negocio>Pon los datos de tu negocio</button></p>
+     <div class="caja-resumen" id="proyResumen"></div>
+     <input type="search" id="buscar" class="buscar" placeholder="Buscar por número, trabajo o cliente" aria-label="Buscar proformas">
+     <div id="proyLista"></div>
+@@ -197,9 +202,9 @@
+ </form></dialog>
+ 
+ <dialog id="dlgAjustes"><form method="dialog">
+-  <h2>Mi laboratorio</h2>
+-  <p class="suave">Sale en la cabecera y en las cotizaciones impresas.</p>
+-  <div class="campo"><label for="aNombre">Nombre</label><input id="aNombre" maxlength="60"></div>
++  <h2>Mi negocio</h2>
++  <p class="suave">Sale en las proformas, los planos impresos y los mensajes de WhatsApp.</p>
++  <div class="campo"><label for="aNombre">Nombre del negocio</label><input id="aNombre" maxlength="60"></div>
+   <div class="campo"><label for="aLema">Lema o rubro</label><input id="aLema" maxlength="90"></div>
+   <div class="campo"><label for="aTel">Teléfono y dirección</label><input id="aTel" maxlength="120"></div>
+   <div class="campo"><label for="aLogo">Logo (imagen)</label><input id="aLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/app.js electrotaller/js/app.js
+--- v7ref/js/app.js	2026-12-24 19:23:49.167850678 -0400
++++ electrotaller/js/app.js	2026-12-24 19:24:57.294773765 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
++/* Egrez — pantalla, guardado y cotizaciones. Todo queda en este navegador. */
+ (function () {
+   'use strict';
+   const C = window.Calc;
+@@ -11,7 +11,8 @@
+   // ───────── Datos guardados ─────────
+   const LLAVE = 'electrotaller.v1';
+   // CAMBIO v2: la llave no cambia para no perder lo guardado en la v1
+-  const AJUSTES = { nombre: 'LabCel Electronics', lema: 'Lo complicado también tiene solución', tel: '', logo: '', tc: 6.96 };
++  // CAMBIO v8: la app siempre es APP. Los ajustes son del negocio de cada quien y solo salen en lo que recibe el cliente.
++  const APP = { nombre: 'Egrez', lema: 'Entiende la corriente' }, AJUSTES = { nombre: '', lema: '', tel: '', logo: '', tc: 6.96 };
+   const txt = (v, n) => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').slice(0, n);
+   const pos = (v, max) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max || 1e9, Math.max(0, n)) : 0; };
+   const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+@@ -35,9 +36,9 @@
+   }
+   function limpiaAjustes(a) {
+     a = Object.assign({}, obj(a));
+-    if (a.nombre === 'ElectroTaller') { a.nombre = AJUSTES.nombre; if (a.lema === 'Electricidad y electrónica') a.lema = AJUSTES.lema; } // CAMBIO v2
++    if (['ElectroTaller', 'LabCel Electronics'].includes(a.nombre)) { a.nombre = ''; if (['Electricidad y electrónica', 'Lo complicado también tiene solución'].includes(a.lema)) a.lema = ''; } // CAMBIO v8: eran nombres de la app, no de un negocio
+     return {
+-      nombre: txt(a.nombre, 60) || AJUSTES.nombre, lema: a.lema == null ? AJUSTES.lema : txt(a.lema, 90), tel: txt(a.tel, 120),
++      nombre: txt(a.nombre, 60), lema: txt(a.lema, 90), tel: txt(a.tel, 120),
+       logo: IMG.test(a.logo) ? a.logo : '', tc: pos(a.tc, 1000) >= 1 ? pos(a.tc, 1000) : AJUSTES.tc
+     };
+   }
+@@ -325,7 +326,7 @@
+     persiste(); pintaLista(); calculaHerr();
+     if (a && a.dataset.consumo === '-1') { const n = document.querySelectorAll('#consumos [data-f=n]'); n[n.length - 1].focus(); }
+   });
+-  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo (pasó en LabCel v2.76)
++  // CAMBIO v2: la ruedita del mouse sobre un número marcado no debe cambiarlo
+   document.addEventListener('wheel', e => { if (e.target.type === 'number' && e.target === document.activeElement) e.target.blur(); }, { passive: true });
+ 
+   // ───────── Guardar, copiar, imprimir ─────────
+@@ -335,7 +336,7 @@
+   const fecha = f => new Date(f || Date.now()).toLocaleDateString('es', { day: '2-digit', month: '2-digit', year: 'numeric' });
+ 
+   function resumen(d) {
+-    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = ['*' + D.ajustes.nombre + '*', (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
++    const m = mon(d), autos = autosDe(d), T = totales(d, autos), l = [...(D.ajustes.nombre ? ['*' + D.ajustes.nombre + '*'] : []), (d.num ? 'Proforma ' + window.Proforma.folio(d.num) + ': ' : '') + (d.nombre || (d.tipo === 've' ? 'Instalación de cargador para vehículo eléctrico' : 'Presupuesto'))];
+     if (d.cliente) l.push('Cliente: ' + d.cliente);
+     l.push('');
+     if (d.tipo === 've') {
+@@ -380,11 +381,11 @@
+       '<h2>Detalle</h2><table><thead><tr><th>Descripción</th><th>Unidad</th><th class="der">Cant.</th><th class="der">P. unit.</th><th class="der">Subtotal</th></tr></thead><tbody>' +
+       autos.concat(d.items).map(x => '<tr><td>' + esc(x.desc) + '</td><td>' + esc(x.unidad) + '</td><td class="der">' + corto(x.cant) + '</td><td class="der">' + fijo(aMoneda(x.precio, m), 2) + '</td><td class="der">' + fijo(aMoneda(subtotal(x), m), 2) + '</td></tr>').join('') +
+       '</tbody></table><div class="totales">' + totalesHTML(d, autos, true) + '</div>' + (d.notas ? '<h2>Notas</h2><p class="h-notas">' + esc(d.notas) + '</p>' : '') +
+-      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre) + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
++      '<div class="h-firmas"><div><div class="h-img"></div><p><b>' + esc(D.ajustes.nombre || 'Quien ofrece') + '</b></p></div><div><div class="h-img">' + (f ? '<img src="' + f.img + '" alt="Firma">' : '') + '</div><p><b>' + esc(f ? f.nombre : d.cliente || 'Cliente') + '</b>' + (f ? '<br>Aceptó el ' + fecha(f.fecha) : '<br>Acepto esta proforma') + '</p></div></div><p class="h-pie">' + cond.map(esc).join(' ') + '</p>';
+   }
+   $('#btnLicencia').addEventListener('click', () => $('#dlgLicencia').showModal()); // CAMBIO v6
+   // CAMBIO v6: crédito al pie de lo impreso. No dice «gratuito» para que el cliente no crea que el trabajo es gratis.
+-  const CREDITO = '<p class="h-marca">Documento hecho con LabCel Electronics, app creada por ArezDev y Chispas.</p>';
++  const CREDITO = '<p class="h-marca">Documento hecho con Egrez, app creada por ArezDev y Chispas.</p>';
+   window.addEventListener('beforeprint', () => {
+     if (vista === 'electricidad' && actual && actual.hoja) { const h = actual.hoja(App); $('#hoja').innerHTML = h && h + CREDITO; return; } // plano del tablero
+     const d = docActual(); $('#hoja').innerHTML = d.tipo === 've' && !C.dimensionarVE(d.ve).ok ? '' : hoja(d) + CREDITO;
+@@ -507,7 +508,7 @@
+   $('#btnExportar').addEventListener('click', () => {
+     const a = document.createElement('a'), f = new Date();
+     a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' }));
+-    a.download = 'labcel-electronics-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
++    a.download = 'egrez-respaldo-' + f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0') + '.json';
+     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+   });
+   $('#btnImportar').addEventListener('click', () => $('#archivoRespaldo').click());
+@@ -526,19 +527,19 @@
+       n.lab.guardados.forEach(c => { if (!D.lab.guardados.some(x => x.nombre === c.nombre)) D.lab.guardados.push(c); }); // CAMBIO v3
+       n.planos.forEach(c => { if (!D.planos.some(x => x.nombre === c.nombre)) D.planos.push(c); }); n.clientes.forEach(c => anotaCliente({ cliente: c.nombre, tel: c.tel, nit: c.nit }));
+       D.precios = Object.assign({}, n.precios, D.precios);
+-      if (D.ajustes.nombre === AJUSTES.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
++      if (!D.ajustes.nombre && !D.ajustes.logo) { D.ajustes = n.ajustes; pintaMarca(); }
+       persiste(); pintaProy(); avisa('Respaldo cargado. Nuevos: ' + nuevos + '. Actualizados: ' + act + '.');
+-    } catch (x) { avisa('Ese archivo no es un respaldo de LabCel Electronics.'); }
++    } catch (x) { avisa('Ese archivo no es un respaldo de Egrez.'); }
+   });
+ 
+-  // ───────── Mi taller ─────────
+-  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M4 20h7l3-8 4 12" fill="none" stroke="#0bb4e4" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 24l2 5 5-17 4 8h7" fill="none" stroke="#84e03c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
++  // ───────── Mi negocio ─────────
++  const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#16222d"/><path d="M31 8.5H10v23h21" fill="none" stroke="#0bb4e4" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 20 L23.5 20 L20.5 25.5 L34 18.5 L26 18.5 L28.5 13.5 Z" fill="#84e03c" stroke="#84e03c" stroke-width="1" stroke-linejoin="round"/></svg>'; // CAMBIO v8: E con un rayo, igual que img/egrez.svg
+   function pintaMarca() {
+-    const A = D.ajustes; $('#marcaNombre').textContent = A.nombre; $('#marcaLema').textContent = A.lema; document.title = A.nombre;
+-    $('#marcaLogo').innerHTML = A.logo ? '<img src="' + A.logo + '" alt="">' : LOGO;
++    $('#marcaNombre').textContent = document.title = APP.nombre; $('#marcaLema').textContent = APP.lema; $('#marcaLogo').innerHTML = LOGO;
++    $('#faltaNegocio').hidden = !!D.ajustes.nombre;
+   }
+   const dA = $('#dlgAjustes'); let logoNuevo = '';
+-  $('#btnMarca').addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); });
++  document.querySelectorAll('[data-negocio]').forEach(b => b.addEventListener('click', () => { const A = D.ajustes; $('#aNombre').value = A.nombre; $('#aLema').value = A.lema; $('#aTel').value = A.tel; $('#aTc').value = A.tc; $('#aLogo').value = ''; logoNuevo = A.logo; dA.returnValue = ''; dA.showModal(); }));
+   $('#aLogo').addEventListener('change', async e => {
+     const f = e.target.files[0]; if (!f) return;
+     try {
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/calculos.js electrotaller/js/calculos.js
+--- v7ref/js/calculos.js	2026-12-24 19:23:49.167141002 -0400
++++ electrotaller/js/calculos.js	2026-12-24 19:24:57.297538169 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — motor de cálculo (sin pantalla, sin internet).
++/* Egrez — motor de cálculo (sin pantalla, sin internet).
+    Funciona en el navegador (window.Calc) y en Node (para las pruebas). */
+ (function (raiz, fabrica) {
+   if (typeof module === 'object' && module.exports) module.exports = fabrica();
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/circuito.js electrotaller/js/circuito.js
+--- v7ref/js/circuito.js	2026-12-24 19:23:49.168165783 -0400
++++ electrotaller/js/circuito.js	2026-12-24 19:24:57.295933482 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — motor de la protoboard (nuevo en v3).
++/* Egrez — motor de la protoboard (nuevo en v3).
+    Resuelve el circuito completo por nodos, con diodos y LED reales.
+    La idea y la distribución de la protoboard vienen de «Pequeños Genios», de Arez. */
+ (function (raiz, fabrica) {
+@@ -334,7 +334,7 @@
+       if (x.m === 'inverso') loop.push('  digitalWrite(' + p + ', !digitalRead(' + n(x.de) + '));');
+       if (x.m === 'menor' || x.m === 'mayor') { def.push('const int LIMITE_' + p + ' = ' + x.um + '; // se compara con ' + x.de); loop.push('  digitalWrite(' + p + ', analogRead(' + x.de + ') ' + (x.m === 'menor' ? '<' : '>') + ' LIMITE_' + p + ');'); }
+     });
+-    return '// Hecho con LabCel Electronics\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
++    return '// Hecho con Egrez\n' + (def.length ? def.join('\n') + '\n' : '') + '\nvoid setup() {\n' + set.join('\n') + (set.length ? '\n' : '') + '}\n\nvoid loop() {\n' + loop.join('\n') + (loop.length ? '\n' : '') + '}\n';
+   }
+ 
+   return { PINES, DIGITALES, MODOS, patas, limpiaArduino, codigo, COLS, LED, PILAS, LUZ, TIPOS, EJEMPLOS, RETOS, hoyo, red, limpiaCircuito, nombres, simula };
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/diagnostico.js electrotaller/js/diagnostico.js
+--- v7ref/js/diagnostico.js	2026-12-24 19:23:49.169399805 -0400
++++ electrotaller/js/diagnostico.js	2026-12-24 19:24:57.298387886 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — reparación de celulares: reglas de diagnóstico (nuevo en v5).
++/* Egrez — reparación de celulares: reglas de diagnóstico (nuevo en v5).
+    Son orientaciones de banco. Los valores cambian por modelo: lo mejor siempre es comparar con una placa sana igual.
+    Cada función devuelve { nivel: 'ok'|'ojo'|'mal', titulo, causas: [], pasos: [], filas: [] } o { error }. */
+ (function (raiz, fabrica) {
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/digital.js electrotaller/js/digital.js
+--- v7ref/js/digital.js	2026-12-24 19:23:49.169122356 -0400
++++ electrotaller/js/digital.js	2026-12-24 19:24:57.293735411 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
++/* Egrez — electrónica digital: expresiones, tabla de verdad, Karnaugh y bases (nuevo en v5). */
+ (function (raiz, fabrica) {
+   if (typeof module === 'object' && module.exports) module.exports = fabrica();
+   else raiz.Digital = fabrica();
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/electricidad.js electrotaller/js/electricidad.js
+--- v7ref/js/electricidad.js	2026-12-24 19:23:49.166460347 -0400
++++ electrotaller/js/electricidad.js	2026-12-24 19:24:57.294065090 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — herramientas de electricidad (nuevo en v2).
++/* Egrez — herramientas de electricidad (nuevo en v2).
+    Mismo formato que herramientas.js: id, titulo, uso, campos y calc(). */
+ (function () {
+   'use strict';
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/fisica.js electrotaller/js/fisica.js
+--- v7ref/js/fisica.js	2026-12-24 19:23:49.170313537 -0400
++++ electrotaller/js/fisica.js	2026-12-24 19:24:57.299892769 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — física: unidades y fórmulas que se despejan solas (nuevo en v7).
++/* Egrez — física: unidades y fórmulas que se despejan solas (nuevo en v7).
+    Casi todas las fórmulas son productos: E = P·t se guarda como E¹·P⁻¹·t⁻¹ = 1 y de ahí sale cualquier despeje.
+    Las demás llevan sus despejes escritos en `r`. */
+ (function (raiz, fabrica) {
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/formulas.js electrotaller/js/formulas.js
+--- v7ref/js/formulas.js	2026-12-24 19:23:49.170421865 -0400
++++ electrotaller/js/formulas.js	2026-12-24 19:24:57.295050277 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantalla de física (nueva en v7). Las fórmulas y unidades están en fisica.js. */
++/* Egrez — pantalla de física (nueva en v7). Las fórmulas y unidades están en fisica.js. */
+ window.FisicaPantalla = function (App) {
+   'use strict';
+   const F = window.Fisica, { $, esc, persiste } = App, S = () => App.datos().fis, U = t => F.UNIDADES[t][2], N = F.numero;
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/herramientas.js electrotaller/js/herramientas.js
+--- v7ref/js/herramientas.js	2026-12-24 19:23:49.167582634 -0400
++++ electrotaller/js/herramientas.js	2026-12-24 19:24:57.294296964 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — herramientas de electrónica.
++/* Egrez — herramientas de electrónica.
+    Para agregar otra: suma un objeto a la lista con id, titulo, campos y calc(). */
+ (function () {
+   'use strict';
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/lab-datos.js electrotaller/js/lab-datos.js
+--- v7ref/js/lab-datos.js	2026-12-24 19:23:49.168612576 -0400
++++ electrotaller/js/lab-datos.js	2026-12-24 19:24:57.298954518 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — contenido del laboratorio (nuevo en v3).
++/* Egrez — contenido del laboratorio (nuevo en v3).
+    Símbolos, esquemas y base del quiz: proyecto «Pequeños Genios», de Arez. */
+ window.LabDatos = {
+   iconos: {
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/laboratorio.js electrotaller/js/laboratorio.js
+--- v7ref/js/laboratorio.js	2026-12-24 19:23:49.168939250 -0400
++++ electrotaller/js/laboratorio.js	2026-12-24 19:24:57.296873689 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
++/* Egrez — pantalla del laboratorio: protoboard, componentes, teoría y quiz (nuevo en v3).
+    app.js lo arranca y le pasa sus herramientas (guardar, avisar, dibujar textos seguros). */
+ window.Laboratorio = function (App) {
+   'use strict';
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/logica.js electrotaller/js/logica.js
+--- v7ref/js/logica.js	2026-12-24 19:23:49.169975672 -0400
++++ electrotaller/js/logica.js	2026-12-24 19:24:57.299385726 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
++/* Egrez — pantallas de electrónica digital: tabla, Karnaugh, compuertas y bases (nuevo en v5).
+    Se agregan a la caja de Electrónica. `monta` dibuja una herramienta con pantalla propia. */
+ (function () {
+   'use strict';
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/plano.js electrotaller/js/plano.js
+--- v7ref/js/plano.js	2026-12-24 19:23:49.169773178 -0400
++++ electrotaller/js/plano.js	2026-12-24 19:24:57.295669354 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
++/* Egrez — plano del tablero: calcula cada circuito y dibuja el diagrama unifilar (nuevo en v5). */
+ (function (raiz, fabrica) {
+   if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./calculos.js'));
+   else raiz.Plano = fabrica(raiz.Calc);
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/proforma.js electrotaller/js/proforma.js
+--- v7ref/js/proforma.js	2026-12-24 19:23:49.169560739 -0400
++++ electrotaller/js/proforma.js	2026-12-24 19:24:57.295239168 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
++/* Egrez — cuentas de la proforma (nuevo en v5). Montos en bolivianos. */
+ (function (raiz, fabrica) {
+   if (typeof module === 'object' && module.exports) module.exports = fabrica();
+   else raiz.Proforma = fabrica();
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/reparacion.js electrotaller/js/reparacion.js
+--- v7ref/js/reparacion.js	2026-12-24 19:23:49.169898754 -0400
++++ electrotaller/js/reparacion.js	2026-12-24 19:24:57.295444023 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
++/* Egrez — pantalla de reparación de celulares (nueva en v5). Las reglas están en diagnostico.js. */
+ window.Reparacion = function (App) {
+   'use strict';
+   const G = window.Diagnostico, { $, esc, avisa, persiste } = App, V = () => App.datos().rep;
+diff -rN -u -x '*.html.bak' -x LabCel-Electronics.html -x Egrez.html -x '*.diff' -x '*.png' v7ref/js/tablero.js electrotaller/js/tablero.js
+--- v7ref/js/tablero.js	2026-12-24 19:23:49.170189878 -0400
++++ electrotaller/js/tablero.js	2026-12-24 19:24:57.297925420 -0400
+@@ -1,4 +1,4 @@
+-/* LabCel Electronics — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
++/* Egrez — pantalla del plano del tablero (nueva en v5). El cálculo y el dibujo están en plano.js. */
+ (function () {
+   'use strict';
+   const P = window.Plano, C = window.Calc;

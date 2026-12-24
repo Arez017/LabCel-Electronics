@@ -1,4 +1,4 @@
-/* LabCel Electronics — herramientas de electricidad (nuevo en v2).
+/* Egrez — herramientas de electricidad (nuevo en v2).
    Mismo formato que herramientas.js: id, titulo, uso, campos y calc(). */
 (function () {
   'use strict';
